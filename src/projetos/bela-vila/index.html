@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bela Vila Imobiliária · Case · Duda Cougo</title>
+  <meta name="description" content="Case de UX/UI: redesenho da jornada de busca e conversão do site da Bela Vila Imobiliária, do primeiro acesso ao atendimento pelo WhatsApp.">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta property="og:title" content="Bela Vila Imobiliária · Case · Duda Cougo">
+  <meta property="og:description" content="Redesenhando a jornada de busca e conversão em um site imobiliário.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/case.css">
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/case.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M17 15V7H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5V19M19 12L12 19L5 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12L12 5L19 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M6 12H18M13 17L18 12L13 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M18 12H6M11 7L6 12L11 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M2 8H14M8 2C9.67 3.8 10.47 5.8 10.47 8C10.47 10.2 9.67 12.2 8 14C6.33 12.2 5.53 10.2 5.53 8C5.53 5.8 6.33 3.8 8 2Z"/></g></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 16 16"><path d="M4 6L8 10L12 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8H20M4 16H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" data-header>
+    <div class="container navbar">
+      <a class="navbar__logo" href="../../" aria-label="Duda Cougo, página inicial">
+        <img src="../../assets/icons/favicon.svg" alt="" width="40" height="40">
+      </a>
+      <nav class="nav-island" aria-label="Principal">
+        <a class="nav-link" href="../../">Início</a>
+        <a class="nav-link" href="../../#projetos" aria-current="page"><span class="nav-indicator" aria-hidden="true"></span>Projetos</a>
+        <a class="nav-link" href="../../#sobre">Sobre</a>
+      </nav>
+      <div class="navbar__actions">
+        <div class="lang" data-lang>
+          <button class="lang__button" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="Idioma: Português">
+            <svg class="icon icon--16" aria-hidden="true"><use href="#i-globe"/></svg>
+            <span aria-hidden="true">PT</span>
+            <svg class="icon icon--16 lang__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="lang__menu" id="lang-menu" hidden>
+            <button class="lang__item" type="button" aria-current="true" lang="pt-BR">Português</button>
+            <button class="lang__item" type="button" aria-disabled="true" lang="en">English <span>· em breve</span></button>
+          </div>
+        </div>
+        <a class="btn btn--primary navbar__cta" href="#contato">
+          <span class="btn__label">Fale comigo</span>
+          <span class="btn__dot"><svg class="icon icon--rotate" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-drawer" data-menu-open>
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+          <span class="visually-hidden">Abrir menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer" id="menu-drawer" hidden data-drawer>
+    <div class="drawer__veil" data-menu-close></div>
+    <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="drawer__top">
+        <img src="../../assets/icons/favicon.svg" alt="" width="40" height="40">
+        <button class="menu-toggle" type="button" data-menu-close style="display:grid">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+          <span class="visually-hidden">Fechar menu</span>
+        </button>
+      </div>
+      <nav aria-label="Principal (celular)">
+        <ul class="drawer__links">
+          <li><a class="drawer__link" href="../../">Início</a></li>
+          <li><a class="drawer__link" href="../../#projetos" aria-current="page"><span class="nav-indicator" aria-hidden="true"></span>Projetos</a></li>
+          <li><a class="drawer__link" href="../../#sobre">Sobre</a></li>
+        </ul>
+      </nav>
+      <div class="drawer__sep"></div>
+      <a class="btn btn--primary btn--block" href="#contato" data-menu-close>
+        <span class="btn__label">Fale comigo</span>
+        <span class="btn__dot"><svg class="icon icon--rotate" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a>
+    </div>
+  </div>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- ================= TOPO ================= -->
+    <section class="case-top sky" aria-labelledby="case-title">
+      <span class="glow glow--lime glow--float-a" style="--w:62.5vw;left:55.6%;top:-340px;--glow-alpha:.3" aria-hidden="true"></span>
+      <span class="glow glow--blue glow--float-b" style="--w:57vw;left:-19.4%;top:480px;--glow-alpha:.28" aria-hidden="true"></span>
+      <span class="glow glow--lime" style="--w:55.6vw;left:62.5%;top:1311px;--glow-alpha:.26" aria-hidden="true"></span>
+
+      <div class="container case-top__inner">
+        <nav class="breadcrumb t-legal" aria-label="Você está em">
+          <ol>
+            <li><a href="../../">Início</a></li>
+            <li><a href="../../#projetos">Projetos</a></li>
+            <li aria-current="page">Bela Vila Imobiliária</li>
+          </ol>
+        </nav>
+
+        <header class="case-head">
+          <div class="selos">
+            <span class="selo"><span class="radar" aria-hidden="true"></span>Concluído</span>
+            <span class="selo">Desktop + Mobile</span>
+          </div>
+          <h1 class="t-display" id="case-title">Bela Vila Imobiliária</h1>
+        </header>
+
+        <figure class="janela case-hero reveal">
+          <img class="janela__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34">
+          <img class="janela__media" src="../../assets/img/case/hero-bela-vila.jpg" alt="Página inicial do novo site da Bela Vila Imobiliária, com a busca por bairro sobre a foto de um casal recebendo as chaves" width="2528" height="1659" fetchpriority="high">
+        </figure>
+
+        <section class="ficha reveal" aria-labelledby="ficha-title">
+          <div class="ficha__top">
+            <span class="selo"><span class="radar" aria-hidden="true"></span>Design concluído</span>
+            <h2 class="t-h4" id="ficha-title">Ficha do projeto</h2>
+          </div>
+          <dl class="ficha__dados">
+            <div><dt>Área</dt><dd>UX/UI Designer e Product Design</dd></div>
+            <div><dt>Prazo</dt><dd>1 mês</dd></div>
+            <div><dt>Ferramentas</dt><dd>Figma, Notion e Claude</dd></div>
+            <div><dt>Próxima etapa</dt><dd>Testes de usabilidade</dd></div>
+          </dl>
+          <div class="ficha__row">
+            <p class="ficha__label">Entregas</p>
+            <ul class="selos" role="list">
+              <li class="selo">Auditoria de usabilidade</li>
+              <li class="selo">Arquitetura da informação</li>
+              <li class="selo">Wireframes</li>
+              <li class="selo">Interface responsiva</li>
+              <li class="selo">Design system</li>
+              <li class="selo">Protótipos navegáveis</li>
+              <li class="selo">Handoff</li>
+            </ul>
+          </div>
+          <div class="ficha__row ficha__row--acesse">
+            <p class="ficha__label">Acesse</p>
+            <div class="ficha__buttons">
+              <!-- PENDENTE: link do protótipo desktop (Figma) -->
+              <a class="btn btn--primary btn--block ficha__btn" href="#" data-pending-link target="_blank" rel="noopener">
+                <span class="btn__label">Protótipo desktop</span>
+                <span class="btn__dot"><svg class="icon icon--rotate" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+              </a>
+              <!-- PENDENTE: link do protótipo mobile (Figma) -->
+              <a class="btn btn--secondary btn--block ficha__btn" href="#" data-pending-link target="_blank" rel="noopener">
+                <span class="btn__label">Protótipo mobile</span>
+                <span class="btn__dot"><svg class="icon icon--rotate" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+              </a>
+            </div>
+            <a class="btn btn--tertiary ficha__old" href="https://www.belavilaimobiliaria.com/" target="_blank" rel="noopener">
+              <span class="btn__label">Ver site antigo<span class="visually-hidden"> (abre em nova aba)</span></span>
+              <span class="btn__dot"><svg class="icon icon--rotate" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <div class="container separator" data-separator aria-hidden="true">
+      <svg class="separator__line" viewBox="0 0 1280 72" preserveAspectRatio="none"><path d="M0 64C320 0 960 0 1280 64"/></svg>
+      <span class="separator__dot"></span>
+    </div>
+
+    <!-- ================= CARDS DO CASE ================= -->
+    <div class="container case-cards sky">
+      <span class="glow glow--blue" style="--w:57vw;left:-20.8%;top:400px;--glow-alpha:.3" aria-hidden="true"></span>
+
+      <!-- 1 · Visão geral -->
+      <section class="case-card reveal" aria-labelledby="s-visao">
+        <h2 class="case-card__title" id="s-visao">Visão geral do projeto</h2>
+        <div class="case-card__body">
+          <div class="stack-16">
+            <p class="t-body">A Bela Vila Imobiliária é uma empresa capixaba, de Vila Velha (ES), fundada em 2026 pela corretora Daniele, que atua há 20 anos no mercado imobiliário local.</p>
+            <p class="t-body"><strong>O novo site foi desenhado para cumprir dois objetivos:</strong></p>
+          </div>
+          <ol class="num-list" role="list">
+            <li><span class="num" aria-hidden="true">01</span><div><strong class="ink">Ser o link oficial do atendimento</strong><p>A página enviada pela corretora sempre que um cliente solicita informações sobre um imóvel.</p></div></li>
+            <li><span class="num" aria-hidden="true">02</span><div><strong class="ink">Atuar como canal de captação</strong><p>Apresentar a imobiliária e facilitar a busca no catálogo para quem ainda não a conhece.</p></div></li>
+          </ol>
+          <p class="t-24 destaque">O desafio central era <span class="grifo">transferir para a nova marca a credibilidade construída por Daniele ao longo de sua carreira.</span></p>
+        </div>
+      </section>
+
+      <!-- 2 · Contexto e pesquisa -->
+      <section class="case-card reveal" aria-labelledby="s-contexto">
+        <h2 class="case-card__title" id="s-contexto">Contexto e pesquisa</h2>
+        <div class="case-card__body case-card__body--40">
+          <div class="stack-32">
+            <div class="stack-24">
+              <h3 class="case-sub">Ponto de partida</h3>
+              <div class="stack-16 t-body">
+                <p>Todo o atendimento da Bela Vila acontece pelo WhatsApp, e o site deveria apoiar esse processo, servindo como vitrine dos imóveis.</p>
+                <p>Na prática, porém, Daniele preferia compartilhar anúncios da OLX, pois o site não atendia às suas necessidades na apresentação dos imóveis aos clientes.</p>
+              </div>
+            </div>
+            <p class="t-24 destaque"><strong>O problema:</strong> <span class="grifo">o site existia, mas não cumpria seu papel como ferramenta de apoio à venda.</span></p>
+            <figure class="janela janela--video">
+              <img class="janela__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34">
+              <video class="janela__media" data-autoplay muted loop playsinline preload="none" poster="../../assets/video/site-antigo-poster.jpg" width="1000" height="625" aria-label="Gravação de tela navegando pelo site antigo da Bela Vila">
+                <source src="../../assets/video/site-antigo.mp4" type="video/mp4">
+              </video>
+              <figcaption class="selo janela__tag">Site antigo</figcaption>
+            </figure>
+          </div>
+
+          <div class="stack-24">
+            <div class="stack-24">
+              <h3 class="case-sub">Metodologia</h3>
+              <p class="t-body">Sem entrevistas diretas com clientes no escopo do projeto, a pesquisa combinou cinco fontes para compreender o comportamento do público, identificar problemas na experiência atual e mapear oportunidades de melhoria.</p>
+            </div>
+            <div class="stack-32">
+              <p class="case-sub case-sub--32">As 5 frentes analisadas foram:</p>
+              <ol class="num-list num-list--top-open" role="list">
+                <li><span class="num" aria-hidden="true">01</span><div><strong class="ink">Perfil dos compradores, a partir do histórico de vendas</strong></div></li>
+                <li><span class="num" aria-hidden="true">02</span><div><strong class="ink">Métricas de acesso e comportamento no site anterior</strong></div></li>
+                <li><span class="num" aria-hidden="true">03</span><div><strong class="ink">Relatos da corretora sobre a rotina de atendimento</strong></div></li>
+                <li><span class="num" aria-hidden="true">04</span><div><strong class="ink">Benchmarking de 7 imobiliárias locais e 7 referências nacionais</strong></div></li>
+                <li><span class="num" aria-hidden="true">05</span><div><strong class="ink">Avaliação heurística do site anterior</strong></div></li>
+              </ol>
+            </div>
+          </div>
+
+          <span class="seta-circulo" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></span>
+
+          <!-- Card das frentes com "Ler mais" -->
+          <div class="frentes" data-read-more style="--collapsed:560">
+            <div class="frentes__content" id="frentes-conteudo" data-read-more-content>
+              <div class="stack-24">
+                <h3 class="case-sub case-sub--24">01. Perfil do comprador</h3>
+                <div class="stack-16 t-body">
+                  <p>A análise do histórico de vendas dos últimos dois anos mostrou que <strong>85% dos compradores tinham entre 40 e 65 anos</strong>.</p>
+                  <p>O dado ajudou a contextualizar o público atendido pela imobiliária e serviu de ponto de partida para investigar suas preferências de navegação e comunicação.</p>
+                </div>
+              </div>
+
+              <div class="stack-32">
+                <div class="stack-24">
+                  <h3 class="case-sub case-sub--24">02. Comportamento no site anterior</h3>
+                  <p class="t-body">As métricas dos últimos 12 meses revelaram como os visitantes utilizavam o site e onde a experiência perdia oportunidades de continuidade.</p>
+                </div>
+                <table class="dado-tabela">
+                  <caption class="visually-hidden">Dados do site anterior e a leitura de cada um</caption>
+                  <thead><tr><th scope="col">Dado</th><th aria-hidden="true"></th><th scope="col">Leitura</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="dado"><span class="dado__num">69%</span>das visitas vinham do celular</span></td><td class="dado-tabela__seta" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></td><td>A experiência precisava priorizar o uso mobile.</td></tr>
+                    <tr><td><span class="dado"><span class="dado__num">38%</span>das visitas começavam em páginas de imóveis</span></td><td class="dado-tabela__seta" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></td><td>Uma parcela relevante chegava diretamente nas páginas de imóvel</td></tr>
+                    <tr><td><span class="dado"><span class="dado__num">52%</span>das sessões iniciadas na Home terminavam ali mesmo</span></td><td class="dado-tabela__seta" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></td><td>A página não estimulava a continuidade da navegação.</td></tr>
+                    <tr><td><span class="dado"><span class="dado__num">1%</span>das visualizações iam para a página Sobre</span></td><td class="dado-tabela__seta" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></td><td>A apresentação da corretora tinha pouca participação na jornada do site.</td></tr>
+                  </tbody>
+                </table>
+                <div class="stack-32" data-read-more-hidden>
+                  <p class="t-body">A análise apontou 2 comportamentos que precisavam ser considerados no redesign:</p>
+                  <ol class="num-list" role="list">
+                    <li><span class="num" aria-hidden="true">01</span><div><strong class="ink">Clientes em atendimento</strong><p>Chegam pelo link de um imóvel e precisam avaliar rapidamente se vale a pena agendar uma visita.</p></div></li>
+                    <li><span class="num" aria-hidden="true">02</span><div><strong class="ink">Novos visitantes</strong><p>Chegam pela Home e precisam conhecer a imobiliária, construir confiança e encontrar imóveis de interesse. Nesse grupo também estão proprietários interessados em anunciar.</p></div></li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="stack-32" data-read-more-hidden>
+                <div class="stack-24">
+                  <h3 class="case-sub case-sub--24">03. Relatos da corretora</h3>
+                  <div class="stack-16 t-body">
+                    <p>A predominância de compradores entre 40 e 65 anos trouxe uma questão importante para a pesquisa: <strong>como esse público prefere buscar informações e se comunicar durante a compra?</strong></p>
+                    <p>Na conversa com Daniele, surgiu um padrão: os clientes costumam preferir o contato direto e a resolução de dúvidas por conversa, em vez de navegar por fluxos com muitas etapas.</p>
+                    <p>Segundo a TIC Domicílios 2024, <strong>93% dos usuários de internet entre 45 e 59 anos enviam mensagens instantâneas</strong>. Já a pesquisa da Opinion Box (2023) aponta que <strong>79% dos usuários de WhatsApp no Brasil utilizam o aplicativo para conversar com empresas</strong>.</p>
+                  </div>
+                </div>
+                <p class="t-24 destaque"><strong>Insight:</strong> <span class="grifo">o site não precisava substituir o atendimento, mas funcionar como uma ponte até ele. Seu papel seria apresentar os imóveis, transmitir credibilidade e facilitar o contato pelo WhatsApp, mantendo a conversa como parte central da jornada de compra.</span></p>
+              </div>
+
+              <div class="stack-32" data-read-more-hidden>
+                <div class="stack-24">
+                  <h3 class="case-sub case-sub--24">04. Benchmarking</h3>
+                  <div class="stack-16 t-body">
+                    <p>Foram analisados 14 sites: 7 imobiliárias de Vila Velha e 7 referências nacionais, incluindo Zap, VivaReal e QuintoAndar.</p>
+                    <p><strong>A análise identificou 2 cenários:</strong></p>
+                  </div>
+                  <ol class="num-list" role="list">
+                    <li><span class="num" aria-hidden="true">01</span><div><strong class="ink">Mercado local</strong><p>Experiências mais genéricas e impessoais, com pouca diferenciação entre as imobiliárias.</p></div></li>
+                    <li><span class="num" aria-hidden="true">02</span><div><strong class="ink">Referências nacionais</strong><p>Padrões de navegação já familiares ao usuário, como busca por bairro, preço em destaque e acesso rápido ao contato.</p></div></li>
+                  </ol>
+                </div>
+                <p class="t-24 destaque">Oportunidade: <span class="grifo">aproveitar padrões de navegação reconhecíveis, mas construir uma experiência com identidade própria, valorizando o principal ativo da Bela Vila: a proximidade e a experiência de Daniele.</span></p>
+              </div>
+
+              <div class="stack-32" data-read-more-hidden>
+                <div class="stack-24">
+                  <h3 class="case-sub case-sub--24">05. Avaliação heurística</h3>
+                  <div class="stack-16 t-body">
+                    <p>A auditoria do site anterior, baseada nas heurísticas de Nielsen, nos critérios de contraste da WCAG e nas regras de negócio, identificou <strong>12 problemas distribuídos em quatro telas</strong>.</p>
+                    <p><strong>Dois deles apresentaram maior severidade e afetavam diretamente a relação entre o visitante e a imobiliária:</strong></p>
+                  </div>
+                  <ol class="num-list" role="list">
+                    <li><span class="num" aria-hidden="true">01</span><div><strong class="ink">Ausência da corretora</strong><p>Daniele não aparecia em nenhuma das telas, dificultando a construção de confiança.</p></div></li>
+                    <li><span class="num" aria-hidden="true">02</span><div><strong class="ink">Contato pouco acessível</strong><p>As páginas de imóvel não ofereciam uma opção de contato visível, criando uma barreira entre a avaliação e o atendimento.</p></div></li>
+                  </ol>
+                </div>
+                <p class="t-24 destaque"><span class="grifo">A auditoria confirmou problemas que já apareciam nas outras frentes de pesquisa: faltava aproximar a marca do cliente e facilitar o acesso à corretora.</span></p>
+              </div>
+
+              <div class="frentes__less" data-read-more-hidden>
+                <button class="btn btn--secondary" type="button" aria-expanded="true" aria-controls="frentes-conteudo" data-read-more-toggle>
+                  <span class="btn__label">Ler menos</span>
+                  <span class="btn__dot"><svg class="icon icon--up" aria-hidden="true"><use href="#i-arrow-up"/></svg></span>
+                </button>
+              </div>
+            </div>
+            <div class="frentes__fade">
+              <button class="btn btn--secondary frentes__more" type="button" aria-expanded="false" aria-controls="frentes-conteudo" data-read-more-toggle>
+                <span class="btn__label">Ler mais sobre as 5 frentes</span>
+                <span class="btn__dot"><svg class="icon icon--down" aria-hidden="true"><use href="#i-arrow-down"/></svg></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stack-24">
+            <h3 class="case-sub">Síntese da pesquisa</h3>
+            <div class="stack-16 t-body">
+              <p>As 5 frentes apontaram para uma mesma direção: <strong>o novo site precisava funcionar como uma extensão do atendimento da Bela Vila.</strong></p>
+              <p>Mais do que apresentar imóveis, deveria facilitar a avaliação dos anúncios, transmitir confiança e tornar o contato com Daniele acessível ao longo de toda a jornada.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · Arquitetura e fluxos -->
+      <section class="case-card reveal" aria-labelledby="s-arquitetura">
+        <h2 class="case-card__title" id="s-arquitetura">Arquitetura e fluxos</h2>
+        <div class="case-card__body case-card__body--40">
+          <div class="stack-32">
+            <div class="stack-16 t-body">
+              <p>O site anterior tinha 6 páginas no menu, sendo 3 em branco.</p>
+              <p>A nova arquitetura reúne 5 páginas, todas com função definida: <strong>Home, Imóveis, Página do imóvel, Anuncie e Favoritos.</strong></p>
+            </div>
+            <ul class="num-list" role="list">
+              <li><div><strong class="ink">Sobre e Contato passaram a ser seções da Home</strong><p>Com apenas 1% das visualizações, a página Sobre ocultava o principal diferencial do negócio.</p></div></li>
+              <li><div><strong class="ink">Acesso ao WhatsApp em todas as páginas</strong><p>O insight da pesquisa foi incorporado à estrutura: cada tela oferece um caminho direto para a conversa.</p></div></li>
+            </ul>
+          </div>
+
+          <div class="stack-32">
+            <p class="t-body">Além disso, foram mapeados <strong>3 fluxos principais:</strong></p>
+            <ol class="num-list" role="list">
+              <li><span class="num" aria-hidden="true">01</span><div><strong class="ink">Encontrar um imóvel e contatar a corretora</strong></div></li>
+              <li><span class="num" aria-hidden="true">02</span><div><strong class="ink">Salvar e enviar favoritos</strong></div></li>
+              <li><span class="num" aria-hidden="true">03</span><div><strong class="ink">Anunciar um imóvel</strong></div></li>
+            </ol>
+          </div>
+
+          <div class="stack-24">
+            <p class="t-body">A hierarquia de conteúdo foi validada em wireframes de baixa fidelidade, no desktop e no mobile.</p>
+            <div class="telas" data-carousel aria-roledescription="carrossel" aria-label="Wireframes das 5 páginas">
+              <div class="telas__top">
+                <p class="telas__title" aria-live="polite"><span class="telas__count" data-carousel-count>01 / 05</span> <span class="t-24 ink" data-carousel-title>Home</span></p>
+                <span class="selo telas__hint" data-scroll-hint hidden><span class="radar" aria-hidden="true"></span>Role dentro das telas para ver</span>
+                <div class="telas__arrows">
+                  <button class="arrow-btn" type="button" data-carousel-prev aria-label="Tela anterior"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+                  <button class="arrow-btn" type="button" data-carousel-next aria-label="Próxima tela"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                </div>
+              </div>
+              <div class="telas__slides">
+                <div class="telas__slide" data-title="Home" role="group" aria-label="1 de 5: Home">
+                  <div class="mock-desktop"><img class="mock-desktop__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34"><div class="mock-screen" tabindex="0" aria-label="Wireframe da Home no desktop"><img src="../../assets/img/case/wireframes/home-desktop.jpg" alt="Wireframe da Home no desktop: busca no topo, imóveis em destaque, sobre, depoimentos, anuncie e contato" width="804" height="529" loading="lazy"></div></div>
+                  <div class="mock-phone"><span class="mock-phone__island" aria-hidden="true"></span><div class="mock-screen" tabindex="0" aria-label="Wireframe da Home no celular"><img src="../../assets/img/case/wireframes/home-mobile.jpg" alt="Wireframe da Home no celular" width="244" height="563" loading="lazy"></div></div>
+                </div>
+                <div class="telas__slide" data-title="Imóveis" role="group" aria-label="2 de 5: Imóveis" hidden>
+                  <div class="mock-desktop"><img class="mock-desktop__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34"><div class="mock-screen" tabindex="0" aria-label="Wireframe de Imóveis no desktop"><img src="../../assets/img/case/wireframes/imoveis-desktop.jpg" alt="Wireframe da lista de imóveis no desktop, com filtros e cards" width="804" height="529" loading="lazy"></div></div>
+                  <div class="mock-phone"><span class="mock-phone__island" aria-hidden="true"></span><div class="mock-screen" tabindex="0" aria-label="Wireframe de Imóveis no celular"><img src="../../assets/img/case/wireframes/imoveis-mobile.jpg" alt="Wireframe da lista de imóveis no celular" width="244" height="563" loading="lazy"></div></div>
+                </div>
+                <div class="telas__slide" data-title="Imóvel" role="group" aria-label="3 de 5: Imóvel" hidden>
+                  <div class="mock-desktop"><img class="mock-desktop__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34"><div class="mock-screen" tabindex="0" aria-label="Wireframe da página do imóvel no desktop"><img src="../../assets/img/case/wireframes/imovel-desktop.jpg" alt="Wireframe da página do imóvel no desktop" width="804" height="529" loading="lazy"></div></div>
+                  <div class="mock-phone"><span class="mock-phone__island" aria-hidden="true"></span><div class="mock-screen" tabindex="0" aria-label="Wireframe da página do imóvel no celular"><img src="../../assets/img/case/wireframes/imovel-mobile.jpg" alt="Wireframe da página do imóvel no celular" width="244" height="563" loading="lazy"></div></div>
+                </div>
+                <div class="telas__slide" data-title="Anuncie" role="group" aria-label="4 de 5: Anuncie" hidden>
+                  <div class="mock-desktop"><img class="mock-desktop__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34"><div class="mock-screen" tabindex="0" aria-label="Wireframe de Anuncie no desktop"><img src="../../assets/img/case/wireframes/anuncie-desktop.jpg" alt="Wireframe da página Anuncie no desktop" width="804" height="529" loading="lazy"></div></div>
+                  <div class="mock-phone"><span class="mock-phone__island" aria-hidden="true"></span><div class="mock-screen" tabindex="0" aria-label="Wireframe de Anuncie no celular"><img src="../../assets/img/case/wireframes/anuncie-mobile.jpg" alt="Wireframe da página Anuncie no celular" width="244" height="563" loading="lazy"></div></div>
+                </div>
+                <div class="telas__slide" data-title="Favoritos" role="group" aria-label="5 de 5: Favoritos" hidden>
+                  <div class="mock-desktop"><img class="mock-desktop__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34"><div class="mock-screen" tabindex="0" aria-label="Wireframe de Favoritos no desktop"><img src="../../assets/img/case/wireframes/favoritos-desktop.jpg" alt="Wireframe da página de favoritos no desktop" width="804" height="529" loading="lazy"></div></div>
+                  <div class="mock-phone"><span class="mock-phone__island" aria-hidden="true"></span><div class="mock-screen" tabindex="0" aria-label="Wireframe de Favoritos no celular"><img src="../../assets/img/case/wireframes/favoritos-mobile.jpg" alt="Wireframe da página de favoritos no celular" width="244" height="563" loading="lazy"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-32">
+            <div class="stack-24">
+              <h3 class="case-sub">Negociações com a cliente</h3>
+              <p class="t-body">Durante o alinhamento do projeto, algumas solicitações da cliente trouxeram decisões importantes sobre a arquitetura e design do site. Cada proposta foi avaliada considerando as necessidades do negócio, a viabilidade da solução e seu impacto na jornada dos usuários.</p>
+            </div>
+            <table class="nego-tabela">
+              <caption class="visually-hidden">Solicitações da cliente, propostas adotadas e justificativas</caption>
+              <thead><tr><th scope="col">Solicitação</th><th aria-hidden="true"></th><th scope="col">Proposta adotada</th><th scope="col">Justificativa</th></tr></thead>
+              <tbody>
+                <tr><td><span class="selo selo--lima">Login para favoritar</span></td><td class="dado-tabela__seta" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></td><td><strong class="ink">Favoritos sem cadastro</strong></td><td>O cadastro está entre as principais causas de abandono (Baymard Institute) e amplia as exigências da LGPD</td></tr>
+                <tr><td><span class="selo selo--lima">Opção de aluguel</span></td><td class="dado-tabela__seta" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></td><td><strong class="ink">Busca estruturada por segmentos</strong></td><td>Uma opção sem serviço gera buscas sem resultado (Nielsen #2); o aluguel pode ser incluído depois como novo segmento</td></tr>
+                <tr><td><span class="selo selo--lima">Não usar fotos próprias</span></td><td class="dado-tabela__seta" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></td><td><strong class="ink">Presença pessoal da corretora no site</strong></td><td>Em serviços baseados em relacionamento, mostrar a profissional transmite credibilidade antes do primeiro contato</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · Decisões de interface -->
+      <section class="case-card reveal" aria-labelledby="s-decisoes">
+        <h2 class="case-card__title" id="s-decisoes">Decisões de interface</h2>
+        <div class="case-card__body case-card__body--40">
+          <div class="stack-32">
+            <div class="stack-24">
+              <h3 class="case-sub">Página do imóvel</h3>
+              <p class="t-body">Principal porta de entrada dos clientes em atendimento, a página concentra as decisões de maior impacto.</p>
+            </div>
+            <figure class="janela janela--video">
+              <img class="janela__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34">
+              <video class="janela__media" data-autoplay muted loop playsinline preload="none" poster="../../assets/video/imovel-poster.jpg" width="900" height="563" aria-label="Gravação de tela da nova página do imóvel">
+                <source src="../../assets/video/imovel.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <ol class="num-list" role="list">
+              <li><span class="num" aria-hidden="true">01</span><div><strong class="ink">Contato sempre visível</strong><p>No desktop, um card fixo com preço e contato acompanha a rolagem; no mobile, uma barra fixa mantém o botão "Agendar visita" na área de alcance do polegar.</p></div></li>
+              <li><span class="num" aria-hidden="true">02</span><div><strong class="ink">WhatsApp contextualizado</strong><p>A mensagem pré-preenchida identifica o imóvel, eliminando perguntas iniciais.</p></div></li>
+              <li><span class="num" aria-hidden="true">03</span><div><strong class="ink">Informações estruturadas</strong><p>Características do imóvel passam a ter ícone, rótulo e posição fixa.</p></div></li>
+              <li><span class="num" aria-hidden="true">04</span><div><strong class="ink">Presença da corretora</strong><p>Um card com foto, CRECI e trajetória reforça a confiança no momento da decisão.</p></div></li>
+            </ol>
+          </div>
+
+          <div class="stack-32">
+            <div class="stack-24">
+              <h3 class="case-sub">Home</h3>
+              <p class="t-body">A Home foi estruturada para facilitar o início da busca por imóveis, destacar oportunidades e aproximar o visitante da corretora, conduzindo a navegação até o contato.</p>
+            </div>
+            <div class="janelas-duplas">
+              <figure class="janela janela--video">
+                <img class="janela__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34">
+                <video class="janela__media" data-autoplay muted loop playsinline preload="none" poster="../../assets/video/home-busca-poster.jpg" width="900" height="563" aria-label="Gravação de tela da barra de busca da Home">
+                  <source src="../../assets/video/home-busca.mp4" type="video/mp4">
+                </video>
+                <figcaption class="selo janela__tag">Barra de busca</figcaption>
+              </figure>
+              <figure class="janela janela--video">
+                <img class="janela__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34">
+                <video class="janela__media" data-autoplay muted loop playsinline preload="none" poster="../../assets/video/home-rolagem-poster.jpg" width="900" height="563" aria-label="Gravação de tela rolando a nova Home">
+                  <source src="../../assets/video/home-rolagem.mp4" type="video/mp4">
+                </video>
+                <figcaption class="selo janela__tag">Home</figcaption>
+              </figure>
+            </div>
+            <ol class="num-list" role="list">
+              <li><span class="num" aria-hidden="true">01</span><div><strong class="ink">Busca por bairro no topo</strong><p>Segue o padrão consolidado por Zap e VivaReal (Lei de Jakob) e exibe apenas imóveis à venda.</p></div></li>
+              <li><span class="num" aria-hidden="true">02</span><div><strong class="ink">Imóveis em destaque</strong><p>Posicionados logo após a busca, oferecem um próximo passo a quem chega pela Home.</p></div></li>
+              <li><span class="num" aria-hidden="true">03</span><div><strong class="ink">Seção da corretora</strong><p>Foto, CRECI, trajetória e depoimentos substituem a antiga página Sobre.</p></div></li>
+            </ol>
+          </div>
+
+          <div class="stack-32">
+            <div class="stack-24">
+              <h3 class="case-sub">Favoritos</h3>
+              <p class="t-body">O usuário salva imóveis no navegador, sem cadastro, e envia a lista à corretora pelo WhatsApp.</p>
+            </div>
+            <figure class="janela janela--video">
+              <img class="janela__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34">
+              <video class="janela__media" data-autoplay muted loop playsinline preload="none" poster="../../assets/video/favoritos-poster.jpg" width="900" height="563" aria-label="Gravação de tela salvando imóveis nos favoritos e enviando pelo WhatsApp">
+                <source src="../../assets/video/favoritos.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+
+          <div class="stack-32">
+            <div class="stack-24">
+              <h3 class="case-sub">Lista de imóveis</h3>
+              <p class="t-body">Filtros com contagem de resultados, ordenação, faixa de preço livre e cards com preço em destaque.</p>
+            </div>
+            <figure class="janela janela--video">
+              <img class="janela__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/video/lista-poster.jpg">
+                <img class="janela__media" src="../../assets/video/lista.gif" alt="Gravação de tela usando os filtros da lista de imóveis" width="900" height="563" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+          </div>
+
+          <div class="stack-32">
+            <div class="stack-24">
+              <h3 class="case-sub">Anuncie</h3>
+              <p class="t-body">Formulário em 3 etapas, com orientação em cada campo e confirmação dos próximos passos.</p>
+            </div>
+            <figure class="janela janela--video">
+              <img class="janela__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/video/anuncie-poster.jpg">
+                <img class="janela__media" src="../../assets/video/anuncie.gif" alt="Gravação de tela preenchendo o formulário de anúncio em 3 etapas" width="900" height="563" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · Responsividade -->
+      <section class="case-card reveal" aria-labelledby="s-responsividade">
+        <h2 class="case-card__title" id="s-responsividade">Responsividade</h2>
+        <div class="case-card__body case-card__body--40">
+          <div class="stack-24">
+            <h3 class="case-sub">Do desktop ao mobile</h3>
+            <p class="t-body">A versão mobile adapta a navegação e a apresentação dos imóveis para telas menores, priorizando o acesso às informações, a facilidade de busca e o contato direto com a corretora.</p>
+          </div>
+          <figure class="moldura-mobile">
+            <div class="mock-phone mock-phone--lg">
+              <span class="mock-phone__island" aria-hidden="true"></span>
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/video/mobile-poster.jpg">
+                <img src="../../assets/video/mobile.gif" alt="Gravação de tela do site no celular: busca, lista e página do imóvel" width="480" height="1041" loading="lazy" decoding="async">
+              </picture>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 6 · UI kit, estados e acessibilidade -->
+      <section class="case-card reveal" aria-labelledby="s-uikit">
+        <h2 class="case-card__title" id="s-uikit">UI kit, estados e acessibilidade</h2>
+        <div class="case-card__body case-card__body--40">
+          <div class="stack-24">
+            <h3 class="case-sub">UI kit e Componentes escaláveis</h3>
+            <div class="stack-16 t-body">
+              <p>Como a implementação ficará a cargo de um desenvolvedor externo, organizei um UI Kit com as principais definições visuais e regras de uso do projeto.</p>
+              <p>A documentação também funciona como material de handoff, reunindo especificações e orientações para apoiar a implementação e garantir consistência entre o design e o desenvolvimento.</p>
+            </div>
+          </div>
+          <figure class="arte">
+            <img src="../../assets/img/case/uikit-fundacao.jpg" alt="UI kit, fundação: quatro escalas de cor de 50 a 900 (azul, cinza, vermelho e verde) e a escala tipográfica em Manrope" width="1200" height="1922" loading="lazy" decoding="async">
+          </figure>
+          <figure class="arte">
+            <img src="../../assets/img/case/uikit-componentes.jpg" alt="UI kit, componentes: busca, seletor de bairros, painel de filtros, card de imóvel e botões em todos os estados" width="1200" height="1760" loading="lazy" decoding="async">
+          </figure>
+
+          <div class="stack-24">
+            <h3 class="case-sub">Estados de interface</h3>
+            <p class="t-body">Em um site imobiliário, o fluxo ideal é interrompido com frequência, por isso, foram desenhados 8 estados que informam o que aconteceu e indicam o próximo passo (Nielsen #1 e #9).</p>
+            <div class="telas" data-carousel aria-roledescription="carrossel" aria-label="8 estados de interface">
+              <div class="telas__top">
+                <p class="telas__title" aria-live="polite"><span class="telas__count" data-carousel-count>01 / 08</span> <span class="t-24 ink" data-carousel-title>Imóveis · Sem resultados</span></p>
+                <span class="selo telas__hint" data-scroll-hint hidden><span class="radar" aria-hidden="true"></span>Role dentro das telas para ver</span>
+                <div class="telas__arrows">
+                  <button class="arrow-btn" type="button" data-carousel-prev aria-label="Estado anterior"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+                  <button class="arrow-btn" type="button" data-carousel-next aria-label="Próximo estado"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                </div>
+              </div>
+              <div class="telas__slides">
+                <div class="telas__slide" data-title="Imóveis · Sem resultados" role="group" aria-label="1 de 8">
+                  <div class="mock-desktop"><img class="mock-desktop__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34"><div class="mock-screen" tabindex="0"><img src="../../assets/img/case/estados/01-sem-resultados-desktop.jpg" alt="Lista de imóveis sem resultados para a busca, no desktop" width="804" height="529" loading="lazy"></div></div>
+                  <div class="mock-phone"><span class="mock-phone__island" aria-hidden="true"></span><div class="mock-screen" tabindex="0"><img src="../../assets/img/case/estados/01-sem-resultados-mobile.jpg" alt="Lista de imóveis sem resultados, no celular" width="244" height="563" loading="lazy"></div></div>
+                </div>
+                <div class="telas__slide" data-title="Imóvel · Vendido" role="group" aria-label="2 de 8" hidden>
+                  <div class="mock-desktop"><img class="mock-desktop__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34"><div class="mock-screen" tabindex="0"><img src="../../assets/img/case/estados/02-vendido-desktop.jpg" alt="Página de imóvel já vendido, no desktop" width="804" height="529" loading="lazy"></div></div>
+                  <div class="mock-phone"><span class="mock-phone__island" aria-hidden="true"></span><div class="mock-screen" tabindex="0"><img src="../../assets/img/case/estados/02-vendido-mobile.jpg" alt="Página de imóvel já vendido, no celular" width="244" height="563" loading="lazy"></div></div>
+                </div>
+                <div class="telas__slide" data-title="Anuncie · Erros no formulário" role="group" aria-label="3 de 8" hidden>
+                  <div class="mock-desktop"><img class="mock-desktop__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34"><div class="mock-screen" tabindex="0"><img src="../../assets/img/case/estados/03-erros-desktop.jpg" alt="Formulário de anúncio com mensagens de erro, no desktop" width="804" height="529" loading="lazy"></div></div>
+                  <div class="mock-phone"><span class="mock-phone__island" aria-hidden="true"></span><div class="mock-screen" tabindex="0"><img src="../../assets/img/case/estados/03-erros-mobile.jpg" alt="Formulário de anúncio com mensagens de erro, no celular" width="244" height="563" loading="lazy"></div></div>
+                </div>
+                <div class="telas__slide" data-title="Favoritos · Favorito vendido" role="group" aria-label="4 de 8" hidden>
+                  <div class="mock-desktop"><img class="mock-desktop__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34"><div class="mock-screen" tabindex="0"><img src="../../assets/img/case/estados/04-favorito-vendido-desktop.jpg" alt="Lista de favoritos com um imóvel vendido, no desktop" width="804" height="529" loading="lazy"></div></div>
+                  <div class="mock-phone"><span class="mock-phone__island" aria-hidden="true"></span><div class="mock-screen" tabindex="0"><img src="../../assets/img/case/estados/04-favorito-vendido-mobile.jpg" alt="Lista de favoritos com um imóvel vendido, no celular" width="244" height="563" loading="lazy"></div></div>
+                </div>
+                <div class="telas__slide" data-title="404" role="group" aria-label="5 de 8" hidden>
+                  <div class="mock-desktop"><img class="mock-desktop__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34"><div class="mock-screen" tabindex="0"><img src="../../assets/img/case/estados/05-404-desktop.jpg" alt="Página 404, no desktop" width="804" height="529" loading="lazy"></div></div>
+                  <div class="mock-phone"><span class="mock-phone__island" aria-hidden="true"></span><div class="mock-screen" tabindex="0"><img src="../../assets/img/case/estados/05-404-mobile.jpg" alt="Página 404, no celular" width="244" height="563" loading="lazy"></div></div>
+                </div>
+                <div class="telas__slide" data-title="Imóveis · Carregando" role="group" aria-label="6 de 8" hidden>
+                  <div class="mock-desktop"><img class="mock-desktop__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34"><div class="mock-screen" tabindex="0"><img src="../../assets/img/case/estados/06-carregando-desktop.jpg" alt="Lista de imóveis carregando, com placeholders, no desktop" width="804" height="529" loading="lazy"></div></div>
+                  <div class="mock-phone"><span class="mock-phone__island" aria-hidden="true"></span><div class="mock-screen" tabindex="0"><img src="../../assets/img/case/estados/06-carregando-mobile.jpg" alt="Lista de imóveis carregando, no celular" width="244" height="563" loading="lazy"></div></div>
+                </div>
+                <div class="telas__slide" data-title="Imóvel · Sem foto" role="group" aria-label="7 de 8" hidden>
+                  <div class="mock-desktop"><img class="mock-desktop__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34"><div class="mock-screen" tabindex="0"><img src="../../assets/img/case/estados/07-sem-foto-desktop.jpg" alt="Página de imóvel sem foto, no desktop" width="804" height="529" loading="lazy"></div></div>
+                  <div class="mock-phone"><span class="mock-phone__island" aria-hidden="true"></span><div class="mock-screen" tabindex="0"><img src="../../assets/img/case/estados/07-sem-foto-mobile.jpg" alt="Página de imóvel sem foto, no celular" width="244" height="563" loading="lazy"></div></div>
+                </div>
+                <div class="telas__slide" data-title="Imóveis · Falha de conexão" role="group" aria-label="8 de 8" hidden>
+                  <div class="mock-desktop"><img class="mock-desktop__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34"><div class="mock-screen" tabindex="0"><img src="../../assets/img/case/estados/08-falha-desktop.jpg" alt="Lista de imóveis com falha de conexão, no desktop" width="804" height="529" loading="lazy"></div></div>
+                  <div class="mock-phone"><span class="mock-phone__island" aria-hidden="true"></span><div class="mock-screen" tabindex="0"><img src="../../assets/img/case/estados/08-falha-mobile.jpg" alt="Lista de imóveis com falha de conexão, no celular" width="244" height="563" loading="lazy"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-24">
+            <h3 class="case-sub">Acessibilidade</h3>
+            <div class="stack-16 t-body">
+              <p><strong>A acessibilidade foi considerada desde a auditoria:</strong> o site anterior apresentava problemas de contraste, e o acesso acontecia principalmente pelo celular.</p>
+              <p>Na revisão final, utilizei a <strong>WCAG 2.2, nível AA</strong>, como referência para avaliar a interface. Testei o comportamento do layout com zoom de 200% e 400%, verificando a legibilidade dos textos, a reorganização dos elementos e a preservação das funcionalidades, sem cortes ou sobreposições.</p>
+              <p>Também avaliei o contraste dos componentes e a navegação por teclado, incluindo a visibilidade e o comportamento do foco dentro dos painéis.</p>
+              <p>Os testes ajudaram a identificar possíveis barreiras de uso, especialmente para pessoas com baixa visão ou que dependem de recursos de ampliação.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 · IA -->
+      <section class="case-card reveal" aria-labelledby="s-ia">
+        <h2 class="case-card__title" id="s-ia">IA como ferramenta de apoio</h2>
+        <div class="case-card__body">
+          <h3 class="case-sub">Apoio em tarefas, revisão e QA com Claude</h3>
+          <div class="stack-16 t-body">
+            <p>O Claude foi utilizado como ferramenta de apoio ao longo do processo, auxiliando em tarefas repetitivas no Figma, revisões de consistência visual e QA do protótipo.</p>
+            <p>A ferramenta contribuiu para otimizar o fluxo de trabalho, enquanto as decisões e soluções de design permaneceram sob minha responsabilidade.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 · Próximos passos -->
+      <section class="case-card reveal" aria-labelledby="s-proximos">
+        <h2 class="case-card__title" id="s-proximos">Próximos passos</h2>
+        <div class="case-card__body">
+          <p class="t-body">As hipóteses do projeto ainda serão validadas com usuários.</p>
+          <ol class="num-list num-list--top-open" role="list">
+            <li><span class="num" aria-hidden="true">01</span><div><strong class="ink">Teste de usabilidade</strong><p>4 sessões moderadas de 30 minutos, com compradores e proprietários, utilizando o protótipo mobile. As 6 tarefas cobrem os três fluxos principais e medem taxa de conclusão e facilidade percebida (SEQ). Trata-se de uma rodada qualitativa inicial, voltada a identificar os problemas mais críticos.</p></div></li>
+            <li><span class="num" aria-hidden="true">02</span><div><strong class="ink">Métrica pós-lançamento</strong><p>Como a venda ocorre fora do site, o volume de visitas não indica sucesso. A métrica principal será o número de <strong>conversas qualificadas por semana</strong>: mensagens que citam um imóvel, pedidos de visita e formulários do Anuncie.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 9 · Aprendizados -->
+      <section class="case-card reveal" aria-labelledby="s-aprendizados">
+        <h2 class="case-card__title" id="s-aprendizados">Aprendizados</h2>
+        <div class="case-card__body">
+          <p class="t-24 destaque ink"><span class="grifo">Discordar de uma solicitação só é produtivo quando a necessidade por trás dela continua atendida.</span></p>
+          <div class="stack-16 t-body">
+            <p>As solicitações de login e de aluguel tinham motivações legítimas. Em vez de recusá-las, separei cada pedido da necessidade que o originava e propus alternativas: favoritos enviados pelo WhatsApp e uma busca por segmentos preparada para receber o aluguel.</p>
+            <p><strong>As duas propostas foram aceitas.</strong></p>
+            <p>Desde então, diante de uma solicitação com a qual não concordo, começo identificando qual problema ela pretende resolver.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer sky" aria-label="Contato e links">
+    <span class="glow glow--lime" style="--w:55.6vw;left:61%;top:587px;--glow-alpha:.28" aria-hidden="true"></span>
+
+    <a class="faixa" href="#contato" aria-label="Tem algo em mente? Bora construir juntos. Ir para o contato" data-faixa>
+      <span class="faixa__track" aria-hidden="true">
+        <span class="faixa__group">
+          <span class="faixa__text">Tem algo em mente?</span><span class="faixa__dot"></span>
+          <span class="faixa__text">Bora construir juntos</span><span class="faixa__dot"></span>
+        </span>
+        <span class="faixa__group">
+          <span class="faixa__text">Tem algo em mente?</span><span class="faixa__dot"></span>
+          <span class="faixa__text">Bora construir juntos</span><span class="faixa__dot"></span>
+        </span>
+      </span>
+    </a>
+
+    <div class="container footer__content">
+      <div class="footer__cta" id="contato" tabindex="-1">
+        <div class="footer__cta-text">
+          <p class="selo"><span class="radar" aria-hidden="true"></span>Aberta a vagas fixas e projetos freelance.</p>
+          <h2 class="t-h4 footer__cta-title">Tem algo em mente? Bora construir juntos!</h2>
+        </div>
+        <a class="btn btn--primary" href="mailto:contatodudacougo@gmail.com">
+          <span class="btn__label">Entre em contato</span>
+          <span class="btn__dot"><svg class="icon icon--rotate" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+        </a>
+      </div>
+
+      <div class="footer__links">
+        <div class="footer__col footer__col--email">
+          <h3 class="t-label">E-mail</h3>
+          <ul><li><a class="footer__link" href="mailto:contatodudacougo@gmail.com">contatodudacougo@gmail.com</a></li></ul>
+        </div>
+        <nav class="footer__col" aria-label="Navegação do rodapé">
+          <h3 class="t-label">Navegação</h3>
+          <ul>
+            <li><a class="footer__link" href="../../">Início</a></li>
+            <li><a class="footer__link" href="../../#projetos">Projetos</a></li>
+            <li><a class="footer__link" href="../../#sobre">Sobre</a></li>
+          </ul>
+        </nav>
+        <div class="footer__col">
+          <h3 class="t-label">Redes</h3>
+          <ul>
+            <li><a class="footer__link" href="https://www.linkedin.com/in/eduarda-cougo-ab62b71a4/" target="_blank" rel="noopener">LinkedIn ↗<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <li><a class="footer__link" href="https://www.instagram.com/dudacougo_/" target="_blank" rel="noopener">Instagram ↗<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <li><a class="footer__link" href="https://wa.me/5527999088977" target="_blank" rel="noopener">WhatsApp ↗<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__end">
+        <p class="footer__signature" aria-hidden="true"><span>Duda Cougo</span><span class="dot">.</span></p>
+        <div class="footer__bar t-legal">
+          <p>© 2026 Duda Cougo</p>
+          <p>Desenhado e desenvolvido por mim, do Figma ao código.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Voltar ao topo" data-to-top>
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </button>
+
+  <div class="grain" aria-hidden="true"></div>
+</body>
+</html>

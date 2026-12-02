@@ -1,0 +1,202 @@
+/* ==========================================================================
+   HOME — hero, projetos e sobre
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-top: clamp(48px, 26px + 5.6vw, 106px);
+  padding-bottom: var(--gap-before-separator);
+}
+.hero__content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-64);
+}
+.hero__title {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-24);
+  flex: 0 1 810px;
+}
+.hero__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  /* 250 px em 1440 (Hero Display) e diminui com a tela */
+  font-size: clamp(64px, 17.36vw, 250px);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+}
+.hero__line { display: block; overflow: clip; overflow-clip-margin: 0.2em; padding-bottom: 0.04em; }
+.hero__line > span { display: inline-block; }
+.hero__dot { display: inline-block; color: var(--color-lime-500); }
+
+.hero__apoio {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-32);
+  flex: 1 1 0;
+  min-width: 260px;
+}
+.hero__apoio .t-body { max-width: 373px; }
+
+/* Entrada: o nome sobe de uma máscara, o ponto cai e quica, o botão surge por último */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__selo { animation: rise 700ms var(--ease-out) backwards; }
+  .hero__line > span { animation: line-up 900ms var(--ease-out) backwards; }
+  .hero__line:nth-child(2) > span { animation-delay: 90ms; }
+  .hero__dot { animation: dot-drop 900ms cubic-bezier(0.34, 1.4, 0.64, 1) 700ms backwards; }
+  .hero__apoio .t-body { animation: rise 800ms var(--ease-out) 350ms backwards; }
+  .hero__apoio .btn { animation: rise 800ms var(--ease-out) 900ms backwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__title, .hero__apoio { animation: fade-in 400ms linear backwards; }
+}
+@keyframes line-up { from { transform: translateY(105%); } }
+@keyframes dot-drop {
+  0% { transform: translateY(-1.2em); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: none; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+/* ---------- Projetos ---------- */
+.projetos__content {
+  display: grid;
+  gap: var(--gap-title-content);
+  padding-top: var(--gap-after-separator);
+  padding-bottom: var(--gap-before-separator);
+}
+.projetos__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-24);
+  align-items: stretch;
+}
+.projetos__cards > li { display: grid; }
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-8) var(--space-8) var(--space-32);
+  border-radius: var(--radius-24);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+  transition: transform 400ms var(--ease-out);
+}
+.project-card__cover {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-16);
+  background: var(--color-blue-50);
+  aspect-ratio: 612 / 397;
+}
+.project-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-out);
+}
+.project-card__text {
+  display: grid;
+  gap: var(--space-24);
+  padding-inline: var(--space-24);
+}
+.project-card__title { display: grid; gap: var(--space-16); }
+.project-card__eyebrow {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--color-muted);
+  text-transform: uppercase;
+}
+.project-card__heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-32);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+@media (hover: hover) and (pointer: fine) {
+  a.project-card:hover { transform: translateY(-4px); }
+  a.project-card:hover .project-card__cover img { transform: scale(1.02); }
+}
+a.project-card:focus-visible { outline-offset: 4px; }
+
+/* ---------- Sobre ---------- */
+.sobre__wrap {
+  display: grid;
+  gap: var(--gap-title-content);
+  padding-top: var(--gap-after-separator);
+  padding-bottom: 20px; /* compensa a moldura deslocada */
+}
+.sobre__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-64);
+}
+.sobre__foto {
+  position: relative;
+  flex: 0 1 519px;
+  aspect-ratio: 519 / 649;
+  margin-right: 20px;
+}
+.sobre__foto img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-24);
+}
+.sobre__moldura {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-24);
+  transform: translate(20px, 20px);
+  transition: transform 500ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sobre__foto:hover .sobre__moldura { transform: translate(10px, 10px); }
+}
+
+.sobre__texto {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-32);
+  flex: 0 1 628px;
+}
+.sobre__copy { display: grid; gap: var(--space-24); }
+.sobre__frase {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-32);
+  line-height: 1.25;
+  color: var(--color-muted);
+}
+.sobre__paragrafos { display: grid; gap: var(--space-16); }
+
+/* ==========================================================================
+   Responsivo
+   ========================================================================== */
+@media (max-width: 1023.98px) {
+  .hero__content { flex-direction: column; align-items: flex-start; gap: var(--space-32); }
+  .hero__title { flex: none; }
+  /* nome empilhado ocupa a largura útil ("Cougo." cabe na coluna) */
+  .hero__name { font-size: clamp(64px, (100vw - 2 * var(--page-margin)) / 3.3, 200px); }
+  .hero__apoio { gap: var(--space-24); }
+  .hero__apoio .t-body { max-width: 480px; }
+
+  .sobre__content { flex-direction: column; align-items: stretch; }
+  .sobre__foto { flex: none; width: min(100% - 20px, 460px); margin-inline: auto; }
+  .sobre__texto { flex: none; }
+}
+
+@media (max-width: 767.98px) {
+  .projetos__cards { grid-template-columns: 1fr; gap: var(--space-16); }
+  .project-card { padding-bottom: var(--space-24); gap: var(--space-16); }
+  .project-card__text { padding-inline: var(--space-16); gap: var(--space-16); }
+  .sobre__foto { width: calc(100% - 12px); margin-right: 12px; }
+  .sobre__moldura { transform: translate(12px, 12px); }
+}

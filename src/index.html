@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duda Cougo · UX/UI & Product Designer</title>
+  <meta name="description" content="Portfólio de Duda Cougo, UX/UI e Product Designer. Projetos, processo e contato.">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta property="og:title" content="Duda Cougo · UX/UI & Product Designer">
+  <meta property="og:description" content="Portfólio de Duda Cougo, UX/UI e Product Designer.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <!-- Ícones (desenhados uma vez e reutilizados com <use>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M17 15V7H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5V19M19 12L12 19L5 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12L12 5L19 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M2 8H14M8 2C9.67 3.8 10.47 5.8 10.47 8C10.47 10.2 9.67 12.2 8 14C6.33 12.2 5.53 10.2 5.53 8C5.53 5.8 6.33 3.8 8 2Z"/></g></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 16 16"><path d="M4 6L8 10L12 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8H20M4 16H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" data-header>
+    <div class="container navbar">
+      <a class="navbar__logo" href="./" aria-label="Duda Cougo, página inicial">
+        <img src="assets/icons/favicon.svg" alt="" width="40" height="40">
+      </a>
+
+      <nav class="nav-island" aria-label="Principal">
+        <a class="nav-link" href="./" aria-current="page"><span class="nav-indicator" aria-hidden="true"></span>Início</a>
+        <a class="nav-link" href="#projetos">Projetos</a>
+        <a class="nav-link" href="#sobre">Sobre</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <div class="lang" data-lang>
+          <button class="lang__button" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="Idioma: Português">
+            <svg class="icon icon--16" aria-hidden="true"><use href="#i-globe"/></svg>
+            <span aria-hidden="true">PT</span>
+            <svg class="icon icon--16 lang__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="lang__menu" id="lang-menu" hidden>
+            <button class="lang__item" type="button" aria-current="true" lang="pt-BR">Português</button>
+            <button class="lang__item" type="button" aria-disabled="true" lang="en">English <span>· em breve</span></button>
+          </div>
+        </div>
+
+        <a class="btn btn--primary navbar__cta" href="#contato">
+          <span class="btn__label">Fale comigo</span>
+          <span class="btn__dot"><svg class="icon icon--rotate" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-drawer" data-menu-open>
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+          <span class="visually-hidden">Abrir menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu do celular: gaveta clara -->
+  <div class="drawer" id="menu-drawer" hidden data-drawer>
+    <div class="drawer__veil" data-menu-close></div>
+    <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="drawer__top">
+        <img src="assets/icons/favicon.svg" alt="" width="40" height="40">
+        <button class="menu-toggle" type="button" data-menu-close style="display:grid">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+          <span class="visually-hidden">Fechar menu</span>
+        </button>
+      </div>
+      <nav aria-label="Principal (celular)">
+        <ul class="drawer__links">
+          <li><a class="drawer__link" href="./" aria-current="page" data-menu-close><span class="nav-indicator" aria-hidden="true"></span>Início</a></li>
+          <li><a class="drawer__link" href="#projetos" data-menu-close>Projetos</a></li>
+          <li><a class="drawer__link" href="#sobre" data-menu-close>Sobre</a></li>
+        </ul>
+      </nav>
+      <div class="drawer__sep"></div>
+      <a class="btn btn--primary btn--block" href="#contato" data-menu-close>
+        <span class="btn__label">Fale comigo</span>
+        <span class="btn__dot"><svg class="icon icon--rotate" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a>
+    </div>
+  </div>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- ============ HERO ============ -->
+    <section class="hero sky" aria-labelledby="hero-title">
+      <span class="glow glow--lime glow--float-a" style="--w:62.5vw;left:55.6%;top:-340px;--glow-alpha:.3" aria-hidden="true"></span>
+      <span class="glow glow--blue glow--float-b" style="--w:57vw;left:-19.4%;top:480px;--glow-alpha:.28" aria-hidden="true"></span>
+
+      <div class="container hero__content">
+        <div class="hero__title">
+          <p class="selo hero__selo"><span class="radar" aria-hidden="true"></span>UX/UI &amp; Product Designer</p>
+          <h1 class="hero__name" id="hero-title" aria-label="Duda Cougo">
+            <span class="hero__line"><span>Duda</span></span>
+            <span class="hero__line"><span>Cougo<span class="hero__dot">.</span></span></span>
+          </h1>
+        </div>
+        <div class="hero__apoio">
+          <p class="t-body">Gosto de entender como as pessoas pensam, o que precisam e onde encontram dificuldades. No UX/UI, transformo essa curiosidade em soluções digitais, pensando em cada detalhe da experiência do usuário.</p>
+          <a class="btn btn--primary" href="#projetos">
+            <span class="btn__label">Ver projetos</span>
+            <span class="btn__dot"><svg class="icon icon--down" aria-hidden="true"><use href="#i-arrow-down"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJETOS ============ -->
+    <section class="projetos sky" id="projetos" aria-labelledby="projetos-title">
+      <span class="glow glow--lime" style="--w:55.6vw;left:62.5%;top:526px;--glow-alpha:.26" aria-hidden="true"></span>
+      <span class="glow glow--blue" style="--w:57vw;left:-20.8%;top:887px;--glow-alpha:.3" aria-hidden="true"></span>
+
+      <div class="container separator" data-separator aria-hidden="true">
+        <svg class="separator__line" viewBox="0 0 1280 72" preserveAspectRatio="none"><path d="M0 64C320 0 960 0 1280 64"/></svg>
+        <span class="separator__dot"></span>
+      </div>
+
+      <div class="container projetos__content">
+        <header class="section-head reveal">
+          <p class="t-label">Portfólio</p>
+          <h2 class="t-h1" id="projetos-title">Meus projetos</h2>
+        </header>
+
+        <ul class="projetos__cards" role="list">
+          <li class="reveal">
+            <a class="project-card" href="projetos/bela-vila/">
+              <span class="project-card__cover">
+                <img src="assets/img/capa-bela-vila.jpg" alt="Site da Bela Vila Imobiliária aberto em um notebook" width="1224" height="796" loading="lazy" decoding="async">
+              </span>
+              <span class="project-card__text">
+                <span class="selos">
+                  <span class="selo"><span class="radar" aria-hidden="true"></span>Concluído</span>
+                  <span class="selo">Desktop + Mobile</span>
+                </span>
+                <span class="project-card__title">
+                  <span class="project-card__eyebrow">Site Bela Vila Imobiliária</span>
+                  <span class="project-card__heading">Redesenhando a jornada de busca e conversão em um site imobiliário</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="reveal">
+            <div class="project-card project-card--soon">
+              <span class="project-card__cover">
+                <img src="assets/img/capa-quites.jpg" alt="Tela de abertura do app Quites em um celular" width="1224" height="796" loading="lazy" decoding="async">
+              </span>
+              <span class="project-card__text">
+                <span class="selos">
+                  <span class="selo"><span class="radar" aria-hidden="true"></span>Em desenvolvimento</span>
+                  <span class="selo">Mobile</span>
+                </span>
+                <span class="project-card__title">
+                  <span class="project-card__eyebrow">App Quites</span>
+                  <span class="project-card__heading">Uma nova abordagem para apps de divisão de despesas.</span>
+                </span>
+              </span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="sobre sky" id="sobre" aria-labelledby="sobre-title">
+      <span class="glow glow--blue" style="--w:57vw;left:-22%;top:927px;--glow-alpha:.28" aria-hidden="true"></span>
+      <span class="glow glow--lime" style="--w:55.6vw;left:61%;top:1007px;--glow-alpha:.28" aria-hidden="true"></span>
+
+      <div class="container separator separator--up" data-separator aria-hidden="true">
+        <svg class="separator__line" viewBox="0 0 1280 72" preserveAspectRatio="none"><path d="M0 64C320 0 960 0 1280 64"/></svg>
+        <span class="separator__dot"></span>
+      </div>
+
+      <div class="container sobre__wrap">
+        <header class="section-head reveal">
+          <p class="t-label">Um pouco</p>
+          <h2 class="t-h1" id="sobre-title">Sobre mim</h2>
+        </header>
+
+        <div class="sobre__content">
+          <figure class="sobre__foto reveal">
+            <span class="sobre__moldura" aria-hidden="true"></span>
+            <img src="assets/img/duda-cougo.jpg" alt="Duda Cougo sorrindo, com o rosto apoiado na mão" width="815" height="1019" loading="lazy" decoding="async">
+          </figure>
+
+          <div class="sobre__texto">
+            <div class="sobre__copy">
+              <p class="sobre__frase reveal">Comecei na publicidade.<br>Hoje, desenho experiências digitais.</p>
+              <div class="sobre__paragrafos t-body">
+                <p>Me formei em Publicidade e Propaganda pela UFES e passei mais de 5 anos trabalhando com design gráfico, redação e comunicação digital. Nesse percurso, descobri que o que mais me interessava era entender <strong class="grifo">como as pessoas percebem, interpretam e interagem</strong> com aquilo que criamos.</p>
+                <p>Em 2026, direcionei esse olhar para o <strong class="grifo">UX/UI Design e o Design de Produto</strong><strong>.</strong> Hoje, atuo em projetos que vão da pesquisa à prototipação, passando por arquitetura da informação, fluxos e design systems. Também experimento novas formas de conectar design e desenvolvimento, usando IA, o Figma MCP e o Claude Code para prototipar, implementar e publicar produtos digitais.</p>
+                <p>No fundo, muita coisa continua igual: <strong class="grifo">sigo curiosa sobre pessoas, problemas e possibilidades</strong><strong>.</strong> Só encontrei novas maneiras de transformar essa curiosidade em experiências.</p>
+              </div>
+            </div>
+            <a class="btn btn--primary" href="#contato">
+              <span class="btn__label">Fale comigo</span>
+              <span class="btn__dot"><svg class="icon icon--rotate" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer sky" aria-label="Contato e links">
+    <span class="glow glow--lime" style="--w:55.6vw;left:61%;top:587px;--glow-alpha:.28" aria-hidden="true"></span>
+
+    <a class="faixa" href="#contato" aria-label="Tem algo em mente? Bora construir juntos. Ir para o contato" data-faixa>
+      <span class="faixa__track" aria-hidden="true">
+        <span class="faixa__group">
+          <span class="faixa__text">Tem algo em mente?</span><span class="faixa__dot"></span>
+          <span class="faixa__text">Bora construir juntos</span><span class="faixa__dot"></span>
+        </span>
+        <span class="faixa__group">
+          <span class="faixa__text">Tem algo em mente?</span><span class="faixa__dot"></span>
+          <span class="faixa__text">Bora construir juntos</span><span class="faixa__dot"></span>
+        </span>
+      </span>
+    </a>
+
+    <div class="container footer__content">
+      <div class="footer__cta" id="contato" tabindex="-1">
+        <div class="footer__cta-text">
+          <p class="selo"><span class="radar" aria-hidden="true"></span>Aberta a vagas fixas e projetos freelance.</p>
+          <h2 class="t-h4 footer__cta-title">Tem algo em mente? Bora construir juntos!</h2>
+        </div>
+        <a class="btn btn--primary" href="mailto:contatodudacougo@gmail.com">
+          <span class="btn__label">Entre em contato</span>
+          <span class="btn__dot"><svg class="icon icon--rotate" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+        </a>
+      </div>
+
+      <div class="footer__links">
+        <div class="footer__col footer__col--email">
+          <h3 class="t-label">E-mail</h3>
+          <ul><li><a class="footer__link" href="mailto:contatodudacougo@gmail.com">contatodudacougo@gmail.com</a></li></ul>
+        </div>
+        <nav class="footer__col" aria-label="Navegação do rodapé">
+          <h3 class="t-label">Navegação</h3>
+          <ul>
+            <li><a class="footer__link" href="./">Início</a></li>
+            <li><a class="footer__link" href="#projetos">Projetos</a></li>
+            <li><a class="footer__link" href="#sobre">Sobre</a></li>
+          </ul>
+        </nav>
+        <div class="footer__col">
+          <h3 class="t-label">Redes</h3>
+          <ul>
+            <li><a class="footer__link" href="https://www.linkedin.com/in/eduarda-cougo-ab62b71a4/" target="_blank" rel="noopener">LinkedIn ↗<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <li><a class="footer__link" href="https://www.instagram.com/dudacougo_/" target="_blank" rel="noopener">Instagram ↗<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <li><a class="footer__link" href="https://wa.me/5527999088977" target="_blank" rel="noopener">WhatsApp ↗<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__end">
+        <p class="footer__signature" aria-hidden="true" data-signature><span class="footer__signature-name">Duda Cougo</span><span class="dot">.</span></p>
+        <div class="footer__bar t-legal">
+          <p>© 2026 Duda Cougo</p>
+          <p>Desenhado e desenvolvido por mim, do Figma ao código.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Voltar ao topo" data-to-top>
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </button>
+
+  <div class="grain" aria-hidden="true"></div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+/* ==========================================================================
+   TOKENS — valores do Figma ("Duda Portfólio VF")
+   Fonte de verdade: variáveis e estilos do Figma + docs/DECISIONS.md.
+   Os nomes seguem o Figma: Colors/base/ink → --color-ink, space/24 → --space-24.
+   ========================================================================== */
+
+:root {
+  /* ---------- Cores (Colors/*) ---------- */
+  --color-ink: #20211f;          /* base/ink = neutral/500 */
+  --color-muted: #5f625b;        /* base/muted — texto corrido */
+  --color-off-white: #f7f7f2;    /* base/off-white — fundo */
+  --color-white: #ffffff;        /* base/white — cards */
+  --color-neutral-50: #e9e9e9;
+  --color-neutral-100: #d2d3d2;  /* linhas e curvas */
+  --color-neutral-200: #a6a6a5;
+  --color-lime-100: #f7fde1;
+  --color-lime-500: #d9f76a;     /* assinatura */
+  --color-blue-50: #f6f8ff;
+  --color-blue-100: #eef1ff;     /* selos */
+  --color-blue-500: #a9b9ff;     /* anel do radar */
+
+  /* Cores com opacidade (exceções documentadas, sem variável no Figma) */
+  --ink-5: rgb(32 33 31 / 0.05);
+  --ink-6: rgb(32 33 31 / 0.06);
+  --ink-8: rgb(32 33 31 / 0.08);
+  --ink-22: rgb(32 33 31 / 0.22);
+
+  /* ---------- Espaços (space/*) ---------- */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+  --space-128: 128px;
+
+  /* Espaços fluidos: valor do desktop → valor do mobile (escala de 01/12 no DECISIONS.md).
+     clamp(mínimo no celular, fórmula que cresce com a tela, máximo no desktop). */
+  --page-margin: clamp(24px, 5.56vw, 80px);              /* 24 → 80 */
+  --gap-before-separator: clamp(64px, 40px + 3.9vw, 96px); /* 64 → 96 */
+  --gap-after-separator: clamp(40px, 22px + 2.9vw, 64px);  /* 40 → 64 */
+  --gap-title-content: clamp(40px, 22px + 2.9vw, 64px);    /* 40 → 64 */
+  --gap-blocks: clamp(32px, 26px + 1vw, 40px);            /* 32 → 40 */
+  --gap-text: clamp(24px, 19px + 0.8vw, 32px);            /* 24 → 32 */
+  --section-end: clamp(80px, 50px + 5.4vw, 128px);        /* 80 → 128 */
+  --card-padding: clamp(24px, 4.45vw, 64px);              /* 24 → 64 */
+
+  /* ---------- Tamanhos e raios ---------- */
+  --control-40: 40px;
+  --control-48: 48px;
+  --control-56: 56px;
+  --radius-16: 16px;
+  --radius-24: 24px;
+  --radius-full: 999px;
+  --content-max: 1280px;
+
+  /* ---------- Sombras (Effects/*) ---------- */
+  --shadow-card:
+    0 1px 2px rgb(32 33 31 / 0.04),
+    0 4px 12px -2px rgb(32 33 31 / 0.04),
+    0 20px 40px -16px rgb(32 33 31 / 0.12);
+  --shadow-floating:
+    0 1px 2px rgb(32 33 31 / 0.04),
+    0 8px 24px -6px rgb(32 33 31 / 0.14);
+
+  /* ---------- Tipografia ---------- */
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "DM Sans", system-ui, sans-serif;
+
+  /* Tamanhos fluidos (desktop → mobile, tabela de 01/12) */
+  --text-14: 14px;
+  --text-16: 16px;
+  --text-18: clamp(16px, 15.25px + 0.19vw, 18px);   /* texto corrido: 18 → 16 */
+  --text-24: clamp(18px, 15.7px + 0.57vw, 24px);    /* 24 Medium → 18 */
+  --text-32: clamp(24px, 21px + 0.76vw, 32px);      /* H4 32 → 24 */
+  --text-40: clamp(32px, 29px + 0.76vw, 40px);      /* 40 → 32 */
+  --text-64: clamp(40px, 31px + 2.29vw, 64px);      /* H1 64 → 40 */
+  --text-80: clamp(48px, 36px + 3.05vw, 80px);      /* Display 80 → 48 */
+  --text-160: clamp(80px, 50px + 7.6vw, 160px);     /* Faixa 160 → 80 */
+
+  /* ---------- Movimento ---------- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);       /* varredura do botão, entradas */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);   /* indicador da navegação */
+  --ease-expand: cubic-bezier(0.2, 0.7, 0.2, 1);    /* "Ler mais" */
+}

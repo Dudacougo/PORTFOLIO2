@@ -1,0 +1,12 @@
+# Só o site vai para o GitHub (repositório público).
+# Tudo o que não está liberado abaixo fica apenas no computador:
+# docs/, .claude/, .impeccable/, _gravacoes/, CLAUDE.md etc.
+/*
+!/src/
+!/README.md
+!/.gitignore
+
+# Arquivos de sistema
+desktop.ini
+.DS_Store
+Thumbs.db
