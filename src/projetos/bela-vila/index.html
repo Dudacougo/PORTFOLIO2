@@ -40,9 +40,10 @@
       <a class="navbar__logo" href="../../" aria-label="Duda Cougo, página inicial">
         <img src="../../assets/icons/favicon.svg" alt="" width="40" height="40">
       </a>
-      <nav class="nav-island" aria-label="Principal">
+      <nav class="nav-island" aria-label="Principal" data-nav>
+        <span class="nav-indicator" aria-hidden="true"></span>
         <a class="nav-link" href="../../">Início</a>
-        <a class="nav-link" href="../../#projetos" aria-current="page"><span class="nav-indicator" aria-hidden="true"></span>Projetos</a>
+        <a class="nav-link" href="../../#projetos" aria-current="page">Projetos</a>
         <a class="nav-link" href="../../#sobre">Sobre</a>
       </nav>
       <div class="navbar__actions">
@@ -54,7 +55,7 @@
           </button>
           <div class="lang__menu" id="lang-menu" hidden>
             <button class="lang__item" type="button" aria-current="true" lang="pt-BR">Português</button>
-            <button class="lang__item" type="button" aria-disabled="true" lang="en">English <span>· em breve</span></button>
+            <button class="lang__item" type="button" aria-disabled="true">Inglês <span>em breve</span></button>
           </div>
         </div>
         <a class="btn btn--primary navbar__cta" href="#contato">

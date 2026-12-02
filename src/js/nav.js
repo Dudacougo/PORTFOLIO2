@@ -1,0 +1,61 @@
+// Navegação: um único indicador lima desliza até o link da seção atual.
+// Na Home, o link muda sozinho conforme a rolagem (Início, Projetos, Sobre)
+// e também na hora do clique.
+export function initNav() {
+  const island = document.querySelector('[data-nav]');
+  if (!island) return;
+  const indicator = island.querySelector('.nav-indicator');
+  const links = [...island.querySelectorAll('.nav-link')];
+  const drawerLinks = [...document.querySelectorAll('.drawer__link[data-section]')];
+
+  const place = (link, animate = true) => {
+    if (!link) { island.style.setProperty('--ind-o', 0); return; }
+    if (!animate) indicator.style.transition = 'none';
+    island.style.setProperty('--ind-x', `${link.offsetLeft}px`);
+    island.style.setProperty('--ind-w', `${link.offsetWidth}px`);
+    island.style.setProperty('--ind-o', 1);
+    if (!animate) { indicator.getBoundingClientRect(); indicator.style.transition = ''; }
+  };
+
+  const setCurrent = (section) => {
+    [...links, ...drawerLinks].forEach((a) => {
+      if (!a.dataset.section) return;
+      if (a.dataset.section === section) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    place(links.find((a) => a.getAttribute('aria-current')));
+  };
+
+  place(links.find((a) => a.getAttribute('aria-current')), false);
+  window.addEventListener('resize', () => place(links.find((a) => a.getAttribute('aria-current')), false));
+  document.fonts?.ready.then(() => place(links.find((a) => a.getAttribute('aria-current')), false));
+
+  // Só a Home tem seções com âncora
+  const sections = links
+    .map((a) => a.dataset.section && document.getElementById(a.dataset.section))
+    .filter(Boolean);
+  if (!sections.length) return;
+
+  // Clique: marca na hora (a rolagem suave acontece pelo CSS)
+  [...links, ...drawerLinks].forEach((a) =>
+    a.addEventListener('click', () => a.dataset.section && setCurrent(a.dataset.section))
+  );
+
+  // Rolagem: a seção atual é a última cujo topo já passou de 40% da tela
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const line = window.innerHeight * 0.4;
+      let current = sections[0].id;
+      sections.forEach((s) => { if (s.getBoundingClientRect().top <= line) current = s.id; });
+      // no fim da página, o footer conta como "Sobre"
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1].id;
+      if (!links.find((a) => a.dataset.section === current)?.hasAttribute('aria-current')) setCurrent(current);
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}

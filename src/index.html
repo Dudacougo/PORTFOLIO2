@@ -39,10 +39,11 @@
         <img src="assets/icons/favicon.svg" alt="" width="40" height="40">
       </a>
 
-      <nav class="nav-island" aria-label="Principal">
-        <a class="nav-link" href="./" aria-current="page"><span class="nav-indicator" aria-hidden="true"></span>Início</a>
-        <a class="nav-link" href="#projetos">Projetos</a>
-        <a class="nav-link" href="#sobre">Sobre</a>
+      <nav class="nav-island" aria-label="Principal" data-nav>
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <a class="nav-link" href="#inicio" data-section="inicio" aria-current="page">Início</a>
+        <a class="nav-link" href="#projetos" data-section="projetos">Projetos</a>
+        <a class="nav-link" href="#sobre" data-section="sobre">Sobre</a>
       </nav>
 
       <div class="navbar__actions">
@@ -54,7 +55,7 @@
           </button>
           <div class="lang__menu" id="lang-menu" hidden>
             <button class="lang__item" type="button" aria-current="true" lang="pt-BR">Português</button>
-            <button class="lang__item" type="button" aria-disabled="true" lang="en">English <span>· em breve</span></button>
+            <button class="lang__item" type="button" aria-disabled="true">Inglês <span>em breve</span></button>
           </div>
         </div>
 
@@ -84,9 +85,9 @@
       </div>
       <nav aria-label="Principal (celular)">
         <ul class="drawer__links">
-          <li><a class="drawer__link" href="./" aria-current="page" data-menu-close><span class="nav-indicator" aria-hidden="true"></span>Início</a></li>
-          <li><a class="drawer__link" href="#projetos" data-menu-close>Projetos</a></li>
-          <li><a class="drawer__link" href="#sobre" data-menu-close>Sobre</a></li>
+          <li><a class="drawer__link" href="#inicio" data-section="inicio" aria-current="page" data-menu-close><span class="nav-indicator" aria-hidden="true"></span>Início</a></li>
+          <li><a class="drawer__link" href="#projetos" data-section="projetos" data-menu-close><span class="nav-indicator" aria-hidden="true"></span>Projetos</a></li>
+          <li><a class="drawer__link" href="#sobre" data-section="sobre" data-menu-close><span class="nav-indicator" aria-hidden="true"></span>Sobre</a></li>
         </ul>
       </nav>
       <div class="drawer__sep"></div>
@@ -99,7 +100,7 @@
 
   <main id="conteudo" tabindex="-1">
     <!-- ============ HERO ============ -->
-    <section class="hero sky" aria-labelledby="hero-title">
+    <section class="hero sky" id="inicio" aria-labelledby="hero-title">
       <span class="glow glow--lime glow--float-a" style="--w:62.5vw;left:55.6%;top:-340px;--glow-alpha:.3" aria-hidden="true"></span>
       <span class="glow glow--blue glow--float-b" style="--w:57vw;left:-19.4%;top:480px;--glow-alpha:.28" aria-hidden="true"></span>
 
@@ -139,7 +140,7 @@
 
         <ul class="projetos__cards" role="list">
           <li class="reveal">
-            <a class="project-card" href="projetos/bela-vila/">
+            <a class="project-card" href="projetos/bela-vila/" data-cursor="Ver projeto" data-cursor-style="ver">
               <span class="project-card__cover">
                 <img src="assets/img/capa-bela-vila.jpg" alt="Site da Bela Vila Imobiliária aberto em um notebook" width="1224" height="796" loading="lazy" decoding="async">
               </span>
@@ -156,7 +157,7 @@
             </a>
           </li>
           <li class="reveal">
-            <div class="project-card project-card--soon">
+            <div class="project-card project-card--soon" data-cursor="Em desenvolvimento" data-cursor-style="dev">
               <span class="project-card__cover">
                 <img src="assets/img/capa-quites.jpg" alt="Tela de abertura do app Quites em um celular" width="1224" height="796" loading="lazy" decoding="async">
               </span>
@@ -254,7 +255,7 @@
         <nav class="footer__col" aria-label="Navegação do rodapé">
           <h3 class="t-label">Navegação</h3>
           <ul>
-            <li><a class="footer__link" href="./">Início</a></li>
+            <li><a class="footer__link" href="#inicio">Início</a></li>
             <li><a class="footer__link" href="#projetos">Projetos</a></li>
             <li><a class="footer__link" href="#sobre">Sobre</a></li>
           </ul>
