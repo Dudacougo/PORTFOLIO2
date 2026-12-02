@@ -418,7 +418,9 @@
 .faixa {
   display: block;
   overflow: hidden;
-  padding-block: 0.04em 0.16em; /* espaço para as pernas do g e do j */
+  font-size: var(--text-160); /* fica aqui para o "em" da folga valer o tamanho das letras */
+  padding-block: 0.04em 0.2em; /* espaço para as pernas do g e do j */
+  margin-block: -0.04em -0.2em; /* a folga não empurra o que vem antes e depois */
   color: var(--color-ink);
 }
 .faixa__track {
@@ -433,7 +435,6 @@
   padding-right: var(--space-64);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--text-160);
   line-height: 1;
   letter-spacing: -0.035em;
   white-space: nowrap;
