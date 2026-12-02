@@ -325,6 +325,11 @@
   transform: translateX(-50%);
 }
 .mock-phone .mock-screen { aspect-ratio: 244 / 563; border-radius: 32px; }
+/* A barra de rolagem não acompanha o canto arredondado e vazava para fora da tela.
+   No celular ela fica escondida (como num celular de verdade); a rolagem continua
+   funcionando e o selo "Role dentro das telas para ver" avisa que dá para rolar. */
+.mock-phone .mock-screen { scrollbar-width: none; }
+.mock-phone .mock-screen::-webkit-scrollbar { display: none; }
 
 .mock-screen {
   overflow: auto;
