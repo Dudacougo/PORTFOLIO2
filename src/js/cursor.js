@@ -10,10 +10,11 @@ export function initCursor() {
   const cursor = document.createElement('div');
   cursor.className = 'cursor';
   cursor.setAttribute('aria-hidden', 'true');
-  cursor.innerHTML = '<span class="cursor__dot"></span><span class="cursor__label"></span>';
+  // O selo copia o botão Primary 48: texto à esquerda + bolinha com ícone à direita
+  cursor.innerHTML = '<span class="cursor__dot"></span><span class="cursor__label"><span class="cursor__text"></span><span class="cursor__icon"></span></span>';
   document.body.appendChild(cursor);
   document.documentElement.classList.add('has-cursor');
-  const label = cursor.querySelector('.cursor__label');
+  const label = cursor.querySelector('.cursor__text');
 
   let x = -100, y = -100, cx = x, cy = y;
   let mx = 0, my = 0, ax = 0, ay = 0; // aurora: -1 a 1

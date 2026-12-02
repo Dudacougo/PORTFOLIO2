@@ -659,46 +659,60 @@
 .cursor[data-mode="hover"] .cursor__dot { transform: translate(-50%, -50%) scale(2.6); background: rgb(217 247 106 / 0.55); box-shadow: 0 0 0 0.6px var(--color-ink); }
 .cursor.is-down .cursor__dot { transform: translate(-50%, -50%) scale(0.8); }
 
-/* O cursor vira um selo sobre os cards de projeto */
+/* O cursor vira um selo sobre os cards de projeto.
+   Mesmo desenho do botão Primary 48 (Figma › 01 — BUTTONS):
+   cápsula de 48 px, contorno 1,5 px, texto à esquerda e bolinha de 40 px com o ícone à direita. */
 .cursor__label {
   position: absolute;
   display: inline-flex;
   align-items: center;
   gap: var(--space-8);
-  padding: var(--space-8) var(--space-16);
+  height: var(--control-48);
+  padding-inline: var(--space-24) 4px;
+  border: 1.5px solid;
   border-radius: var(--radius-full);
   font-size: 16px;
   font-weight: 500;
-  line-height: 24px;
+  line-height: 28px;
   white-space: nowrap;
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.6);
   transition: transform 260ms var(--ease-out), opacity 200ms;
 }
-.cursor[data-mode="ver"] .cursor__label,
-.cursor[data-mode="obra"] .cursor__label { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-.cursor[data-mode="ver"] .cursor__dot,
-.cursor[data-mode="obra"] .cursor__dot { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
-.cursor[data-mode="ver"] .cursor__label { background: var(--color-lime-500); color: var(--color-ink); box-shadow: 0 0 0 1.5px var(--color-ink); }
-
-/* Ícones do selo: desenhados com máscara, pegam a cor do texto (currentColor) */
-.cursor[data-mode="ver"] .cursor__label::after,
-.cursor[data-mode="obra"] .cursor__label::before {
-  content: "";
-  width: 20px;
-  height: 20px;
+.cursor__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
   flex: none;
+}
+/* O ícone é desenhado com máscara e pega a cor da bolinha (currentColor) */
+.cursor__icon::before {
+  content: "";
+  width: 24px;
+  height: 24px;
   background: currentColor;
   -webkit-mask: var(--cursor-icon) center / contain no-repeat;
           mask: var(--cursor-icon) center / contain no-repeat;
 }
-/* Mesma seta do botão "Fale comigo" (#i-arrow-up-right) */
-.cursor[data-mode="ver"] .cursor__label::after {
+.cursor[data-mode="ver"] .cursor__label,
+.cursor[data-mode="obra"] .cursor__label { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.cursor[data-mode="ver"] .cursor__dot,
+.cursor[data-mode="obra"] .cursor__dot { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+
+/* Bela Vila: igual ao Primary — lima, contorno ink, bolinha ink com seta lima (#i-arrow-up-right) */
+.cursor[data-mode="ver"] .cursor__label { background: var(--color-lime-500); border-color: var(--color-ink); color: var(--color-ink); }
+.cursor[data-mode="ver"] .cursor__icon {
+  background: var(--color-ink);
+  color: var(--color-lime-500);
   --cursor-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 17L17 7M17 15V7H9' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
-/* Quites: selo preto, texto branco e cone de obra */
-.cursor[data-mode="obra"] .cursor__label { background: var(--color-ink); color: #fff; box-shadow: var(--shadow-floating); }
-.cursor[data-mode="obra"] .cursor__label::before {
+/* Quites: o inverso — preto, contorno lima, texto branco, bolinha lima com cone de obra ink */
+.cursor[data-mode="obra"] .cursor__label { background: var(--color-ink); border-color: var(--color-lime-500); color: var(--color-white); }
+.cursor[data-mode="obra"] .cursor__icon {
+  background: var(--color-lime-500);
+  color: var(--color-ink);
   --cursor-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16.05 10.966a5 2.5 0 0 1-8.1 0'/%3E%3Cpath d='m16.923 14.049 4.48 2.04a1 1 0 0 1 .001 1.831l-8.574 3.9a2 2 0 0 1-1.66 0l-8.574-3.91a1 1 0 0 1 0-1.83l4.484-2.04'/%3E%3Cpath d='M16.949 14.14a5 2.5 0 1 1-9.9 0L10.063 3.5a2 2 0 0 1 3.874 0z'/%3E%3Cpath d='M9.194 6.57a5 2.5 0 0 0 5.61 0'/%3E%3C/svg%3E");
 }
 @media (prefers-reduced-motion: reduce) {
