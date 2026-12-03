@@ -10,6 +10,9 @@
 /* ---------- Topo ---------- */
 .case-top__inner {
   display: grid;
+  /* minmax(0, 1fr): a coluna não cresce além do container quando um filho
+     (título grande, janela da hero) tem largura mínima maior que a tela */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-40);
   padding-top: var(--space-40);
   padding-bottom: var(--gap-before-separator);
@@ -101,12 +104,14 @@
 /* ---------- Cards das seções ---------- */
 .case-cards {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* evita que um filho largo estique a coluna */
   gap: var(--space-16);
   padding-top: var(--gap-after-separator);
 }
 
 .case-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-24);
   padding: var(--card-padding);
   border-radius: var(--radius-24);
@@ -120,7 +125,7 @@
   font-size: var(--text-64);
   line-height: 1.125;
 }
-.case-card__body { display: grid; gap: var(--gap-text); }
+.case-card__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-text); }
 .case-card__body--40 { gap: var(--space-40); }
 
 /* Subtítulos internos (DM Sans Bold, muted) */
@@ -422,4 +427,66 @@
 
   .arte { margin-inline: -16px; }
   .moldura-mobile { padding: var(--space-24) var(--space-16); }
+}
+
+/* ==========================================================================
+   VF — moldura do case (Figma › CASE VF desktop 609:7179 e mobile 569:2604)
+   O topo fica direto sobre o grid; as seções viram cápsulas brancas.
+   No celular, o topo também vira cápsula e não há separador entre eles.
+   ========================================================================== */
+.pg--case { padding-top: 8px; }
+.pg--case .pg__c { gap: var(--space-16); }
+.pg--case .case-top__inner { padding: 0; gap: var(--space-40); }
+/* separador de ponta a ponta, no meio das cápsulas (o margin-top vem do js) */
+.pg--case .qsep { margin-inline: calc((100% - var(--vw, 100vw)) / 2); margin-bottom: var(--space-24); }
+.vf .case-card {
+  padding: var(--space-64);
+  border: 1px solid var(--color-neutral-50);
+  scroll-margin-top: calc(var(--hdr) + 16px);
+}
+@media (max-width: 1099.98px) { .vf .case-card { padding: var(--space-40) var(--space-32); } }
+@media (max-width: 767.98px) {
+  .pg--case { padding-top: 24px; }
+  .pg--case .pg__c { gap: var(--space-24); }
+  .pg--case .qsep { display: none; }
+  .case-top {
+    padding: var(--space-24) var(--space-16);
+    border: 1px solid var(--color-neutral-50);
+    border-radius: var(--radius-24);
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+  }
+  .pg--case .case-top__inner { gap: var(--space-24); }
+  .vf .case-card { padding: var(--space-32) var(--space-20, 20px); }
+}
+
+/* Ficha: no desktop tudo aberto; no celular vira uma caixa que abre e fecha (Figma 569:2651 / 570:2684) */
+.ficha__caixa, .ficha__mais { display: contents; }
+.ficha__resumo, .ficha__abrir, .so-cel { display: none; }
+@media (max-width: 767.98px) {
+  .so-desk { display: none; }
+  .so-cel { display: inline; }
+  .ficha { padding: 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; display: grid; gap: var(--space-24); }
+  .ficha__caixa { display: block; border: 1.5px solid var(--color-neutral-50); border-radius: 20px; background: var(--color-white); overflow: hidden; }
+  .ficha__top { display: grid; grid-template-columns: 1fr 48px; column-gap: 12px; row-gap: 4px; align-items: center; padding: 12px 12px 12px 20px; background: none; }
+  .ficha__top .selo { display: none; }
+  .ficha__top h2 { grid-column: 1; font-size: 24px; line-height: 32px; font-weight: 500; }
+  .ficha__resumo { display: block; grid-column: 1; font-size: 14px; line-height: 24px; color: var(--color-muted); }
+  .ficha__abrir {
+    display: grid; place-items: center; grid-column: 2; grid-row: 1 / 3;
+    width: 48px; height: 48px; border-radius: 50%; background: var(--color-blue-50); color: var(--color-ink);
+    transition: background-color 200ms, transform 160ms var(--ease-out);
+  }
+  .ficha__abrir .icon { transition: transform 260ms var(--ease-out); }
+  .ficha__abrir[aria-expanded="true"] { background: var(--color-lime-500); }
+  .ficha__abrir[aria-expanded="true"] .icon { transform: rotate(180deg); }
+  .ficha__abrir:active { transform: scale(0.92); }
+  .ficha__mais { display: none; padding: 0 20px 20px; }
+  .ficha__caixa:has([aria-expanded="true"]) .ficha__mais { display: block; }
+  .ficha__mais .ficha__dados > div { padding: 14px 0; border-top: 1.5px solid var(--color-neutral-50) !important; }
+  .ficha__mais .ficha__dados dt { font-size: 16px; line-height: 21px; }
+  .ficha__mais .ficha__row { padding: 16px 0 0; border-top: 1.5px solid var(--color-neutral-50); }
+  .ficha__row--acesse { padding: 0 !important; border: 0 !important; gap: var(--space-8) !important; }
+  .ficha__row--acesse .ficha__label { display: none; }
+  .ficha__old { align-self: center !important; margin-top: 8px; }
 }

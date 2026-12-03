@@ -6,7 +6,7 @@ export function initNav() {
   if (!island) return;
   const indicator = island.querySelector('.nav-indicator');
   const links = [...island.querySelectorAll('.nav-link')];
-  const drawerLinks = [...document.querySelectorAll('.drawer__link[data-section]')];
+  const drawerLinks = [...document.querySelectorAll('.drawer__link[data-section], .tela nav a[data-section]')];
 
   const place = (link, animate = true) => {
     if (!link) { island.style.setProperty('--ind-o', 0); return; }

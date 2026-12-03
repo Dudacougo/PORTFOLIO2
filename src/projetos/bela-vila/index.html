@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="vf">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bela Vila Imobiliária · Case · Duda Cougo</title>
   <meta name="description" content="Case de UX/UI: redesenho da jornada de busca e conversão do site da Bela Vila Imobiliária, do primeiro acesso ao atendimento pelo WhatsApp.">
-  <meta name="theme-color" content="#f7f7f2">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Bela Vila Imobiliária · Case · Duda Cougo">
   <meta property="og:description" content="Redesenhando a jornada de busca e conversão em um site imobiliário.">
   <meta property="og:type" content="article">
@@ -16,11 +16,12 @@
   <link rel="stylesheet" href="../../css/tokens.css">
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/vf.css">
   <link rel="stylesheet" href="../../css/case.css">
-  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/vf.js"></script>
   <script type="module" src="../../js/case.js"></script>
 </head>
-<body>
+<body class="vf">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M17 15V7H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5V19M19 12L12 19L5 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -31,21 +32,25 @@
     <symbol id="i-chevron-down" viewBox="0 0 16 16"><path d="M4 6L8 10L12 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8H20M4 16H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 32 32"><path d="M4.4 2.3 28.6 11.4c1.9.7 1.8 3.4-.1 4l-9.2 2.8a2 2 0 0 0-1.3 1.2l-3.4 9c-.7 1.9-3.4 1.8-4-.1L1.8 5C1.3 3.3 2.8 1.7 4.4 2.3Z"/></symbol>
   </svg>
 
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="site-header" data-header>
-    <div class="container navbar">
-      <a class="navbar__logo" href="../../" aria-label="Duda Cougo, página inicial">
-        <img src="../../assets/icons/favicon.svg" alt="" width="40" height="40">
+  <!-- Cabeçalho do desktop (≥ 1024) -->
+  <header class="vf-header">
+    <div class="vf-header__bar">
+      <a class="vf-header__logo" href="../../" aria-label="Duda Cougo, página inicial">
+        <img src="../../assets/icons/favicon.svg" alt="" width="56" height="56">
       </a>
+
       <nav class="nav-island" aria-label="Principal" data-nav>
         <span class="nav-indicator" aria-hidden="true"></span>
         <a class="nav-link" href="../../">Início</a>
         <a class="nav-link" href="../../#projetos" aria-current="page">Projetos</a>
         <a class="nav-link" href="../../#sobre">Sobre</a>
       </nav>
+
       <div class="navbar__actions">
         <div class="lang" data-lang>
           <button class="lang__button" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="Idioma: Português">
@@ -58,51 +63,53 @@
             <button class="lang__item" type="button" aria-disabled="true">Inglês <span>em breve</span></button>
           </div>
         </div>
-        <a class="btn btn--primary navbar__cta" href="#contato">
+
+        <a class="btn btn--ink btn--bold" href="#contato">
           <span class="btn__label">Fale comigo</span>
           <span class="btn__dot"><svg class="icon icon--rotate" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
         </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-drawer" data-menu-open>
-          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
-          <span class="visually-hidden">Abrir menu</span>
-        </button>
       </div>
     </div>
   </header>
 
-  <div class="drawer" id="menu-drawer" hidden data-drawer>
-    <div class="drawer__veil" data-menu-close></div>
-    <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
-      <div class="drawer__top">
-        <img src="../../assets/icons/favicon.svg" alt="" width="40" height="40">
-        <button class="menu-toggle" type="button" data-menu-close style="display:grid">
-          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
-          <span class="visually-hidden">Fechar menu</span>
-        </button>
-      </div>
+  <!-- Cabeçalho do celular e do tablet (< 1024) -->
+  <header class="m-top" data-mtop>
+    <a class="m-lg" href="../../" aria-label="Duda Cougo, início"><img src="../../assets/icons/favicon.svg" alt="" width="48" height="48"></a>
+    <button class="m-pt" type="button" aria-expanded="false" aria-controls="m-idioma" aria-label="Idioma: Português" data-m-lang>
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12H21M12 3C14.5 5.7 15.7 8.7 15.7 12S14.5 18.3 12 21C9.5 18.3 8.3 15.3 8.3 12S9.5 5.7 12 3Z"/></svg>PT<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>
+    </button>
+    <button class="m-ham" type="button" aria-expanded="false" aria-controls="m-menu" aria-label="Abrir menu" data-m-menu><i></i><i></i></button>
+  </header>
+
+  <div class="tela" id="m-menu" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="tela__g" aria-hidden="true"></div>
+    <div class="tela__c">
       <nav aria-label="Principal (celular)">
-        <ul class="drawer__links">
-          <li><a class="drawer__link" href="../../">Início</a></li>
-          <li><a class="drawer__link" href="../../#projetos" aria-current="page"><span class="nav-indicator" aria-hidden="true"></span>Projetos</a></li>
-          <li><a class="drawer__link" href="../../#sobre">Sobre</a></li>
-        </ul>
+        <a href="../../">Início</a>
+        <a href="../../#projetos" aria-current="page">Projetos</a>
+        <a href="../../#sobre">Sobre</a>
       </nav>
-      <div class="drawer__sep"></div>
-      <a class="btn btn--primary btn--block" href="#contato" data-menu-close>
-        <span class="btn__label">Fale comigo</span>
-        <span class="btn__dot"><svg class="icon icon--rotate" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
-      </a>
+      <div class="tela__b">
+        <a class="m-cta" href="#contato"><span>Fale comigo</span><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 15V7H9"/></svg></b></a>
+      </div>
+    </div>
+  </div>
+  <div class="veu2" data-m-veu></div>
+  <div class="lg" id="m-idioma" role="dialog" aria-modal="true" aria-label="Idioma">
+    <div class="lg__g" aria-hidden="true"></div>
+    <div class="lg__c">
+      <button type="button" aria-current="true" lang="pt-BR">Português</button>
+      <button type="button" aria-disabled="true">Inglês <small>em breve</small></button>
     </div>
   </div>
 
   <main id="conteudo" tabindex="-1">
     <!-- ================= TOPO ================= -->
-    <section class="case-top sky" aria-labelledby="case-title">
-      <span class="glow glow--lime glow--float-a" style="--w:62.5vw;left:55.6%;top:-340px;--glow-alpha:.3" aria-hidden="true"></span>
-      <span class="glow glow--blue glow--float-b" style="--w:57vw;left:-19.4%;top:480px;--glow-alpha:.28" aria-hidden="true"></span>
-      <span class="glow glow--lime" style="--w:55.6vw;left:62.5%;top:1311px;--glow-alpha:.26" aria-hidden="true"></span>
-
-      <div class="container case-top__inner">
+    <div class="pg pg--case" data-pg data-fundo="case">
+      <div class="pg__f" aria-hidden="true"></div>
+      <div class="pg__c">
+    <section class="case-top" aria-labelledby="case-title">
+      <div class="case-top__inner">
         <nav class="breadcrumb t-legal" aria-label="Você está em">
           <ol>
             <li><a href="../../">Início</a></li>
@@ -125,10 +132,17 @@
         </figure>
 
         <section class="ficha reveal" aria-labelledby="ficha-title">
+          <div class="ficha__caixa">
           <div class="ficha__top">
             <span class="selo"><span class="radar" aria-hidden="true"></span>Design concluído</span>
             <h2 class="t-h4" id="ficha-title">Ficha do projeto</h2>
+            <p class="ficha__resumo">1 mês · UX/UI e Product Design</p>
+            <button class="ficha__abrir" type="button" aria-expanded="false" aria-controls="ficha-mais" data-ficha>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              <span class="visually-hidden">Abrir ficha do projeto</span>
+            </button>
           </div>
+          <div class="ficha__mais" id="ficha-mais">
           <dl class="ficha__dados">
             <div><dt>Área</dt><dd>UX/UI Designer e Product Design</dd></div>
             <div><dt>Prazo</dt><dd>1 mês</dd></div>
@@ -147,17 +161,19 @@
               <li class="selo">Handoff</li>
             </ul>
           </div>
+          </div>
+          </div>
           <div class="ficha__row ficha__row--acesse">
             <p class="ficha__label">Acesse</p>
             <div class="ficha__buttons">
               <!-- PENDENTE: link do protótipo desktop (Figma) -->
               <a class="btn btn--primary btn--block ficha__btn" href="#" data-pending-link target="_blank" rel="noopener">
-                <span class="btn__label">Protótipo desktop</span>
+                <span class="btn__label"><span class="so-desk">Protótipo d</span><span class="so-cel">D</span>esktop</span>
                 <span class="btn__dot"><svg class="icon icon--rotate" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
               </a>
               <!-- PENDENTE: link do protótipo mobile (Figma) -->
               <a class="btn btn--secondary btn--block ficha__btn" href="#" data-pending-link target="_blank" rel="noopener">
-                <span class="btn__label">Protótipo mobile</span>
+                <span class="btn__label"><span class="so-desk">Protótipo m</span><span class="so-cel">M</span>obile</span>
                 <span class="btn__dot"><svg class="icon icon--rotate" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
               </a>
             </div>
@@ -170,22 +186,16 @@
       </div>
     </section>
 
-    <div class="container separator" data-separator aria-hidden="true">
-      <svg class="separator__line" viewBox="0 0 1280 72" preserveAspectRatio="none"><path d="M0 64C320 0 960 0 1280 64"/></svg>
-      <span class="separator__dot"></span>
-    </div>
+    <div class="qsep" aria-hidden="true" data-qsep="case" data-case-sep></div>
 
     <!-- ================= CARDS DO CASE ================= -->
-    <div class="container case-cards sky">
-      <span class="glow glow--blue" style="--w:57vw;left:-20.8%;top:400px;--glow-alpha:.3" aria-hidden="true"></span>
-
       <!-- 1 · Visão geral -->
       <section class="case-card reveal" aria-labelledby="s-visao">
         <h2 class="case-card__title" id="s-visao">Visão geral do projeto</h2>
         <div class="case-card__body">
           <div class="stack-16">
             <p class="t-body">A Bela Vila Imobiliária é uma empresa capixaba, de Vila Velha (ES), fundada em 2026 pela corretora Daniele, que atua há 20 anos no mercado imobiliário local.</p>
-            <p class="t-body"><strong>O novo site foi desenhado para cumprir dois objetivos:</strong></p>
+            <p class="t-body"><strong>O novo site foi desenhado para cumprir 2 objetivos:</strong></p>
           </div>
           <ol class="num-list" role="list">
             <li><span class="num" aria-hidden="true">01</span><div><strong class="ink">Ser o link oficial do atendimento</strong><p>A página enviada pela corretora sempre que um cliente solicita informações sobre um imóvel.</p></div></li>
@@ -220,7 +230,7 @@
           <div class="stack-24">
             <div class="stack-24">
               <h3 class="case-sub">Metodologia</h3>
-              <p class="t-body">Sem entrevistas diretas com clientes no escopo do projeto, a pesquisa combinou cinco fontes para compreender o comportamento do público, identificar problemas na experiência atual e mapear oportunidades de melhoria.</p>
+              <p class="t-body">Sem entrevistas diretas com clientes no escopo do projeto, a pesquisa combinou 5 fontes para compreender o comportamento do público, identificar problemas na experiência atual e mapear oportunidades de melhoria.</p>
             </div>
             <div class="stack-32">
               <p class="case-sub case-sub--32">As 5 frentes analisadas foram:</p>
@@ -242,7 +252,7 @@
               <div class="stack-24">
                 <h3 class="case-sub case-sub--24">01. Perfil do comprador</h3>
                 <div class="stack-16 t-body">
-                  <p>A análise do histórico de vendas dos últimos dois anos mostrou que <strong>85% dos compradores tinham entre 40 e 65 anos</strong>.</p>
+                  <p>A análise do histórico de vendas dos últimos 2 anos mostrou que <strong>85% dos compradores tinham entre 40 e 65 anos</strong>.</p>
                   <p>O dado ajudou a contextualizar o público atendido pela imobiliária e serviu de ponto de partida para investigar suas preferências de navegação e comunicação.</p>
                 </div>
               </div>
@@ -302,7 +312,7 @@
                 <div class="stack-24">
                   <h3 class="case-sub case-sub--24">05. Avaliação heurística</h3>
                   <div class="stack-16 t-body">
-                    <p>A auditoria do site anterior, baseada nas heurísticas de Nielsen, nos critérios de contraste da WCAG e nas regras de negócio, identificou <strong>12 problemas distribuídos em quatro telas</strong>.</p>
+                    <p>A auditoria do site anterior, baseada nas heurísticas de Nielsen, nos critérios de contraste da WCAG e nas regras de negócio, identificou <strong>12 problemas distribuídos em 4 telas</strong>.</p>
                     <p><strong>Dois deles apresentaram maior severidade e afetavam diretamente a relação entre o visitante e a imobiliária:</strong></p>
                   </div>
                   <ol class="num-list" role="list">
@@ -539,7 +549,7 @@
             </div>
           </div>
           <figure class="arte">
-            <img src="../../assets/img/case/uikit-fundacao.jpg" alt="UI kit, fundação: quatro escalas de cor de 50 a 900 (azul, cinza, vermelho e verde) e a escala tipográfica em Manrope" width="1200" height="1922" loading="lazy" decoding="async">
+            <img src="../../assets/img/case/uikit-fundacao.jpg" alt="UI kit, fundação: 4 escalas de cor de 50 a 900 (azul, cinza, vermelho e verde) e a escala tipográfica em Manrope" width="1200" height="1922" loading="lazy" decoding="async">
           </figure>
           <figure class="arte">
             <img src="../../assets/img/case/uikit-componentes.jpg" alt="UI kit, componentes: busca, seletor de bairros, painel de filtros, card de imóvel e botões em todos os estados" width="1200" height="1760" loading="lazy" decoding="async">
@@ -624,7 +634,7 @@
         <div class="case-card__body">
           <p class="t-body">As hipóteses do projeto ainda serão validadas com usuários.</p>
           <ol class="num-list num-list--top-open" role="list">
-            <li><span class="num" aria-hidden="true">01</span><div><strong class="ink">Teste de usabilidade</strong><p>4 sessões moderadas de 30 minutos, com compradores e proprietários, utilizando o protótipo mobile. As 6 tarefas cobrem os três fluxos principais e medem taxa de conclusão e facilidade percebida (SEQ). Trata-se de uma rodada qualitativa inicial, voltada a identificar os problemas mais críticos.</p></div></li>
+            <li><span class="num" aria-hidden="true">01</span><div><strong class="ink">Teste de usabilidade</strong><p>4 sessões moderadas de 30 minutos, com compradores e proprietários, utilizando o protótipo mobile. As 6 tarefas cobrem os 3 fluxos principais e medem taxa de conclusão e facilidade percebida (SEQ). Trata-se de uma rodada qualitativa inicial, voltada a identificar os problemas mais críticos.</p></div></li>
             <li><span class="num" aria-hidden="true">02</span><div><strong class="ink">Métrica pós-lançamento</strong><p>Como a venda ocorre fora do site, o volume de visitas não indica sucesso. A métrica principal será o número de <strong>conversas qualificadas por semana</strong>: mensagens que citam um imóvel, pedidos de visita e formulários do Anuncie.</p></div></li>
           </ol>
         </div>
@@ -637,62 +647,52 @@
           <p class="t-24 destaque ink"><span class="grifo">Discordar de uma solicitação só é produtivo quando a necessidade por trás dela continua atendida.</span></p>
           <div class="stack-16 t-body">
             <p>As solicitações de login e de aluguel tinham motivações legítimas. Em vez de recusá-las, separei cada pedido da necessidade que o originava e propus alternativas: favoritos enviados pelo WhatsApp e uma busca por segmentos preparada para receber o aluguel.</p>
-            <p><strong>As duas propostas foram aceitas.</strong></p>
+            <p><strong>As 2 propostas foram aceitas.</strong></p>
             <p>Desde então, diante de uma solicitação com a qual não concordo, começo identificando qual problema ela pretende resolver.</p>
           </div>
         </div>
       </section>
+      </div>
     </div>
+
+    <div class="qsep qsep--footer" aria-hidden="true" data-qsep="footer"></div>
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="site-footer sky" aria-label="Contato e links">
-    <a class="faixa" href="#contato" aria-label="Tem algo em mente? Bora construir juntos. Ir para o contato" data-faixa>
-      <span class="faixa__track" aria-hidden="true">
-        <span class="faixa__group">
-          <span class="faixa__text">Tem algo em mente?</span><span class="faixa__dot"></span>
-          <span class="faixa__text">Bora construir juntos</span><span class="faixa__dot"></span>
-        </span>
-        <span class="faixa__group">
-          <span class="faixa__text">Tem algo em mente?</span><span class="faixa__dot"></span>
-          <span class="faixa__text">Bora construir juntos</span><span class="faixa__dot"></span>
-        </span>
-      </span>
-    </a>
-
+  <footer class="site-footer" aria-label="Contato e links">
     <div class="footer__content" id="contato" tabindex="-1">
-    <div class="container footer__inner">
-      <div class="footer__links">
-        <div class="footer__col footer__col--email">
-          <h2 class="t-label">E-mail</h2>
-          <ul><li><a class="footer__link" href="mailto:contatodudacougo@gmail.com">contatodudacougo@gmail.com</a></li></ul>
+      <div class="container footer__inner">
+        <div class="footer__links">
+          <div class="footer__col footer__col--email">
+            <h2 class="t-label">E-mail</h2>
+            <ul><li><a class="footer__link" href="mailto:contatodudacougo@gmail.com">contatodudacougo@gmail.com</a></li></ul>
+          </div>
+          <nav class="footer__col" aria-label="Navegação do rodapé">
+            <h2 class="t-label">Navegação</h2>
+            <ul>
+              <li><a class="footer__link" href="../../">Início</a></li>
+              <li><a class="footer__link" href="../../#projetos">Projetos</a></li>
+              <li><a class="footer__link" href="../../#sobre">Sobre</a></li>
+            </ul>
+          </nav>
+          <div class="footer__col">
+            <h2 class="t-label">Redes</h2>
+            <ul>
+              <li><a class="footer__link" href="https://www.linkedin.com/in/eduarda-cougo-ab62b71a4/" target="_blank" rel="noopener">LinkedIn ↗<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+              <li><a class="footer__link" href="https://www.instagram.com/dudacougo_/" target="_blank" rel="noopener">Instagram ↗<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+              <li><a class="footer__link" href="https://wa.me/5527999088977" target="_blank" rel="noopener">WhatsApp ↗<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+            </ul>
+          </div>
         </div>
-        <nav class="footer__col" aria-label="Navegação do rodapé">
-          <h2 class="t-label">Navegação</h2>
-          <ul>
-            <li><a class="footer__link" href="../../">Início</a></li>
-            <li><a class="footer__link" href="../../#projetos">Projetos</a></li>
-            <li><a class="footer__link" href="../../#sobre">Sobre</a></li>
-          </ul>
-        </nav>
-        <div class="footer__col">
-          <h2 class="t-label">Redes</h2>
-          <ul>
-            <li><a class="footer__link" href="https://www.linkedin.com/in/eduarda-cougo-ab62b71a4/" target="_blank" rel="noopener">LinkedIn ↗<span class="visually-hidden"> (abre em nova aba)</span></a></li>
-            <li><a class="footer__link" href="https://www.instagram.com/dudacougo_/" target="_blank" rel="noopener">Instagram ↗<span class="visually-hidden"> (abre em nova aba)</span></a></li>
-            <li><a class="footer__link" href="https://wa.me/5527999088977" target="_blank" rel="noopener">WhatsApp ↗<span class="visually-hidden"> (abre em nova aba)</span></a></li>
-          </ul>
-        </div>
-      </div>
 
-      <div class="footer__end">
-        <p class="footer__signature" aria-hidden="true"><span>Duda Cougo</span><span class="dot">.</span></p>
-        <div class="footer__bar t-legal">
-          <p>© 2026 Duda Cougo</p>
-          <p>Desenhado e desenvolvido por mim, do Figma ao código.</p>
+        <div class="footer__end">
+          <p class="footer__signature" aria-hidden="true"><span>Duda</span> <span>Cougo<i class="bola"></i></span></p>
+          <div class="footer__bar t-legal">
+            <p>© 2026 Duda Cougo</p>
+            <p>Desenhado e desenvolvido por mim, do Figma ao código.</p>
+          </div>
         </div>
       </div>
-    </div>
     </div>
   </footer>
 
@@ -700,6 +700,5 @@
     <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
   </button>
 
-  <div class="grain" aria-hidden="true"></div>
 </body>
 </html>

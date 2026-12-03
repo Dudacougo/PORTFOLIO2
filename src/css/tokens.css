@@ -14,11 +14,17 @@
   --color-neutral-100: #d2d3d2;  /* linhas e curvas */
   --color-neutral-200: #a6a6a5;
   --color-neutral-400: #4d4d4c;  /* linhas no fundo ink */
+  --color-lime-50: #fbfef0;      /* link atual da navegação */
   --color-lime-100: #f7fde1;
+  --color-lime-200: #f0fcc3;     /* etiquetas, bolinha, quadrados */
   --color-lime-500: #d9f76a;     /* assinatura */
+  --color-lime-800: #57632a;     /* texto da etiqueta lima */
   --color-blue-50: #f6f8ff;
   --color-blue-100: #eef1ff;     /* selos */
+  --color-blue-200: #dde3ff;     /* etiqueta azul, quadrados */
+  --color-blue-300: #cbd5ff;     /* capa do card no hover */
   --color-blue-500: #a9b9ff;     /* anel do radar */
+  --color-blue-800: #444a66;     /* texto da etiqueta azul */
 
   /* Cores com opacidade (exceções documentadas, sem variável no Figma) */
   --ink-5: rgb(32 33 31 / 0.05);

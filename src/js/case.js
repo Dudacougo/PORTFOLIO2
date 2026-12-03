@@ -68,5 +68,17 @@ function initVideos() {
   videos.forEach((v) => observer.observe(v));
 }
 
+// ---------- Ficha do projeto: no celular, abre e fecha ----------
+function initFicha() {
+  const b = document.querySelector('[data-ficha]');
+  if (!b) return;
+  b.addEventListener('click', () => {
+    const aberta = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(aberta));
+    b.querySelector('.visually-hidden').textContent = aberta ? 'Fechar ficha do projeto' : 'Abrir ficha do projeto';
+  });
+}
+
 initCarousels();
 initVideos();
+initFicha();

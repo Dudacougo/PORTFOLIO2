@@ -1,0 +1,442 @@
+/* ==========================================================================
+   VF — moldura do design novo (Home VF e CASE VF no Figma)
+   Cabeçalho desktop e mobile, menu do celular, botão Ink, cápsulas brancas,
+   grid de quadrados (separadores e fundo), footer e cursor dos cards.
+   Breakpoints: celular < 768 · tablet 768–1023 (cabeçalho do celular) · desktop ≥ 1024
+   ========================================================================== */
+
+body.vf { background: var(--color-white); }
+.vf { --hdr: 128px; scroll-padding-top: calc(var(--hdr) + 16px); }
+@media (max-width: 1023.98px) { .vf { --hdr: 80px; } }
+
+/* --------------------------------------------------------------------------
+   Botão Ink (Button · Type=Ink): ink, texto branco, bolinha lima.
+   Hover: varredura lima, texto ink, bolinha ink com a seta lima.
+   -------------------------------------------------------------------------- */
+.btn--ink {
+  background: var(--color-ink);
+  border: 1.5px solid var(--color-ink);
+  color: var(--color-white);
+  transition: transform 160ms var(--ease-out), color 260ms var(--ease-out);
+}
+.btn--ink::before { background: var(--color-lime-500); }
+.btn--ink .btn__dot { background: var(--color-lime-500); color: var(--color-ink); }
+.btn--bold { font-weight: 700; }
+@media (hover: hover) and (pointer: fine) {
+  .btn--ink:hover { color: var(--color-ink); }
+  .btn--ink:hover .btn__dot { background: var(--color-ink); color: var(--color-lime-500); }
+}
+.btn--ink:focus-visible { outline-offset: 3px; }
+
+/* --------------------------------------------------------------------------
+   Cabeçalho desktop (Navbar / Desktop · Logo=Favicon, Scroll=Card)
+   128 de altura, barra de 72 a 28 do topo, linha neutral/50 embaixo.
+   -------------------------------------------------------------------------- */
+.vf-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 128px;
+  display: flex;
+  align-items: center;
+  background: var(--color-white);
+  border-bottom: 1.5px solid var(--color-neutral-50);
+}
+.vf-header__bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-16);
+  width: min(var(--content-max), 100% - 2 * var(--page-margin));
+  height: 72px;
+  margin-inline: auto;
+}
+.vf-header__logo { display: block; width: 56px; height: 56px; border-radius: 50%; }
+.vf-header__logo img { width: 56px; height: 56px; }
+
+.vf-header .nav-island { justify-self: end; padding: 0; gap: var(--space-8); }
+.vf-header .nav-link { height: var(--control-56); padding-inline: var(--space-24); }
+.vf-header .nav-link[aria-current] { font-weight: 700; }
+.vf-header .nav-island > .nav-indicator {
+  top: 0;
+  height: var(--control-56);
+  background: var(--color-lime-50);
+  border: 1.5px solid var(--color-lime-500);
+}
+.vf-header .lang__button { font-weight: 700; }
+@media (min-width: 1200px) {
+  .vf-header__bar { grid-template-columns: 1fr auto 1fr; }
+  .vf-header .nav-island { justify-self: center; }
+  .vf-header .navbar__actions { justify-self: end; }
+}
+@media (max-width: 1359.98px) { .vf-header .nav-link { padding-inline: var(--space-16); } }
+@media (max-width: 1023.98px) { .vf-header { display: none; } }
+
+/* --------------------------------------------------------------------------
+   Cabeçalho do celular (Cabeçalho / Mobile): 80, logo 48, idioma e menu
+   -------------------------------------------------------------------------- */
+.m-top { display: none; }
+@media (max-width: 1023.98px) {
+  .m-top {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    height: 80px;
+    padding-inline: var(--page-margin);
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    background: var(--color-white);
+    border-bottom: 1.5px solid var(--color-neutral-50);
+    color: var(--color-ink);
+    transition: background-color 0s 120ms, border-color 0s 120ms, color 0s 120ms;
+  }
+}
+.m-lg { display: block; width: 48px; height: 48px; margin-right: auto; border-radius: 50%; }
+.m-lg img { width: 48px; height: 48px; }
+.ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.m-pt {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 48px;
+  padding-inline: var(--space-16);
+  border-radius: var(--radius-full);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  transition: background-color 240ms, transform 160ms var(--ease-out);
+}
+.m-pt .ic:last-child { width: 16px; height: 16px; transition: transform 200ms var(--ease-out); }
+.m-pt[aria-expanded="true"] .ic:last-child { transform: rotate(180deg); }
+.m-ham {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-ink);
+  transition: transform 200ms var(--ease-out), background-color 240ms;
+}
+.m-ham i {
+  position: absolute;
+  left: 14px;
+  top: 23px;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-white);
+  transition: transform 260ms var(--ease-out), background-color 200ms;
+}
+.m-ham i:first-child { transform: translateY(-4px); }
+.m-ham i:last-child { transform: translateY(4px); }
+.menu-on .m-ham i:first-child { transform: rotate(45deg); }
+.menu-on .m-ham i:last-child { transform: rotate(-45deg); }
+
+/* Com o menu ou os idiomas abertos, o cabeçalho fica sobre o ink */
+.menu-on .m-top, .lang-on .m-top { background: none; border-color: transparent; color: var(--color-white); transition: none; }
+.menu-on .m-ham, .lang-on .m-ham { background: var(--color-white); }
+.menu-on .m-ham i, .lang-on .m-ham i { background: var(--color-ink); }
+.m-pt[aria-expanded="true"] { background: rgb(255 255 255 / 0.14); }
+.m-top :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* Pressionando: entra rápido (60 ms) e sai devagar */
+.m-lg, .m-ham, .m-cta, .m-cta b, .m-cv { -webkit-tap-highlight-color: transparent; }
+.m-lg { transition: transform 200ms var(--ease-out); }
+.m-lg:active { transform: scale(0.9); }
+.m-ham:active { transform: scale(0.9); background: var(--color-lime-500) !important; }
+.m-ham:active i { background: var(--color-ink) !important; }
+.m-pt:active { transform: scale(0.97); background: var(--color-neutral-50); }
+.menu-on .m-pt:active, .lang-on .m-pt:active { background: rgb(255 255 255 / 0.28); }
+
+/* --------------------------------------------------------------------------
+   Menu aberto (tela cheia ink com grid de 5 colunas e quadrados coloridos)
+   -------------------------------------------------------------------------- */
+.tela { position: fixed; inset: 0; z-index: 55; visibility: hidden; color: var(--color-white); transition: visibility 0s 460ms; }
+.menu-on .tela { visibility: visible; transition: none; }
+.tela__g { position: absolute; inset: 0; overflow: hidden; }
+.tela__g i, .lg__g i { position: absolute; transform: scale(0); transition: transform 300ms var(--ease-in-out); }
+.menu-on .tela__g i { transform: none; }
+.tela__g::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 200ms;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px) 0 0 / 100% var(--q),
+    linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px) 0 0 / var(--q) 100%;
+}
+.menu-on .tela__g::after { opacity: 1; transition-delay: 380ms; }
+.tela__c {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--q) * 1.5) var(--page-margin) max(24px, env(safe-area-inset-bottom));
+  overflow: auto;
+  opacity: 0;
+  transition: opacity 120ms;
+}
+.menu-on .tela__c { opacity: 1; transition: opacity 200ms 320ms; }
+.tela nav a {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--q);
+  font-family: var(--font-display);
+  font-size: clamp(40px, 13.3vw, 52px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  transform: translateY(16px);
+  transition: transform 0s 400ms;
+}
+.menu-on .tela nav a { transform: none; transition: transform 460ms var(--ease-out); }
+.menu-on .tela nav a:nth-child(1) { transition-delay: 300ms; }
+.menu-on .tela nav a:nth-child(2) { transition-delay: 350ms; }
+.menu-on .tela nav a:nth-child(3) { transition-delay: 400ms; }
+.tela nav a[aria-current] { color: var(--color-lime-500); }
+.tela nav a[aria-current]::after,
+.lg__c [aria-current]::after {
+  content: "";
+  translate: 0 12px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-lime-200);
+  border: 2.5px solid var(--color-lime-500);
+}
+.tela__b { margin-top: auto; padding-top: var(--space-24); }
+.tela :focus-visible, .lg :focus-visible { outline: 3px solid var(--color-white); outline-offset: 3px; }
+
+/* "Fale comigo" lima, em toda a largura */
+.m-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 4px 0 32px;
+  border-radius: var(--radius-full);
+  background: var(--color-lime-500);
+  color: var(--color-ink);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 28px;
+  transition: transform 200ms var(--ease-out), background-color 240ms;
+}
+.m-cta b { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--color-ink); color: var(--color-lime-500); transition: background-color 240ms, color 240ms; }
+.m-cta .ic { width: 24px; height: 24px; transition: transform 200ms var(--ease-out); }
+
+/* Pressionando no menu: a linha acende em lima e o texto vira ink */
+.tela nav a::before, .lg__c [aria-current]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(var(--page-margin) * -1);
+  background: var(--color-lime-500);
+  opacity: 0;
+  transition: opacity 280ms;
+}
+:is(.tela nav a, .lg__c [aria-current]):active::before { opacity: 1; transition-duration: 60ms; }
+:is(.tela nav a, .lg__c [aria-current]):active { color: var(--color-ink) !important; }
+:is(.tela nav a, .lg__c [aria-current]):active::after { background: var(--color-ink); border-color: var(--color-ink); }
+.m-cta:active { transform: scale(0.97); background: var(--color-white); }
+.m-cta:active b { background: var(--color-lime-500); color: var(--color-ink); }
+.m-cta:active .ic { transform: rotate(45deg); }
+
+/* --------------------------------------------------------------------------
+   Idiomas no celular: gaveta ink que desce do topo, com véu
+   -------------------------------------------------------------------------- */
+.veu2 { position: fixed; inset: 0; z-index: 54; background: rgb(32 33 31 / 0.36); opacity: 0; visibility: hidden; transition: opacity 240ms, visibility 0s 240ms; }
+.lang-on .veu2 { opacity: 1; visibility: visible; transition: opacity 240ms; }
+.lg { position: fixed; inset: 0 0 auto; z-index: 56; height: calc(var(--q) * 6); visibility: hidden; pointer-events: none; transition: visibility 0s 400ms; }
+.lang-on .lg { visibility: visible; transition: none; }
+.lg__g i { transition-duration: 260ms; }
+.lang-on .lg__g i { transform: none; }
+.lg__g::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--q) * 4);
+  opacity: 0;
+  transition: opacity 160ms;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px) 0 0 / 100% var(--q),
+    linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px) 0 0 / var(--q) 100%;
+}
+.lang-on .lg__g::after { opacity: 1; transition-delay: 260ms; }
+.lg__c { position: absolute; inset: calc(var(--q) * 1.5) var(--page-margin) auto; opacity: 0; transition: opacity 100ms; }
+.lang-on .lg__c { opacity: 1; pointer-events: auto; transition: opacity 200ms 220ms; }
+.lg__c button {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: var(--q);
+  font-family: var(--font-display);
+  font-size: clamp(40px, 13.3vw, 52px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-align: left;
+  color: var(--color-white);
+}
+.lg__c [aria-current] { color: var(--color-lime-500); }
+.lg__c [aria-disabled] { color: rgb(255 255 255 / 0.6); cursor: default; }
+.lg__c small { padding: 5px 12px; border: 1.5px solid rgb(255 255 255 / 0.4); border-radius: var(--radius-full); font-family: var(--font-sans); font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .m-top, .m-top *, .tela, .tela *, .tela__g::after, .lg, .lg *, .lg__g::after, .veu2 { transition-duration: 0s !important; transition-delay: 0s !important; }
+  .m-lg:active, .m-ham:active, .m-pt:active, .m-cta:active, .m-cta:active .ic { transform: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   Grid de quadrados: separadores e fundo das cápsulas.
+   --c (lado do quadrado) e --sx (início do grid) vêm do js/quadrados.js:
+   80 px no desktop (16 colunas no conteúdo de 1280), largura/5 no celular.
+   -------------------------------------------------------------------------- */
+.vf {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.125 0 0 0 0 0.13 0 0 0 0 0.12 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grid-line: var(--color-neutral-50);
+  --grid-bg:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 100% var(--c, 80px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) var(--sx, 0px) 0 / var(--c, 80px) 100%;
+}
+
+/* Separador (hero → projetos e sobre → footer) */
+.qsep {
+  position: relative;
+  z-index: 2;
+  height: calc(var(--c, 80px) * var(--rows, 3));
+  background: var(--grid-bg), var(--color-white);
+}
+.qsep i {
+  position: absolute;
+  width: calc(var(--c, 80px) + 0.5px);
+  height: calc(var(--c, 80px) + 0.5px);
+  transform: scale(0);
+  will-change: transform;
+}
+.qsep::after { content: ""; position: absolute; inset: 0; z-index: 3; background: var(--grain); opacity: 0.05; pointer-events: none; }
+.qsep--footer { overflow: hidden; }
+
+/* Fundo das cápsulas */
+.pg {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 40px var(--page-margin) var(--pb, 160px);
+  background: var(--color-white);
+}
+.pg__f { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--grid-bg); }
+.pg__f::after { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: 0.05; }
+.pg__f i { position: absolute; width: var(--c, 80px); height: var(--c, 80px); }
+.pg__f .q { opacity: 0; scale: 0.6; transition: opacity 500ms, scale 600ms var(--ease-out); }
+.pg__f .q.on { opacity: 1; scale: 1; }
+.pg__c { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: var(--content-max); margin-inline: auto; }
+@media (max-width: 767.98px) {
+  .pg { padding-top: 24px; }
+  .pg__c { gap: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg__f .q { transition: none; opacity: 1; scale: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   Cápsula branca (Frame 216 / 217 no Figma)
+   -------------------------------------------------------------------------- */
+.box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-64);
+  padding: var(--space-64);
+  background: var(--color-white);
+  border: 1px solid var(--color-neutral-50);
+  border-radius: var(--radius-24);
+  box-shadow: var(--shadow-card);
+  scroll-margin-top: calc(var(--hdr) + 16px);
+}
+.box .section-head { gap: var(--space-8); }
+.box .section-head .t-h1 { line-height: 1.125; }
+@media (max-width: 1099.98px) { .box { padding: var(--space-40) var(--space-24); gap: var(--space-40); } }
+@media (max-width: 767.98px) {
+  .box { padding: var(--space-40) var(--space-16); }
+  .box .section-head .t-label { font-size: 16px; line-height: 24px; }
+  .box .section-head .t-h1 { font-size: 40px; line-height: 48px; }
+}
+
+/* --------------------------------------------------------------------------
+   Footer VF: preto de ponta a ponta, sem a chamada; nome com a bolinha lima
+   -------------------------------------------------------------------------- */
+.vf .site-footer { padding-top: 0; }
+.vf .footer__content { margin-top: 0; padding-top: var(--space-64); }
+.vf .footer__inner { gap: var(--space-64); }
+.vf .footer__signature { text-align: left; overflow: visible; }
+.footer__signature .bola {
+  display: inline-block;
+  width: 0.2173em;
+  height: 0.2173em;
+  margin-left: 0.02em;
+  border-radius: 50%;
+  background: var(--color-lime-200);
+  border: max(2px, 0.0136em) solid var(--color-lime-500);
+}
+@media (max-width: 767.98px) {
+  .vf .footer__content { padding-top: var(--space-48); }
+  .vf .footer__inner { gap: var(--space-32); }
+  .vf .footer__links { gap: var(--space-32) var(--space-24); }
+  .vf .footer__col .t-label { font-size: 16px; line-height: 24px; }
+  .vf .footer__link { font-size: 16px; line-height: 24px; }
+  .vf .footer__end { gap: var(--space-32); }
+  .vf .footer__signature { font-size: calc((100vw - 2 * var(--page-margin)) * 0.2807); line-height: 0.865; white-space: normal; }
+  .vf .footer__signature span { display: block; }
+  .vf .footer__bar { flex-direction: column; gap: 0; padding-right: 72px; border-top-color: rgb(255 255 255 / 0.16); }
+}
+
+/* --------------------------------------------------------------------------
+   Cursor sobre os cards de projeto: setinha com cápsula, como as etiquetas da hero
+   (só com mouse; o js/cards.js cria e move)
+   -------------------------------------------------------------------------- */
+.cz { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; will-change: transform; }
+.cz__b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  transform: scale(0.9);
+  opacity: 0;
+  filter: drop-shadow(0 4px 10px rgb(32 33 31 / 0.22));
+  transition: transform 180ms var(--ease-out), opacity 140ms;
+}
+.cz.on .cz__b { transform: none; opacity: 1; }
+.cz__p { position: absolute; left: -2px; top: -2px; width: 32px; height: 32px; max-width: none; overflow: visible; fill: var(--color-lime-200); stroke: var(--color-lime-500); stroke-width: 2.5; }
+.cz__t {
+  position: absolute;
+  left: 22px;
+  top: 26px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px;
+  border-radius: var(--radius-full);
+  background: var(--color-lime-200);
+  border: 2.5px solid var(--color-lime-500);
+  color: var(--color-lime-800);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+  white-space: nowrap;
+}
+.cz__t svg { width: 24px; height: 24px; max-width: none; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cz--azul .cz__p { fill: var(--color-blue-200); stroke: var(--color-blue-500); stroke-width: 3; }
+.cz--azul .cz__t { background: var(--color-blue-200); border: 3px solid var(--color-blue-500); color: var(--color-blue-800); }
+.cz.esq .cz__p { left: auto; right: -2px; transform: scaleX(-1); }
+.cz.esq .cz__t { left: auto; right: 22px; }
+.cz.cima .cz__t { top: auto; bottom: 10px; }
+@media (prefers-reduced-motion: reduce) { .cz__b { transform: none; transition: opacity 140ms; } }
