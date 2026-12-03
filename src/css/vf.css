@@ -63,6 +63,8 @@ body.vf { background: var(--color-white); }
   background: var(--color-lime-50);
   border: 1.5px solid var(--color-lime-500);
 }
+/* divisor antes do Currículo (como no Figma) */
+.vf-header .nav-div { width: 18px; height: 24px; background: linear-gradient(var(--color-neutral-100), var(--color-neutral-100)) 8px 0 / 1.5px 100% no-repeat; }
 .vf-header .lang__button { font-weight: 700; }
 @media (min-width: 1200px) {
   .vf-header__bar { grid-template-columns: 1fr auto 1fr; }
@@ -209,6 +211,27 @@ body.vf { background: var(--color-white); }
   background: var(--color-lime-200);
   border: 2.5px solid var(--color-lime-500);
 }
+/* Currículo: abaixo de uma linha, menor que as seções */
+.tela__cv {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  margin-top: 16px;
+  border-top: 1.5px solid rgb(255 255 255 / 0.32);
+  padding-top: 8px;
+  box-sizing: content-box;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  opacity: 0;
+  transition: opacity 0s 400ms;
+}
+.tela__cv .ic { width: 20px; height: 20px; }
+.menu-on .tela__cv { opacity: 1; transition: opacity 460ms 450ms; }
+.tela__cv:active { color: var(--color-lime-500); }
 .tela__b { margin-top: auto; padding-top: var(--space-24); }
 .tela :focus-visible, .lg :focus-visible { outline: 3px solid var(--color-white); outline-offset: 3px; }
 
