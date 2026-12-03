@@ -1,6 +1,20 @@
 // Comportamentos só do case: carrossel de telas e vídeos que tocam na tela.
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+// ---------- Seletor (Celular/Computador, Fundação/Componentes) ----------
+// No celular mostra uma coisa por vez; o valor vai para data-v de quem tem data-seg-scope.
+function initSeletores() {
+  document.querySelectorAll('[data-seg]').forEach((seg) => {
+    const scope = seg.closest('[data-seg-scope]');
+    const bts = [...seg.querySelectorAll('button')];
+    bts.forEach((b) => b.addEventListener('click', () => {
+      scope.dataset.v = b.dataset.v;
+      bts.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      scope.dispatchEvent(new CustomEvent('seg:troca'));
+    }));
+  });
+}
+
 // ---------- Carrossel de telas (wireframes e estados) ----------
 function initCarousels() {
   document.querySelectorAll('[data-carousel]').forEach((root) => {
@@ -10,6 +24,8 @@ function initCarousels() {
     const count = root.querySelector('[data-carousel-count]');
     const title = root.querySelector('[data-carousel-title]');
     const hint = root.querySelector('[data-scroll-hint]');
+    const num = root.querySelector('[data-carousel-n]'); // bolinha com o número (celular)
+    root.style.setProperty('--n', slides.length);
     const total = String(slides.length).padStart(2, '0');
     let index = 0;
 
@@ -30,6 +46,8 @@ function initCarousels() {
       slides.forEach((s, n) => { s.hidden = n !== index; });
       count.textContent = `${String(index + 1).padStart(2, '0')} / ${total}`;
       title.textContent = slides[index].dataset.title;
+      if (num) num.textContent = String(index + 1).padStart(2, '0');
+      root.style.setProperty('--k', index); // barrinha de progresso
       prev.disabled = index === 0;
       next.disabled = index === slides.length - 1;
       slides[index].querySelectorAll('.mock-screen').forEach((s) => { s.scrollTop = 0; });
@@ -44,6 +62,7 @@ function initCarousels() {
       if (e.key === 'ArrowRight') show(index + 1);
     });
     root.querySelectorAll('img').forEach((img) => img.addEventListener('load', updateHint));
+    root.addEventListener('seg:troca', updateHint);
     show(0);
   });
 }
@@ -80,5 +99,6 @@ function initFicha() {
 }
 
 initCarousels();
+initSeletores();
 initVideos();
 initFicha();

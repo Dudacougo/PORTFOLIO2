@@ -490,3 +490,146 @@
   .ficha__row--acesse .ficha__label { display: none; }
   .ficha__old { align-self: center !important; margin-top: 8px; }
 }
+
+/* --------------------------------------------------------------------------
+   Case no celular, como no Figma (06 Mobile · CASE VF 569:2604)
+   -------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .vf .case-card { gap: var(--space-32); }
+  .vf .case-card__title { font-size: 24px; line-height: 32px; font-weight: 600; }
+  .vf .case-sub, .vf .case-sub--24, .vf .case-sub--32 { font-size: 18px; line-height: 28px; letter-spacing: 0; }
+  .vf .t-body, .vf .num-list p { font-size: 16px; line-height: 24px; }
+  /* frase em destaque: traço lima de 3 px à esquerda */
+  .vf .destaque { padding-left: 16px; border-left: 3px solid var(--color-lime-500); font-size: 18px; line-height: 28px; }
+  .vf .num { width: 40px; height: 40px; font-size: 14px; }
+  .vf .num-list > li { padding-block: 20px; }
+
+  /* 5 frentes: a lista e a setinha saem; as frentes viram um baralho */
+  .num-list--top-open, .seta-circulo, .frentes__fade, .frentes__less { display: none !important; }
+  .frentes { background: none; border-radius: 0; }
+  .js .frentes .frentes__content,
+  :is(.frentes__content, .decs__l) {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 26px 0 0;
+    max-height: none !important; overflow: visible; touch-action: pan-y;
+  }
+  :is(.frente, .dk-card) {
+    grid-area: 1 / 1;
+    align-self: start;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-16);
+    padding: 24px 16px;
+    border: 1px solid var(--color-neutral-50);
+    border-radius: var(--radius-24);
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+    transform-origin: 50% 0;
+    transition: transform 460ms var(--ease-out), opacity 300ms;
+    user-select: none;
+  }
+  :is(.frente, .dk-card) > .stack-24, :is(.frente, .dk-card).stack-24 { gap: var(--space-16); }
+  :is(.frente, .dk-card)[data-pos="1"] { z-index: 0; transform: translateY(-26px) scale(0.92); max-height: var(--h-frente, 320px); overflow: hidden; box-shadow: 0 1px 2px rgb(32 33 31 / 0.06); }
+  :is(.frente, .dk-card)[data-pos]:not([data-pos="0"]):not([data-pos="1"]) { opacity: 0; pointer-events: none; }
+  :is(.frente, .dk-card).arr { transition: none; }
+  :is(.frente, .dk-card).sai { z-index: 2; transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1); }
+  .frente__t { display: flex; align-items: center; gap: 12px; color: var(--color-ink); }
+  .frente__n { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--color-lime-500); font-family: var(--font-display); font-size: 14px; font-weight: 500; line-height: 20px; }
+  .frente__p { display: none; }
+  .frentes__nav { margin-top: -16px; }
+  .sintese { padding-top: var(--space-24); border-top: 1px solid var(--color-neutral-50); gap: var(--space-16); }
+}
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+  :is(.frente, .dk-card), :is(.frente, .dk-card).sai { transition-duration: 0s !important; }
+}
+@media (max-width: 767.98px) {
+  /* só o card da frente ocupa espaço; os outros ficam por cima/atrás dele */
+  :is(.frentes__content, .decs__l) { position: relative; }
+  :is(.frente, .dk-card)[data-pos]:not([data-pos="0"]) { position: absolute; top: 0; left: 0; right: 0; }
+  /* tabela de dados dentro do card: linhas simples, sem caixas */
+  :is(.frente, .dk-card) .dado-tabela tr { padding: 16px 0; border-radius: 0; background: none; border-top: 1px solid var(--color-neutral-50); }
+  :is(.frente, .dk-card) .dado-tabela tr + tr { margin-top: 0; }
+}
+@media (max-width: 767.98px) {
+  :is(.frente, .dk-card) { position: relative; }
+  .js .frentes .frentes__content { overflow: visible !important; }
+}
+
+/* Fora do celular o baralho das Decisões não existe: os blocos seguem um embaixo do outro */
+@media (min-width: 768px) { .decs, .decs__l { display: contents; } }
+
+.telas__bar { display: none; }
+
+/* Seletor em pílula (Celular/Computador, Fundação/Componentes) — Figma "Seletor" */
+.seg { display: none; }
+@media (max-width: 767.98px) {
+  .seg {
+    display: flex; gap: 4px; padding: 4px; justify-self: center;
+    border-radius: var(--radius-full); background: #f3f3f0;
+  }
+  .seg button {
+    flex: 1; min-height: 40px; padding: 0 16px; border-radius: var(--radius-full);
+    font-size: 16px; font-weight: 500; line-height: 24px; color: var(--color-muted);
+    transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+  }
+  .seg button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-white); }
+  .seg button:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+  .seg button:active { transform: scale(0.97); }
+
+  /* UI kit: uma parte por vez */
+  [data-v="fund"] .arte--comp, [data-v="comp"] .arte--fund { display: none; }
+  [data-seg-scope] > .case-card__body > .seg { width: 100%; }
+
+  /* Decisões no baralho: números menores, em azul, dentro do card */
+  .dk-card .num { width: 32px; height: 32px; font-size: 14px; background: var(--color-blue-100); }
+  .dk-card .num-list > li { padding-block: 16px; }
+  .dk-card .num-list, .dk-card .num-list > li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .dk-card .janela { margin-inline: 0; }
+  .decs__nav { margin-top: var(--space-24); }
+
+  /* Carrossel de telas vira um card de baralho:
+     número + nome, seletor, tela, dica; embaixo contador, barra e setas */
+  .telas {
+    position: relative; isolation: isolate;
+    grid-template-columns: 56px auto minmax(0, 1fr) auto;
+    column-gap: 12px; row-gap: 0;
+    padding-top: 26px;
+  }
+  .telas__top, .telas__title, .telas__slides { display: contents; }
+  .telas::before, .telas::after {
+    content: ""; grid-column: 1 / -1; grid-row: 1 / 5; border-radius: var(--radius-24);
+    border: 1px solid var(--color-neutral-50); background: var(--color-white);
+  }
+  .telas::before { z-index: 0; box-shadow: var(--shadow-card); }
+  /* card de trás: só a beirada aparece acima */
+  .telas::after { z-index: -1; transform: translateY(-26px) scale(0.92); transform-origin: 50% 0; box-shadow: 0 1px 2px rgb(32 33 31 / 0.06); }
+  .telas > *, .telas__top > *, .telas__title > *, .telas__slides > * { position: relative; z-index: 1; }
+  .telas__n { grid-row: 1; grid-column: 1; margin: 24px 0 0 16px; }
+  .telas__title [data-carousel-title] { grid-row: 1; grid-column: 2 / -1; align-self: center; margin: 24px 16px 0 0; font-size: 18px; line-height: 28px; font-weight: 700; }
+  .telas .seg { grid-row: 2; grid-column: 1 / -1; margin: 16px 16px 0; width: calc(100% - 32px); }
+  .telas__slide { grid-row: 3; grid-column: 1 / -1; display: grid; justify-items: center; padding: 16px 16px 0; gap: 0; }
+  .telas__slide .mock-phone { width: 180px; padding: 6px; border-radius: 28px; }
+  .telas__slide .mock-phone .mock-screen { border-radius: 22px; }
+  .telas__slide .mock-phone__island { top: 12px; width: 50px; height: 14px; }
+  .telas__slide .mock-desktop { width: 100%; }
+  .telas[data-v="cel"] .mock-desktop, .telas[data-v="pc"] .mock-phone { display: none; }
+  .telas__hint {
+    grid-row: 4; grid-column: 1 / -1; justify-self: center; margin: 16px 0 24px;
+    padding: 0; background: none; font-size: 14px; line-height: 24px; color: var(--color-muted);
+  }
+  .telas__hint[hidden] { display: block; visibility: hidden; }
+  .telas__count { grid-row: 5; grid-column: 1 / 3; align-self: center; margin: 24px 0 0 8px; font-family: var(--font-display); font-size: 18px; font-weight: 500; line-height: 28px; }
+  .telas__bar { display: block; grid-row: 5; grid-column: 3; align-self: center; margin-top: 24px; }
+  .telas__arrows { grid-row: 5; grid-column: 4; margin: 24px 8px 0 0; gap: 12px; }
+}
+@media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
+  .telas__slide:not([hidden]) { animation: telas-entra 360ms var(--ease-out); }
+}
+@keyframes telas-entra { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+/* telas bem estreitas (320 px): seletor e navegação mais compactos para caber */
+@media (max-width: 359.98px) {
+  .seg button { padding: 0 8px; font-size: 14px; }
+  .telas { column-gap: 8px; }
+  .telas__count { font-size: 16px; margin-left: 0; }
+  .telas__arrows { gap: 8px; margin-right: 0; }
+  .telas__arrows .arrow-btn { width: 44px; height: 44px; }
+}

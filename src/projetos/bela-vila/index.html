@@ -247,19 +247,19 @@
           <span class="seta-circulo" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></span>
 
           <!-- Card das frentes com "Ler mais" -->
-          <div class="frentes" data-read-more style="--collapsed:560">
-            <div class="frentes__content" id="frentes-conteudo" data-read-more-content>
-              <div class="stack-24">
-                <h3 class="case-sub case-sub--24">01. Perfil do comprador</h3>
+          <div class="frentes" data-read-more data-deck data-deck-mobile style="--collapsed:560">
+            <div class="frentes__content" id="frentes-conteudo" data-read-more-content data-deck-list>
+              <div class="stack-24 frente" data-deck-item>
+                <h3 class="case-sub case-sub--24 frente__t"><span class="frente__n">01<span class="frente__p">.</span></span> Perfil do comprador</h3>
                 <div class="stack-16 t-body">
                   <p>A análise do histórico de vendas dos últimos 2 anos mostrou que <strong>85% dos compradores tinham entre 40 e 65 anos</strong>.</p>
                   <p>O dado ajudou a contextualizar o público atendido pela imobiliária e serviu de ponto de partida para investigar suas preferências de navegação e comunicação.</p>
                 </div>
               </div>
 
-              <div class="stack-32">
+              <div class="stack-32 frente" data-deck-item>
                 <div class="stack-24">
-                  <h3 class="case-sub case-sub--24">02. Comportamento no site anterior</h3>
+                  <h3 class="case-sub case-sub--24 frente__t"><span class="frente__n">02<span class="frente__p">.</span></span> Comportamento no site anterior</h3>
                   <p class="t-body">As métricas dos últimos 12 meses revelaram como os visitantes utilizavam o site e onde a experiência perdia oportunidades de continuidade.</p>
                 </div>
                 <table class="dado-tabela">
@@ -281,9 +281,9 @@
                 </div>
               </div>
 
-              <div class="stack-32" data-read-more-hidden>
+              <div class="stack-32 frente" data-deck-item data-read-more-hidden>
                 <div class="stack-24">
-                  <h3 class="case-sub case-sub--24">03. Relatos da corretora</h3>
+                  <h3 class="case-sub case-sub--24 frente__t"><span class="frente__n">03<span class="frente__p">.</span></span> Relatos da corretora</h3>
                   <div class="stack-16 t-body">
                     <p>A predominância de compradores entre 40 e 65 anos trouxe uma questão importante para a pesquisa: <strong>como esse público prefere buscar informações e se comunicar durante a compra?</strong></p>
                     <p>Na conversa com Daniele, surgiu um padrão: os clientes costumam preferir o contato direto e a resolução de dúvidas por conversa, em vez de navegar por fluxos com muitas etapas.</p>
@@ -293,9 +293,9 @@
                 <p class="t-24 destaque"><strong>Insight:</strong> <span class="grifo">o site não precisava substituir o atendimento, mas funcionar como uma ponte até ele. Seu papel seria apresentar os imóveis, transmitir credibilidade e facilitar o contato pelo WhatsApp, mantendo a conversa como parte central da jornada de compra.</span></p>
               </div>
 
-              <div class="stack-32" data-read-more-hidden>
+              <div class="stack-32 frente" data-deck-item data-read-more-hidden>
                 <div class="stack-24">
-                  <h3 class="case-sub case-sub--24">04. Benchmarking</h3>
+                  <h3 class="case-sub case-sub--24 frente__t"><span class="frente__n">04<span class="frente__p">.</span></span> Benchmarking</h3>
                   <div class="stack-16 t-body">
                     <p>Foram analisados 14 sites: 7 imobiliárias de Vila Velha e 7 referências nacionais, incluindo Zap, VivaReal e QuintoAndar.</p>
                     <p><strong>A análise identificou 2 cenários:</strong></p>
@@ -308,9 +308,9 @@
                 <p class="t-24 destaque">Oportunidade: <span class="grifo">aproveitar padrões de navegação reconhecíveis, mas construir uma experiência com identidade própria, valorizando o principal ativo da Bela Vila: a proximidade e a experiência de Daniele.</span></p>
               </div>
 
-              <div class="stack-32" data-read-more-hidden>
+              <div class="stack-32 frente" data-deck-item data-read-more-hidden>
                 <div class="stack-24">
-                  <h3 class="case-sub case-sub--24">05. Avaliação heurística</h3>
+                  <h3 class="case-sub case-sub--24 frente__t"><span class="frente__n">05<span class="frente__p">.</span></span> Avaliação heurística</h3>
                   <div class="stack-16 t-body">
                     <p>A auditoria do site anterior, baseada nas heurísticas de Nielsen, nos critérios de contraste da WCAG e nas regras de negócio, identificou <strong>12 problemas distribuídos em 4 telas</strong>.</p>
                     <p><strong>Dois deles apresentaram maior severidade e afetavam diretamente a relação entre o visitante e a imobiliária:</strong></p>
@@ -338,7 +338,14 @@
             </div>
           </div>
 
-          <div class="stack-24">
+          <div class="pj__nav frentes__nav">
+            <p class="pj__n" aria-live="polite"><b data-deck-n>01</b> / 05</p>
+            <span class="pj__bar" aria-hidden="true"><i></i></span>
+            <button class="pj__b" type="button" data-d="-1" aria-label="Frente anterior" aria-controls="frentes-conteudo"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+            <button class="pj__b" type="button" data-d="1" aria-label="Próxima frente" aria-controls="frentes-conteudo"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </div>
+
+          <div class="stack-24 sintese">
             <h3 class="case-sub">Síntese da pesquisa</h3>
             <div class="stack-16 t-body">
               <p>As 5 frentes apontaram para uma mesma direção: <strong>o novo site precisava funcionar como uma extensão do atendimento da Bela Vila.</strong></p>
@@ -374,15 +381,17 @@
 
           <div class="stack-24">
             <p class="t-body">A hierarquia de conteúdo foi validada em wireframes de baixa fidelidade, no desktop e no mobile.</p>
-            <div class="telas" data-carousel aria-roledescription="carrossel" aria-label="Wireframes das 5 páginas">
+            <div class="telas" data-seg-scope data-v="cel" data-carousel aria-roledescription="carrossel" aria-label="Wireframes das 5 páginas">
               <div class="telas__top">
-                <p class="telas__title" aria-live="polite"><span class="telas__count" data-carousel-count>01 / 05</span> <span class="t-24 ink" data-carousel-title>Home</span></p>
+                <p class="telas__title" aria-live="polite"><span class="frente__n telas__n so-cel" data-carousel-n aria-hidden="true">01</span><span class="telas__count" data-carousel-count>01 / 05</span> <span class="t-24 ink" data-carousel-title>Home</span></p>
                 <span class="selo telas__hint" data-scroll-hint hidden><span class="radar" aria-hidden="true"></span>Role dentro das telas para ver</span>
+                <span class="pj__bar telas__bar" aria-hidden="true"><i></i></span>
                 <div class="telas__arrows">
                   <button class="arrow-btn" type="button" data-carousel-prev aria-label="Tela anterior"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
                   <button class="arrow-btn" type="button" data-carousel-next aria-label="Próxima tela"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                 </div>
               </div>
+              <div class="seg so-cel" data-seg role="group" aria-label="Ver a tela no"><button type="button" data-v="cel" aria-pressed="true">Celular</button><button type="button" data-v="pc" aria-pressed="false">Computador</button></div>
               <div class="telas__slides">
                 <div class="telas__slide" data-title="Home" role="group" aria-label="1 de 5: Home">
                   <div class="mock-desktop"><img class="mock-desktop__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34"><div class="mock-screen" tabindex="0" aria-label="Wireframe da Home no desktop"><img src="../../assets/img/case/wireframes/home-desktop.jpg" alt="Wireframe da Home no desktop: busca no topo, imóveis em destaque, sobre, depoimentos, anuncie e contato" width="1608" height="5452" loading="lazy"></div></div>
@@ -430,9 +439,11 @@
       <section class="case-card reveal" aria-labelledby="s-decisoes">
         <h2 class="case-card__title" id="s-decisoes">Decisões de interface</h2>
         <div class="case-card__body case-card__body--40">
-          <div class="stack-32">
+          <div class="decs" data-deck data-deck-mobile>
+          <div class="decs__l" data-deck-list>
+          <div class="stack-32 dk-card" data-deck-item>
             <div class="stack-24">
-              <h3 class="case-sub">Página do imóvel</h3>
+              <h3 class="case-sub frente__t"><span class="frente__n so-cel" aria-hidden="true">01</span>Página do imóvel</h3>
               <p class="t-body">Principal porta de entrada dos clientes em atendimento, a página concentra as decisões de maior impacto.</p>
             </div>
             <figure class="janela janela--video">
@@ -449,9 +460,9 @@
             </ol>
           </div>
 
-          <div class="stack-32">
+          <div class="stack-32 dk-card" data-deck-item>
             <div class="stack-24">
-              <h3 class="case-sub">Home</h3>
+              <h3 class="case-sub frente__t"><span class="frente__n so-cel" aria-hidden="true">02</span>Home</h3>
               <p class="t-body">A Home foi estruturada para facilitar o início da busca por imóveis, destacar oportunidades e aproximar o visitante da corretora, conduzindo a navegação até o contato.</p>
             </div>
             <div class="janelas-duplas">
@@ -477,9 +488,9 @@
             </ol>
           </div>
 
-          <div class="stack-32">
+          <div class="stack-32 dk-card" data-deck-item>
             <div class="stack-24">
-              <h3 class="case-sub">Favoritos</h3>
+              <h3 class="case-sub frente__t"><span class="frente__n so-cel" aria-hidden="true">03</span>Favoritos</h3>
               <p class="t-body">O usuário salva imóveis no navegador, sem cadastro, e envia a lista à corretora pelo WhatsApp.</p>
             </div>
             <figure class="janela janela--video">
@@ -490,9 +501,9 @@
             </figure>
           </div>
 
-          <div class="stack-32">
+          <div class="stack-32 dk-card" data-deck-item>
             <div class="stack-24">
-              <h3 class="case-sub">Lista de imóveis</h3>
+              <h3 class="case-sub frente__t"><span class="frente__n so-cel" aria-hidden="true">04</span>Lista de imóveis</h3>
               <p class="t-body">Filtros com contagem de resultados, ordenação, faixa de preço livre e cards com preço em destaque.</p>
             </div>
             <figure class="janela janela--video">
@@ -503,9 +514,9 @@
             </figure>
           </div>
 
-          <div class="stack-32">
+          <div class="stack-32 dk-card" data-deck-item>
             <div class="stack-24">
-              <h3 class="case-sub">Anuncie</h3>
+              <h3 class="case-sub frente__t"><span class="frente__n so-cel" aria-hidden="true">05</span>Anuncie</h3>
               <p class="t-body">Formulário em 3 etapas, com orientação em cada campo e confirmação dos próximos passos.</p>
             </div>
             <figure class="janela janela--video">
@@ -514,6 +525,14 @@
                 <source src="../../assets/video/anuncie.mp4" type="video/mp4">
               </video>
             </figure>
+          </div>
+          </div>
+          <div class="pj__nav decs__nav">
+            <p class="pj__n" aria-live="polite"><b data-deck-n>01</b> / 05</p>
+            <span class="pj__bar" aria-hidden="true"><i></i></span>
+            <button class="pj__b" type="button" data-d="-1" aria-label="Decisão anterior"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+            <button class="pj__b" type="button" data-d="1" aria-label="Próxima decisão"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </div>
           </div>
         </div>
       </section>
@@ -538,7 +557,7 @@
       </section>
 
       <!-- 6 · UI kit, estados e acessibilidade -->
-      <section class="case-card reveal" aria-labelledby="s-uikit">
+      <section class="case-card reveal" aria-labelledby="s-uikit" data-seg-scope data-v="fund">
         <h2 class="case-card__title" id="s-uikit">UI kit, estados e acessibilidade</h2>
         <div class="case-card__body case-card__body--40">
           <div class="stack-24">
@@ -548,25 +567,28 @@
               <p>A documentação também funciona como material de handoff, reunindo especificações e orientações para apoiar a implementação e garantir consistência entre o design e o desenvolvimento.</p>
             </div>
           </div>
-          <figure class="arte">
+          <div class="seg so-cel" data-seg role="group" aria-label="Parte do UI kit"><button type="button" data-v="fund" aria-pressed="true">Fundação</button><button type="button" data-v="comp" aria-pressed="false">Componentes</button></div>
+          <figure class="arte arte--fund">
             <img src="../../assets/img/case/uikit-fundacao.jpg" alt="UI kit, fundação: 4 escalas de cor de 50 a 900 (azul, cinza, vermelho e verde) e a escala tipográfica em Manrope" width="1200" height="1922" loading="lazy" decoding="async">
           </figure>
-          <figure class="arte">
+          <figure class="arte arte--comp">
             <img src="../../assets/img/case/uikit-componentes.jpg" alt="UI kit, componentes: busca, seletor de bairros, painel de filtros, card de imóvel e botões em todos os estados" width="1200" height="1760" loading="lazy" decoding="async">
           </figure>
 
           <div class="stack-24">
             <h3 class="case-sub">Estados de interface</h3>
             <p class="t-body">Em um site imobiliário, o fluxo ideal é interrompido com frequência, por isso, foram desenhados 8 estados que informam o que aconteceu e indicam o próximo passo (Nielsen #1 e #9).</p>
-            <div class="telas" data-carousel aria-roledescription="carrossel" aria-label="8 estados de interface">
+            <div class="telas" data-seg-scope data-v="cel" data-carousel aria-roledescription="carrossel" aria-label="8 estados de interface">
               <div class="telas__top">
-                <p class="telas__title" aria-live="polite"><span class="telas__count" data-carousel-count>01 / 08</span> <span class="t-24 ink" data-carousel-title>Imóveis · Sem resultados</span></p>
+                <p class="telas__title" aria-live="polite"><span class="frente__n telas__n so-cel" data-carousel-n aria-hidden="true">01</span><span class="telas__count" data-carousel-count>01 / 08</span> <span class="t-24 ink" data-carousel-title>Imóveis · Sem resultados</span></p>
                 <span class="selo telas__hint" data-scroll-hint hidden><span class="radar" aria-hidden="true"></span>Role dentro das telas para ver</span>
+                <span class="pj__bar telas__bar" aria-hidden="true"><i></i></span>
                 <div class="telas__arrows">
                   <button class="arrow-btn" type="button" data-carousel-prev aria-label="Estado anterior"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
                   <button class="arrow-btn" type="button" data-carousel-next aria-label="Próximo estado"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                 </div>
               </div>
+              <div class="seg so-cel" data-seg role="group" aria-label="Ver a tela no"><button type="button" data-v="cel" aria-pressed="true">Celular</button><button type="button" data-v="pc" aria-pressed="false">Computador</button></div>
               <div class="telas__slides">
                 <div class="telas__slide" data-title="Imóveis · Sem resultados" role="group" aria-label="1 de 8">
                   <div class="mock-desktop"><img class="mock-desktop__bar" src="../../assets/icons/barra-janela.svg" alt="" width="62" height="34"><div class="mock-screen" tabindex="0"><img src="../../assets/img/case/estados/01-sem-resultados-desktop.jpg" alt="Lista de imóveis sem resultados para a busca, no desktop" width="1608" height="2185" loading="lazy"></div></div>

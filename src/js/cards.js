@@ -37,22 +37,28 @@ function cursor() {
   });
 }
 
-function baralho() {
-  const root = document.querySelector('[data-deck]');
-  if (!root) return;
-  const L = root.querySelector('.cs__l');
-  const C = [...L.querySelectorAll('.cc')];
-  const N = root.querySelector('.pj__n b');
-  const [bp, bn] = root.querySelectorAll('.pj__b');
+// Baralho (só no celular): o card da frente sai para o lado e o próximo sobe.
+// Serve para os projetos da Home e para as 5 frentes do case.
+function baralho(root) {
+  const L = root.querySelector('[data-deck-list]') || root.querySelector('.cs__l');
+  const C = [...L.querySelectorAll(':scope > [data-deck-item], :scope > .cc')];
+  const nav = root.querySelector('.pj__nav') || root.nextElementSibling;
+  const N = nav.querySelector('.pj__n b');
+  const [bp, bn] = nav.querySelectorAll('.pj__b');
   const mq = window.matchMedia('(max-width: 767.98px)');
   let i = 0;
+  nav.style.setProperty('--n', C.length);
 
-  const pos = () => C.forEach((c, k) => {
-    const p = (k - i + C.length) % C.length;
-    if (mq.matches) { c.dataset.pos = p; c.inert = p > 0; }
-    else { delete c.dataset.pos; c.inert = false; }
-  });
-  const ui = () => { N.textContent = '0' + (i + 1); root.style.setProperty('--k', i); pos(); };
+  const pos = () => {
+    C.forEach((c, k) => {
+      const p = (k - i + C.length) % C.length;
+      if (mq.matches) { c.dataset.pos = p; c.inert = p > 0; }
+      else { delete c.dataset.pos; c.inert = false; }
+    });
+    // o card de trás aparece só como uma beirada da altura do da frente
+    if (mq.matches) root.style.setProperty('--h-frente', C[i].offsetHeight + 'px');
+  };
+  const ui = () => { N.textContent = '0' + (i + 1); nav.style.setProperty('--k', i); pos(); };
   const troca = (d) => {
     const f = C[i];
     f.classList.add('sai');
@@ -70,15 +76,16 @@ function baralho() {
   bn.addEventListener('click', () => troca(1));
 
   // arrastar o card da frente
-  let x0 = null, dx = 0, mov = false;
+  let x0 = null, y0 = 0, dx = 0, mov = false;
   L.addEventListener('pointerdown', (e) => {
     if (!mq.matches || !C[i].contains(e.target)) return;
-    x0 = e.clientX; dx = 0; mov = false;
+    x0 = e.clientX; y0 = e.clientY; dx = 0; mov = false;
     C[i].classList.add('arr');
   });
   window.addEventListener('pointermove', (e) => {
     if (x0 === null) return;
     dx = e.clientX - x0;
+    if (!mov && Math.abs(e.clientY - y0) > Math.abs(dx) + 4) { x0 = null; C[i].classList.remove('arr'); return; }
     if (Math.abs(dx) > 6) mov = true;
     if (mov) C[i].style.transform = `translateX(${dx}px) rotate(${dx / 24}deg)`;
   });
@@ -96,10 +103,13 @@ function baralho() {
   // depois de arrastar, o clique não abre o projeto
   L.addEventListener('click', (e) => { if (mov) { e.preventDefault(); e.stopPropagation(); mov = false; } }, true);
   mq.addEventListener('change', ui);
+  window.addEventListener('resize', pos);
+  document.fonts.ready.then(pos);
+  L.querySelectorAll('img').forEach((im) => im.addEventListener('load', pos));
   ui();
 }
 
 export function initCards() {
   cursor();
-  baralho();
+  document.querySelectorAll('[data-deck]').forEach(baralho);
 }
