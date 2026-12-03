@@ -83,7 +83,9 @@ export function initNav() {
       ticking = false;
       const line = window.innerHeight * 0.4;
       let current = sections[0].id;
-      sections.forEach((s) => { if (s.getBoundingClientRect().top <= line) current = s.id; });
+      // a seção também conta quando chegou onde o clique a deixa (topo + scroll-margin + scroll-padding),
+      // senão, em telas baixas, o lima voltava para a seção anterior
+      sections.forEach((s) => { const m = (parseFloat(getComputedStyle(s).scrollMarginTop) || 0) + (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + 8; if (s.getBoundingClientRect().top <= Math.max(line, m)) current = s.id; });
       // no fim da página, o footer conta como "Sobre"
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1].id;
       if (!links.find((a) => a.dataset.section === current)?.hasAttribute('aria-current')) setCurrent(current);
