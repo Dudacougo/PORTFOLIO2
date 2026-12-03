@@ -63,13 +63,20 @@ export function initNav() {
       if (!alvo) return;
       e.preventDefault();
       setCurrent(a.dataset.section);
+      trava(400);
       alvo.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     })
   );
 
+  // Depois do clique, o lima fica no link clicado até a rolagem terminar
+  // (sem isso, ele voltava para as seções do caminho e só chegava no fim).
+  let travado = false, tm = 0;
+  const trava = (ms) => { travado = true; clearTimeout(tm); tm = setTimeout(() => { travado = false; onScroll(); }, ms); };
+
   // Rolagem: a seção atual é a última cujo topo já passou de 40% da tela
   let ticking = false;
   const onScroll = () => {
+    if (travado) { trava(150); return; }
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
