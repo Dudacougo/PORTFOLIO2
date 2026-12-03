@@ -85,8 +85,13 @@ function baralho(root) {
   window.addEventListener('pointermove', (e) => {
     if (x0 === null) return;
     dx = e.clientX - x0;
-    if (!mov && Math.abs(e.clientY - y0) > Math.abs(dx) + 4) { x0 = null; C[i].classList.remove('arr'); return; }
-    if (Math.abs(dx) > 6) mov = true;
+    // só decide a direção depois de 10 px: um tremidinho vertical no começo não cancela o arrasto
+    if (!mov) {
+      const dy = e.clientY - y0;
+      if (Math.hypot(dx, dy) < 10) return;
+      if (Math.abs(dy) > Math.abs(dx)) { x0 = null; C[i].classList.remove('arr'); return; }
+      mov = true;
+    }
     if (mov) C[i].style.transform = `translateX(${dx}px) rotate(${dx / 24}deg)`;
   });
   const solta = () => {

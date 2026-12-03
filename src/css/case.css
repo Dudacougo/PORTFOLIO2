@@ -641,3 +641,11 @@
   .telas__arrows { gap: 8px; margin-right: 0; }
   .telas__arrows .arrow-btn { width: 44px; height: 44px; }
 }
+
+/* Arrastar os cards para o lado no celular: tudo dentro do baralho (inclusive telas
+   que rolam por dentro, tabelas e vídeos) deixa o gesto lateral para o card.
+   Sem isso, o navegador "roubava" o gesto e o card travava no meio. */
+@media (max-width: 767.98px) {
+  [data-deck-list], [data-deck-list] *, .telas, .telas * { touch-action: pan-y; }
+  [data-deck-list] img, [data-deck-list] video, .telas img { -webkit-user-drag: none; user-select: none; }
+}

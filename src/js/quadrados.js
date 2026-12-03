@@ -164,9 +164,10 @@ function fundo(pg) {
     const folga = g.mobile ? 24 : 40;
     pg.style.setProperty('--pb', Math.ceil((h + folga) / g.c - 0.01) * g.c - h + 'px');
   }
-  // o "Ler mais" muda a altura das cápsulas
+  // o "Ler mais" muda a altura das cápsulas: refaz o fundo só quando a altura
+  // para de mudar (refazer a cada quadro da animação pesava no celular)
   let espera = 0;
-  new ResizeObserver(() => { cancelAnimationFrame(espera); espera = requestAnimationFrame(build); }).observe(pg.querySelector('.pg__c'));
+  new ResizeObserver(() => { clearTimeout(espera); espera = setTimeout(build, 150); }).observe(pg.querySelector('.pg__c'));
   let chave = '';
 
   function build() {

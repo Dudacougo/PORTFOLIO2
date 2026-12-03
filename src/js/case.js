@@ -79,8 +79,12 @@ function initCarousels() {
     window.addEventListener('pointermove', (e) => {
       if (x0 === null) return;
       dx = e.clientX - x0;
-      if (!mov && Math.abs(e.clientY - y0) > Math.abs(dx) + 4) { x0 = null; return; }
-      if (Math.abs(dx) > 6) mov = true;
+      if (!mov) {
+        const dy = e.clientY - y0;
+        if (Math.hypot(dx, dy) < 10) return;
+        if (Math.abs(dy) > Math.abs(dx)) { x0 = null; return; }
+        mov = true;
+      }
       // nas pontas (primeira/última tela) o card resiste ao arrasto
       const fim = (dx > 0 && index === 0) || (dx < 0 && index === slides.length - 1);
       if (mov) tx(fim ? dx / 4 : dx);

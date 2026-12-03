@@ -42,14 +42,25 @@ export function initReadMore() {
           setState(true);
           animate(collapsedHeight(), content.scrollHeight, () => { content.style.maxHeight = 'none'; });
         } else {
-          // Fechar: recolhe na hora e leva a página para o começo do texto.
-          // (Animar a altura enquanto a página rola travava no celular.)
-          content.style.transition = '';
-          content.style.maxHeight = '';
-          setState(false);
+          // Fechar, em duas etapas para não travar no celular:
+          // 1) a página sobe suave até o começo do texto;
+          // 2) só depois o texto recolhe, com animação.
           const hdr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 80;
-          const y = root.getBoundingClientRect().top + window.scrollY - hdr - 16;
-          if (root.getBoundingClientRect().top < hdr) window.scrollTo({ top: y, behavior: 'auto' });
+          const topo = root.getBoundingClientRect().top;
+          const recolhe = () => animate(content.scrollHeight, collapsedHeight(), () => {
+            content.style.maxHeight = '';
+            setState(false);
+          });
+          if (topo < hdr && !reduceMotion.matches) {
+            let feito = false;
+            const depois = () => { if (feito) return; feito = true; window.removeEventListener('scrollend', depois); recolhe(); };
+            window.addEventListener('scrollend', depois);
+            setTimeout(depois, 900); // garantia para navegadores sem "scrollend"
+            window.scrollTo({ top: topo + window.scrollY - hdr - 16, behavior: 'smooth' });
+          } else {
+            if (topo < hdr) window.scrollTo({ top: topo + window.scrollY - hdr - 16 });
+            recolhe();
+          }
           root.querySelector('[data-read-more-toggle]')?.focus({ preventScroll: true });
         }
       })
