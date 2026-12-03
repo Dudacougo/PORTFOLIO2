@@ -52,6 +52,24 @@ export function initReadMore() {
           // rolagem quadro a quadro nem de rolagem suave: as duas travavam no Safari
           // do iPhone. A suavidade fica num esmaecer do texto (só opacidade).
           const y0 = button.getBoundingClientRect().top;
+          const de = content.scrollHeight, ate = collapsedHeight();
+          const topo = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 80) + 16;
+          button.focus({ preventScroll: true });
+          // Suave (como uma sanfona): o texto encolhe e o botão sobe junto, SEM mexer
+          // na rolagem. Só dá para fazer assim quando o botão continua visível no fim.
+          if (!reduceMotion.matches && y0 - (de - ate) >= topo) {
+            content.style.transition = 'none';
+            content.style.maxHeight = `${de}px`;
+            setState(false);
+            content.getBoundingClientRect();
+            content.style.transition = 'max-height 480ms cubic-bezier(.23,1,.32,1)';
+            content.style.maxHeight = `${ate}px`;
+            let ok = false;
+            const fim = () => { if (ok) return; ok = true; content.style.transition = ''; if (!root.classList.contains('is-expanded')) content.style.maxHeight = ''; };
+            content.addEventListener('transitionend', (e) => e.propertyName === 'max-height' && fim(), { once: true });
+            setTimeout(fim, 600);
+            return;
+          }
           content.style.transition = '';
           content.style.maxHeight = '';
           setState(false);
@@ -59,7 +77,6 @@ export function initReadMore() {
           if (!reduceMotion.matches) {
             content.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.23,1,.32,1)' });
           }
-          button.focus({ preventScroll: true });
         }
       })
     );
