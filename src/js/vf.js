@@ -9,6 +9,7 @@ import { initLangMenu } from './lang-menu.js';
 import { initReveal } from './reveal.js';
 import { initToTop } from './to-top.js';
 import { initReadMore } from './read-more.js';
+import { initSobre } from './sobre.js';
 
 initHero();
 initQuadrados();
@@ -19,3 +20,4 @@ initLangMenu();
 initReveal();
 initToTop();
 initReadMore();
+initSobre();

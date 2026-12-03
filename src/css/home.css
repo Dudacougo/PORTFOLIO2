@@ -215,6 +215,12 @@ a.cc__a:focus-visible::after { opacity: 1; }
   .so__foto:hover .so__q i.x:nth-child(7) { transition-delay: 150ms; }
   .so__foto:hover .so__q i.x:nth-child(8) { transition-delay: 200ms; }
 }
+/* Telas de toque (sem hover): a escadinha sobe sozinha quando a foto aparece (js/sobre.js) */
+.so__foto.on .so__q i.x { transform: none; }
+.so__foto.on .so__q i.x:nth-child(5) { transition-delay: 80ms; }
+.so__foto.on .so__q i.x:nth-child(6) { transition-delay: 160ms; }
+.so__foto.on .so__q i.x:nth-child(7) { transition-delay: 240ms; }
+.so__foto.on .so__q i.x:nth-child(8) { transition-delay: 320ms; }
 @media (prefers-reduced-motion: reduce) {
   .so__c img, .so__q i.x { transition: none; }
   .so__foto:hover img { transform: none; }
