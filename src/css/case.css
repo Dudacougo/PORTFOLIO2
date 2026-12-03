@@ -505,7 +505,7 @@
   .vf .num-list > li { padding-block: 20px; }
 
   /* 5 frentes: a lista e a setinha saem; as frentes viram um baralho */
-  .num-list--top-open, .seta-circulo, .frentes__fade, .frentes__less { display: none !important; }
+  .frentes__lista, .seta-circulo, .frentes__fade, .frentes__less { display: none !important; }
   .frentes { background: none; border-radius: 0; }
   .js .frentes .frentes__content,
   :is(.frentes__content, .decs__l) {
@@ -580,6 +580,9 @@
   [data-seg-scope] > .case-card__body > .seg { width: 100%; }
 
   /* Decisões no baralho: números menores, em azul, dentro do card */
+  /* Negociações: no Figma o card é selo → título → texto, sem a seta */
+  .nego-tabela .dado-tabela__seta { display: none; }
+  .num-list--azul .num { width: 32px; height: 32px; font-size: 14px; background: var(--color-blue-100); }
   .dk-card .num { width: 32px; height: 32px; font-size: 14px; background: var(--color-blue-100); }
   .dk-card .num-list > li { padding-block: 16px; }
   .dk-card .num-list, .dk-card .num-list > li:last-child { border-bottom: 0; padding-bottom: 0; }

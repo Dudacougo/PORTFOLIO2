@@ -7,17 +7,9 @@ export function initHero() {
   if (!h) return;
   const cv = h.querySelector('canvas');
   const x = cv.getContext('2d');
-  let g = grade(), W = 0, H = 0, grain = null, raf = 0, last = 0, hot = '';
+  let g = grade(), W = 0, H = 0, raf = 0, last = 0, hot = '';
   const lit = new Map();
 
-  // granulado do próprio canvas (mesma textura dos separadores)
-  const gc = document.createElement('canvas');
-  gc.width = gc.height = 160;
-  {
-    const q = gc.getContext('2d'), im = q.createImageData(160, 160);
-    for (let i = 0; i < im.data.length; i += 4) { im.data[i] = im.data[i + 1] = im.data[i + 2] = 32; im.data[i + 3] = Math.random() * 11; }
-    q.putImageData(im, 0, 0);
-  }
 
   // altura: múltiplo do quadrado; no desktop ocupa a tela abaixo do menu
   function altura() {
@@ -38,7 +30,6 @@ export function initHero() {
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * d; cv.height = H * d;
     x.setTransform(d, 0, 0, d, 0, 0);
-    grain = x.createPattern(gc, 'repeat');
     draw();
     h.dispatchEvent(new Event('hx:size'));
   }
@@ -57,8 +48,6 @@ export function initHero() {
     for (let X = g.sx; X < W; X += g.c) { if (X < 1) continue; const u = Math.round(X) + 0.5; x.moveTo(u, 0); x.lineTo(u, H); }
     for (let Y = 0; Y < H; Y += g.c) { const u = Math.round(Y) + 0.5; x.moveTo(0, u); x.lineTo(W, u); }
     x.stroke();
-    x.fillStyle = grain;
-    x.fillRect(0, 0, W, H);
   }
 
   function loop(now) {

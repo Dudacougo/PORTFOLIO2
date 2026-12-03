@@ -30,3 +30,4 @@ export function desenho(txt, lado) {
 export const colunaFigma = (g, k) => (g.mobile ? k : (((k - g.k0) % 18) + 18) % 18);
 
 export const reduz = window.matchMedia('(prefers-reduced-motion: reduce)');
+

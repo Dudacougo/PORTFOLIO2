@@ -301,7 +301,6 @@ body.vf { background: var(--color-white); }
    80 px no desktop (16 colunas no conteúdo de 1280), largura/5 no celular.
    -------------------------------------------------------------------------- */
 .vf {
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.125 0 0 0 0 0.13 0 0 0 0 0.12 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --grid-line: var(--color-neutral-50);
   --grid-bg:
     linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 100% var(--c, 80px),
@@ -322,7 +321,6 @@ body.vf { background: var(--color-white); }
   transform: scale(0);
   will-change: transform;
 }
-.qsep::after { content: ""; position: absolute; inset: 0; z-index: 3; background: var(--grain); opacity: 0.05; pointer-events: none; }
 .qsep--footer { overflow: hidden; }
 
 /* Fundo das cápsulas */
@@ -334,7 +332,6 @@ body.vf { background: var(--color-white); }
   background: var(--color-white);
 }
 .pg__f { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--grid-bg); }
-.pg__f::after { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: 0.05; }
 .pg__f i { position: absolute; width: var(--c, 80px); height: var(--c, 80px); }
 .pg__f .q { opacity: 0; scale: 0.6; transition: opacity 500ms, scale 600ms var(--ease-out); }
 .pg__f .q.on { opacity: 1; scale: 1; }

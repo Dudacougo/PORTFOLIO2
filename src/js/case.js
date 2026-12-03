@@ -63,6 +63,39 @@ function initCarousels() {
     });
     root.querySelectorAll('img').forEach((img) => img.addEventListener('load', updateHint));
     root.addEventListener('seg:troca', updateHint);
+
+    // No celular dá para trocar de tela deslizando o card para o lado
+    const mq = window.matchMedia('(max-width: 767.98px)');
+    const area = root.querySelector('.telas__slides');
+    let x0 = null, y0 = 0, dx = 0, mov = false;
+    area.style.touchAction = 'pan-y';
+    area.addEventListener('pointerdown', (e) => {
+      if (!mq.matches) return;
+      x0 = e.clientX; y0 = e.clientY; dx = 0; mov = false;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (x0 === null) return;
+      dx = e.clientX - x0;
+      if (!mov && Math.abs(e.clientY - y0) > Math.abs(dx) + 4) { x0 = null; return; }
+      if (Math.abs(dx) > 6) mov = true;
+      if (mov) {
+        // nas pontas (primeira/última tela) o card resiste ao arrasto
+        const fim = (dx > 0 && index === 0) || (dx < 0 && index === slides.length - 1);
+        slides[index].style.transition = 'none';
+        slides[index].style.transform = `translateX(${fim ? dx / 4 : dx}px) rotate(${(fim ? dx / 4 : dx) / 30}deg)`;
+      }
+    });
+    const solta = () => {
+      if (x0 === null) return;
+      x0 = null;
+      const s = slides[index];
+      s.style.transition = 'transform 300ms var(--ease-out)';
+      s.style.transform = '';
+      if (mov && Math.abs(dx) > 60) show(index + (dx < 0 ? 1 : -1));
+    };
+    window.addEventListener('pointerup', solta);
+    window.addEventListener('pointercancel', solta);
+    area.addEventListener('dragstart', (e) => e.preventDefault());
     show(0);
   });
 }
