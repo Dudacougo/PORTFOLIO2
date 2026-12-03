@@ -1,3 +1,4 @@
+import { gesto } from './grade.js';
 // Comportamentos só do case: carrossel de telas e vídeos que tocam na tela.
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -69,39 +70,25 @@ function initCarousels() {
     // todas andam juntas pela variável --tx.
     const mq = window.matchMedia('(max-width: 767.98px)');
     const area = root.querySelector('.telas__slides');
-    let x0 = null, y0 = 0, dx = 0, mov = false;
     const tx = (v, solto) => { root.classList.toggle('solto', !!solto); root.style.setProperty('--tx', v + 'px'); };
-    root.style.touchAction = 'pan-y';
-    root.addEventListener('pointerdown', (e) => {
-      if (!mq.matches || e.target.closest('button, .telas__arrows, .telas__count, .telas__bar')) return;
-      x0 = e.clientX; y0 = e.clientY; dx = 0; mov = false;
+    let arrastou = false;
+    gesto(root, {
+      pode: (t) => mq.matches && !t.closest('button, .telas__arrows, .telas__count, .telas__bar'),
+      move: (dx) => {
+        // nas pontas (primeira/última tela) o card resiste ao arrasto
+        const fim = (dx > 0 && index === 0) || (dx < 0 && index === slides.length - 1);
+        tx(fim ? dx / 4 : dx);
+      },
+      fim: (dx, lado) => {
+        arrastou = lado;
+        const d = dx < 0 ? 1 : -1;
+        if (!lado || Math.abs(dx) <= 60 || !slides[index + d]) { tx(0, true); return; }
+        tx(-d * root.offsetWidth * 1.1, true); // o card sai pelo lado
+        setTimeout(() => { tx(0); show(index + d); }, reduceMotion.matches ? 0 : 260);
+      },
     });
-    window.addEventListener('pointermove', (e) => {
-      if (x0 === null) return;
-      dx = e.clientX - x0;
-      if (!mov) {
-        const dy = e.clientY - y0;
-        if (Math.hypot(dx, dy) < 10) return;
-        if (Math.abs(dy) > Math.abs(dx)) { x0 = null; return; }
-        mov = true;
-      }
-      // nas pontas (primeira/última tela) o card resiste ao arrasto
-      const fim = (dx > 0 && index === 0) || (dx < 0 && index === slides.length - 1);
-      if (mov) tx(fim ? dx / 4 : dx);
-    });
-    const solta = () => {
-      if (x0 === null) return;
-      x0 = null;
-      const d = dx < 0 ? 1 : -1;
-      const pode = mov && Math.abs(dx) > 60 && slides[index + d];
-      if (!pode) { tx(0, true); return; }
-      tx(-d * root.offsetWidth * 1.1, true); // o card sai pelo lado
-      setTimeout(() => { tx(0); show(index + d); }, reduceMotion.matches ? 0 : 260);
-    };
-    window.addEventListener('pointerup', solta);
-    window.addEventListener('pointercancel', solta);
     // depois de arrastar, o toque não vira clique nos botões do seletor
-    root.addEventListener('click', (e) => { if (mov) { e.stopPropagation(); e.preventDefault(); mov = false; } }, true);
+    root.addEventListener('click', (e) => { if (arrastou) { e.stopPropagation(); e.preventDefault(); arrastou = false; } }, true);
     area.addEventListener('dragstart', (e) => e.preventDefault());
     show(0);
   });

@@ -3,8 +3,20 @@
 // e também na hora do clique.
 // O celular costuma devolver a página na última posição (por exemplo, em Projetos).
 // Sem "#" no endereço, o site abre sempre no topo.
+// O Safari também guarda o "#projetos" no endereço da aba; ao recarregar, voltava
+// para Projetos. A Home sempre abre na hero, a não ser quando a pessoa vem do
+// case pelo link "Projetos" (aí o # é de propósito).
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-if (!location.hash) window.scrollTo(0, 0);
+const vemDeOutraPagina = (() => {
+  try { const r = new URL(document.referrer); return r.origin === location.origin && r.pathname !== location.pathname; }
+  catch { return false; }
+})();
+const abreNoTopo = () => {
+  if (location.hash && !vemDeOutraPagina) history.replaceState(null, '', location.pathname + location.search);
+  if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
+};
+abreNoTopo();
+window.addEventListener('pageshow', (e) => { if (e.persisted && !location.hash) window.scrollTo({ top: 0, behavior: 'instant' }); });
 
 export function initNav() {
   const island = document.querySelector('[data-nav]');

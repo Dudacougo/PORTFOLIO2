@@ -31,3 +31,44 @@ export const colunaFigma = (g, k) => (g.mobile ? k : (((k - g.k0) % 18) + 18) % 
 
 export const reduz = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+
+// Arrastar para o lado (baralhos e telas do celular).
+// No toque usa eventos de toque: assim que o gesto é claramente lateral, a rolagem
+// da página é travada (preventDefault) e o card segue o dedo. Isso evita que o
+// Safari do iPhone "roube" o gesto e cancele o arrasto no meio.
+// No mouse usa pointer events. Gesto vertical é devolvido para a rolagem normal.
+export function gesto(el, { pode, move, fim }) {
+  let x0 = null, y0 = 0, dx = 0, lado = null;
+  const ini = (x, y, t) => {
+    if (!pode(t)) return;
+    x0 = x; y0 = y; dx = 0; lado = null;
+  };
+  const anda = (x, y, e) => {
+    if (x0 === null) return;
+    dx = x - x0;
+    const dy = y - y0;
+    if (lado === null) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      lado = Math.abs(dx) > Math.abs(dy);
+      if (!lado) { x0 = null; fim(0, false); return; }
+    }
+    if (e.cancelable) e.preventDefault();
+    move(dx);
+  };
+  const solta = () => {
+    if (x0 === null) return;
+    x0 = null;
+    fim(dx, lado === true);
+  };
+  el.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) ini(e.touches[0].clientX, e.touches[0].clientY, e.target);
+    else solta();
+  }, { passive: true });
+  el.addEventListener('touchmove', (e) => anda(e.touches[0].clientX, e.touches[0].clientY, e), { passive: false });
+  el.addEventListener('touchend', solta);
+  el.addEventListener('touchcancel', solta);
+  el.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') ini(e.clientX, e.clientY, e.target); });
+  window.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') anda(e.clientX, e.clientY, e); });
+  window.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse') solta(); });
+  el.addEventListener('dragstart', (e) => e.preventDefault());
+}

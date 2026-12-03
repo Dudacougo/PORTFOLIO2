@@ -1,7 +1,7 @@
 // Cards de projeto:
 // · com mouse, o cursor vira a setinha com cápsula ("Concluído" ou "Em desenvolvimento");
 // · no celular, os dois cards viram um baralho (arrastar ou usar as setas).
-import { reduz } from './grade.js';
+import { reduz, gesto } from './grade.js';
 
 const CONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.05 10.966a5 2.5 0 0 1-8.1 0"/><path d="m16.923 14.049 4.48 2.04a1 1 0 0 1 .001 1.831l-8.574 3.9a2 2 0 0 1-1.66 0l-8.574-3.91a1 1 0 0 1 0-1.83l4.484-2.04"/><path d="M16.949 14.14a5 2.5 0 1 1-9.9 0L10.063 3.5a2 2 0 0 1 3.874 0z"/><path d="M9.194 6.57a5 2.5 0 0 0 5.61 0"/></svg>';
 const TEXTO = { lima: 'Concluído', azul: CONE + 'Em desenvolvimento' };
@@ -75,38 +75,25 @@ function baralho(root) {
   bp.addEventListener('click', () => troca(-1));
   bn.addEventListener('click', () => troca(1));
 
-  // arrastar o card da frente
-  let x0 = null, y0 = 0, dx = 0, mov = false;
-  L.addEventListener('pointerdown', (e) => {
-    if (!mq.matches || !C[i].contains(e.target)) return;
-    x0 = e.clientX; y0 = e.clientY; dx = 0; mov = false;
-    C[i].classList.add('arr');
+  // arrastar o card da frente (gesto lateral, ver js/grade.js)
+  let arrastou = false;
+  gesto(L, {
+    pode: (t) => {
+      if (!mq.matches || !C[i].contains(t)) return false;
+      C[i].classList.add('arr');
+      return true;
+    },
+    move: (dx) => { C[i].style.transform = `translateX(${dx}px) rotate(${dx / 24}deg)`; },
+    fim: (dx, lado) => {
+      const f = C[i];
+      f.classList.remove('arr');
+      arrastou = lado;
+      if (lado && Math.abs(dx) > 80) troca(dx < 0 ? 1 : -1);
+      else f.style.transform = '';
+    },
   });
-  window.addEventListener('pointermove', (e) => {
-    if (x0 === null) return;
-    dx = e.clientX - x0;
-    // só decide a direção depois de 10 px: um tremidinho vertical no começo não cancela o arrasto
-    if (!mov) {
-      const dy = e.clientY - y0;
-      if (Math.hypot(dx, dy) < 10) return;
-      if (Math.abs(dy) > Math.abs(dx)) { x0 = null; C[i].classList.remove('arr'); return; }
-      mov = true;
-    }
-    if (mov) C[i].style.transform = `translateX(${dx}px) rotate(${dx / 24}deg)`;
-  });
-  const solta = () => {
-    if (x0 === null) return;
-    const f = C[i];
-    x0 = null;
-    f.classList.remove('arr');
-    if (Math.abs(dx) > 80) troca(dx < 0 ? 1 : -1);
-    else f.style.transform = '';
-  };
-  window.addEventListener('pointerup', solta);
-  window.addEventListener('pointercancel', solta);
-  L.addEventListener('dragstart', (e) => e.preventDefault());
   // depois de arrastar, o clique não abre o projeto
-  L.addEventListener('click', (e) => { if (mov) { e.preventDefault(); e.stopPropagation(); mov = false; } }, true);
+  L.addEventListener('click', (e) => { if (arrastou) { e.preventDefault(); e.stopPropagation(); arrastou = false; } }, true);
   mq.addEventListener('change', ui);
   window.addEventListener('resize', pos);
   document.fonts.ready.then(pos);

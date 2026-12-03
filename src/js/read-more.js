@@ -42,24 +42,28 @@ export function initReadMore() {
           setState(true);
           animate(collapsedHeight(), content.scrollHeight, () => { content.style.maxHeight = 'none'; });
         } else {
-          // Fechar, em duas etapas para não travar no celular:
-          // 1) a página sobe suave até o começo do texto;
-          // 2) só depois o texto recolhe, com animação.
-          const hdr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 80;
-          const topo = root.getBoundingClientRect().top;
-          const recolhe = () => animate(content.scrollHeight, collapsedHeight(), () => {
-            content.style.maxHeight = '';
-            setState(false);
-          });
-          if (topo < hdr && !reduceMotion.matches) {
-            let feito = false;
-            const depois = () => { if (feito) return; feito = true; window.removeEventListener('scrollend', depois); recolhe(); };
-            window.addEventListener('scrollend', depois);
-            setTimeout(depois, 900); // garantia para navegadores sem "scrollend"
-            window.scrollTo({ top: topo + window.scrollY - hdr - 16, behavior: 'smooth' });
+          // Fechar: o texto encolhe suave e o botão fica parado no mesmo lugar da tela
+          // (a página acompanha o encolhimento quadro a quadro). Sem rolagem suave
+          // automática, que travava no Safari do iPhone.
+          const alvo = button;
+          const y0 = alvo.getBoundingClientRect().top;
+          const de = content.scrollHeight, ate = collapsedHeight();
+          const fecha = () => { content.style.maxHeight = ''; setState(false); };
+          content.style.transition = 'none';
+          if (reduceMotion.matches) {
+            fecha();
+            window.scrollTo({ top: window.scrollY + alvo.getBoundingClientRect().top - y0, behavior: 'instant' });
           } else {
-            if (topo < hdr) window.scrollTo({ top: topo + window.scrollY - hdr - 16 });
-            recolhe();
+            const t0 = performance.now(), dur = 450;
+            const passo = (t) => {
+              const k = Math.min(1, (t - t0) / dur);
+              const e = 1 - Math.pow(1 - k, 3); // desacelera no fim
+              content.style.maxHeight = `${de + (ate - de) * e}px`;
+              window.scrollTo({ top: window.scrollY + alvo.getBoundingClientRect().top - y0, behavior: 'instant' });
+              if (k < 1) requestAnimationFrame(passo);
+              else { content.style.transition = ''; fecha(); window.scrollTo({ top: window.scrollY + alvo.getBoundingClientRect().top - y0, behavior: 'instant' }); }
+            };
+            requestAnimationFrame(passo);
           }
           root.querySelector('[data-read-more-toggle]')?.focus({ preventScroll: true });
         }
