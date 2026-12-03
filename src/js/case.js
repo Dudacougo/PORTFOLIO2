@@ -64,13 +64,16 @@ function initCarousels() {
     root.querySelectorAll('img').forEach((img) => img.addEventListener('load', updateHint));
     root.addEventListener('seg:troca', updateHint);
 
-    // No celular dá para trocar de tela deslizando o card para o lado
+    // No celular dá para trocar de tela deslizando o card inteiro para o lado.
+    // O card é feito de várias partes (fundo, título, seletor, tela, dica);
+    // todas andam juntas pela variável --tx.
     const mq = window.matchMedia('(max-width: 767.98px)');
     const area = root.querySelector('.telas__slides');
     let x0 = null, y0 = 0, dx = 0, mov = false;
-    area.style.touchAction = 'pan-y';
-    area.addEventListener('pointerdown', (e) => {
-      if (!mq.matches) return;
+    const tx = (v, solto) => { root.classList.toggle('solto', !!solto); root.style.setProperty('--tx', v + 'px'); };
+    root.style.touchAction = 'pan-y';
+    root.addEventListener('pointerdown', (e) => {
+      if (!mq.matches || e.target.closest('button, .telas__arrows, .telas__count, .telas__bar')) return;
       x0 = e.clientX; y0 = e.clientY; dx = 0; mov = false;
     });
     window.addEventListener('pointermove', (e) => {
@@ -78,23 +81,23 @@ function initCarousels() {
       dx = e.clientX - x0;
       if (!mov && Math.abs(e.clientY - y0) > Math.abs(dx) + 4) { x0 = null; return; }
       if (Math.abs(dx) > 6) mov = true;
-      if (mov) {
-        // nas pontas (primeira/última tela) o card resiste ao arrasto
-        const fim = (dx > 0 && index === 0) || (dx < 0 && index === slides.length - 1);
-        slides[index].style.transition = 'none';
-        slides[index].style.transform = `translateX(${fim ? dx / 4 : dx}px) rotate(${(fim ? dx / 4 : dx) / 30}deg)`;
-      }
+      // nas pontas (primeira/última tela) o card resiste ao arrasto
+      const fim = (dx > 0 && index === 0) || (dx < 0 && index === slides.length - 1);
+      if (mov) tx(fim ? dx / 4 : dx);
     });
     const solta = () => {
       if (x0 === null) return;
       x0 = null;
-      const s = slides[index];
-      s.style.transition = 'transform 300ms var(--ease-out)';
-      s.style.transform = '';
-      if (mov && Math.abs(dx) > 60) show(index + (dx < 0 ? 1 : -1));
+      const d = dx < 0 ? 1 : -1;
+      const pode = mov && Math.abs(dx) > 60 && slides[index + d];
+      if (!pode) { tx(0, true); return; }
+      tx(-d * root.offsetWidth * 1.1, true); // o card sai pelo lado
+      setTimeout(() => { tx(0); show(index + d); }, reduceMotion.matches ? 0 : 260);
     };
     window.addEventListener('pointerup', solta);
     window.addEventListener('pointercancel', solta);
+    // depois de arrastar, o toque não vira clique nos botões do seletor
+    root.addEventListener('click', (e) => { if (mov) { e.stopPropagation(); e.preventDefault(); mov = false; } }, true);
     area.addEventListener('dragstart', (e) => e.preventDefault());
     show(0);
   });

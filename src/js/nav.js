@@ -1,6 +1,11 @@
 // Navegação: um único indicador lima desliza até o link da seção atual.
 // Na Home, o link muda sozinho conforme a rolagem (Início, Projetos, Sobre)
 // e também na hora do clique.
+// O celular costuma devolver a página na última posição (por exemplo, em Projetos).
+// Sem "#" no endereço, o site abre sempre no topo.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (!location.hash) window.scrollTo(0, 0);
+
 export function initNav() {
   const island = document.querySelector('[data-nav]');
   if (!island) return;
@@ -36,9 +41,16 @@ export function initNav() {
     .filter(Boolean);
   if (!sections.length) return;
 
-  // Clique: marca na hora (a rolagem suave acontece pelo CSS)
+  // Clique: marca na hora e rola até a seção sem colocar "#projetos" no endereço.
+  // Assim, quem copia e compartilha o link abre o site no topo.
   [...links, ...drawerLinks].forEach((a) =>
-    a.addEventListener('click', () => a.dataset.section && setCurrent(a.dataset.section))
+    a.addEventListener('click', (e) => {
+      const alvo = a.dataset.section && document.getElementById(a.dataset.section);
+      if (!alvo) return;
+      e.preventDefault();
+      setCurrent(a.dataset.section);
+      alvo.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    })
   );
 
   // Rolagem: a seção atual é a última cujo topo já passou de 40% da tela

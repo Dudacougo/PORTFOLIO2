@@ -42,11 +42,14 @@ export function initReadMore() {
           setState(true);
           animate(collapsedHeight(), content.scrollHeight, () => { content.style.maxHeight = 'none'; });
         } else {
-          animate(content.scrollHeight, collapsedHeight(), () => {
-            content.style.maxHeight = '';
-            setState(false);
-          });
-          root.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+          // Fechar: recolhe na hora e leva a página para o começo do texto.
+          // (Animar a altura enquanto a página rola travava no celular.)
+          content.style.transition = '';
+          content.style.maxHeight = '';
+          setState(false);
+          const hdr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 80;
+          const y = root.getBoundingClientRect().top + window.scrollY - hdr - 16;
+          if (root.getBoundingClientRect().top < hdr) window.scrollTo({ top: y, behavior: 'auto' });
           root.querySelector('[data-read-more-toggle]')?.focus({ preventScroll: true });
         }
       })

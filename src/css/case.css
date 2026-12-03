@@ -627,6 +627,11 @@
 @media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
   .telas__slide:not([hidden]) { animation: telas-entra 360ms var(--ease-out); }
 }
+@media (max-width: 767.98px) {
+  /* todas as partes do card andam juntas ao deslizar (var --tx vem do js/case.js) */
+  .telas::before, .telas__n, .telas__title [data-carousel-title], .telas .seg, .telas__slide, .telas__hint { translate: var(--tx, 0px) 0; }
+  .telas.solto::before, .telas.solto .telas__n, .telas.solto [data-carousel-title], .telas.solto .seg, .telas.solto .telas__slide, .telas.solto .telas__hint { transition: translate 260ms var(--ease-out); }
+}
 @keyframes telas-entra { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
 /* telas bem estreitas (320 px): seletor e navegação mais compactos para caber */
 @media (max-width: 359.98px) {
