@@ -1,5 +1,7 @@
 // "Ler mais" do case: o card começa recolhido e abre com animação de altura.
 // Ao fechar, a página volta suavemente para o topo do card.
+import { pula } from './grade.js';
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 export function initReadMore() {
@@ -52,16 +54,20 @@ export function initReadMore() {
           content.style.transition = 'none';
           if (reduceMotion.matches) {
             fecha();
-            window.scrollTo({ top: window.scrollY + alvo.getBoundingClientRect().top - y0, behavior: 'instant' });
+            pula(window.scrollY + alvo.getBoundingClientRect().top - y0);
           } else {
             const t0 = performance.now(), dur = 450;
             const passo = (t) => {
+              // se algo falhar no meio, fecha de vez em vez de travar pela metade
+              try { anda(t); } catch (err) { content.style.transition = ''; fecha(); }
+            };
+            const anda = (t) => {
               const k = Math.min(1, (t - t0) / dur);
               const e = 1 - Math.pow(1 - k, 3); // desacelera no fim
               content.style.maxHeight = `${de + (ate - de) * e}px`;
-              window.scrollTo({ top: window.scrollY + alvo.getBoundingClientRect().top - y0, behavior: 'instant' });
+              pula(window.scrollY + alvo.getBoundingClientRect().top - y0);
               if (k < 1) requestAnimationFrame(passo);
-              else { content.style.transition = ''; fecha(); window.scrollTo({ top: window.scrollY + alvo.getBoundingClientRect().top - y0, behavior: 'instant' }); }
+              else { content.style.transition = ''; fecha(); pula(window.scrollY + alvo.getBoundingClientRect().top - y0); }
             };
             requestAnimationFrame(passo);
           }

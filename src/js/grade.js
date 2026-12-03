@@ -72,3 +72,13 @@ export function gesto(el, { pode, move, fim }) {
   window.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse') solta(); });
   el.addEventListener('dragstart', (e) => e.preventDefault());
 }
+
+// Rola a página na hora, sem animação, em qualquer navegador.
+// (O site usa scroll-behavior: smooth; o valor "instant" não existe em todo Safari
+// e dava erro no iPhone. Aqui o suave é desligado só durante o pulo.)
+export function pula(y) {
+  const h = document.documentElement, antes = h.style.scrollBehavior;
+  h.style.scrollBehavior = 'auto';
+  window.scrollTo(0, y);
+  h.style.scrollBehavior = antes;
+}

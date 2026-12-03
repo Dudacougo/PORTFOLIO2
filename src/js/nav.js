@@ -1,3 +1,5 @@
+import { pula } from './grade.js';
+
 // Navegação: um único indicador lima desliza até o link da seção atual.
 // Na Home, o link muda sozinho conforme a rolagem (Início, Projetos, Sobre)
 // e também na hora do clique.
@@ -13,10 +15,10 @@ const vemDeOutraPagina = (() => {
 })();
 const abreNoTopo = () => {
   if (location.hash && !vemDeOutraPagina) history.replaceState(null, '', location.pathname + location.search);
-  if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
+  if (!location.hash) pula(0);
 };
 abreNoTopo();
-window.addEventListener('pageshow', (e) => { if (e.persisted && !location.hash) window.scrollTo({ top: 0, behavior: 'instant' }); });
+window.addEventListener('pageshow', (e) => { if (e.persisted && !location.hash) pula(0); });
 
 export function initNav() {
   const island = document.querySelector('[data-nav]');
