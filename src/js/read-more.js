@@ -42,36 +42,24 @@ export function initReadMore() {
         const expanded = root.classList.contains('is-expanded');
         if (!expanded) {
           setState(true);
-          animate(collapsedHeight(), content.scrollHeight, () => { content.style.maxHeight = 'none'; });
+          animate(collapsedHeight(), content.scrollHeight, () => {
+            // se a pessoa já fechou no meio da abertura, não reabre
+            if (root.classList.contains('is-expanded')) content.style.maxHeight = 'none';
+          });
         } else {
-          // Fechar: o texto encolhe suave e o botão fica parado no mesmo lugar da tela
-          // (a página acompanha o encolhimento quadro a quadro). Sem rolagem suave
-          // automática, que travava no Safari do iPhone.
-          const alvo = button;
-          const y0 = alvo.getBoundingClientRect().top;
-          const de = content.scrollHeight, ate = collapsedHeight();
-          const fecha = () => { content.style.maxHeight = ''; setState(false); };
-          content.style.transition = 'none';
-          if (reduceMotion.matches) {
-            fecha();
-            pula(window.scrollY + alvo.getBoundingClientRect().top - y0);
-          } else {
-            const t0 = performance.now(), dur = 450;
-            const passo = (t) => {
-              // se algo falhar no meio, fecha de vez em vez de travar pela metade
-              try { anda(t); } catch (err) { content.style.transition = ''; fecha(); }
-            };
-            const anda = (t) => {
-              const k = Math.min(1, (t - t0) / dur);
-              const e = 1 - Math.pow(1 - k, 3); // desacelera no fim
-              content.style.maxHeight = `${de + (ate - de) * e}px`;
-              pula(window.scrollY + alvo.getBoundingClientRect().top - y0);
-              if (k < 1) requestAnimationFrame(passo);
-              else { content.style.transition = ''; fecha(); pula(window.scrollY + alvo.getBoundingClientRect().top - y0); }
-            };
-            requestAnimationFrame(passo);
+          // Fechar: o texto fecha de uma vez e a página se ajusta UMA vez, no mesmo
+          // quadro, para o botão continuar no mesmo lugar da tela. Nada de mexer na
+          // rolagem quadro a quadro nem de rolagem suave: as duas travavam no Safari
+          // do iPhone. A suavidade fica num esmaecer do texto (só opacidade).
+          const y0 = button.getBoundingClientRect().top;
+          content.style.transition = '';
+          content.style.maxHeight = '';
+          setState(false);
+          pula(window.scrollY + button.getBoundingClientRect().top - y0);
+          if (!reduceMotion.matches) {
+            content.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.23,1,.32,1)' });
           }
-          root.querySelector('[data-read-more-toggle]')?.focus({ preventScroll: true });
+          button.focus({ preventScroll: true });
         }
       })
     );
