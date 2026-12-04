@@ -457,7 +457,7 @@
     box-shadow: var(--shadow-card);
   }
   .pg--case .case-top__inner { gap: var(--space-24); }
-  .vf .case-card { padding: var(--space-32) var(--space-20, 20px); }
+  .vf .case-card { padding: var(--space-32) var(--space-16); }
 }
 
 /* Ficha: no desktop tudo aberto; no celular vira uma caixa que abre e fecha (Figma 569:2651 / 570:2684) */
