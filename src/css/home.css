@@ -256,3 +256,14 @@ a.cc__a:focus-visible::after { opacity: 1; }
   .so__ler.is-expanded .so__mais [data-mais-menos] { display: inline; }
   .so__ler.is-expanded .so__mais [data-mais-mais] { display: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Splash de abertura (js/splash.js): enquanto a classe "splash" está no <html>,
+   um véu branco cobre tudo e o conteúdo da hero espera; no fim ele sobe.
+   -------------------------------------------------------------------------- */
+.splash body::after { content: ""; position: fixed; inset: 0; z-index: 300; background: var(--color-white); }
+.splash__tela { position: fixed; inset: 0; z-index: 301; width: 100vw; height: 100vh; pointer-events: none; }
+.splash .hx__stage, .splash .hx > .btn { opacity: 0; }
+.hx.is-entrando .hx__stage, .hx.is-entrando > .btn { animation: hx-sobe 600ms var(--ease-out) both; }
+.hx.is-entrando > .btn { animation-delay: 90ms; }
+@keyframes hx-sobe { from { opacity: 0; transform: translateY(16px); } }

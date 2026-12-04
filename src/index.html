@@ -27,7 +27,8 @@
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script>document.documentElement.classList.add('js')</script>
+  <!-- Splash de abertura: só na 1ª visita da sessão, sem âncora e sem preferência por menos movimento (js/splash.js) -->
+  <script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('splash')&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('splash');setTimeout(function(){d.classList.remove('splash')},4000)}}catch(e){}})(document.documentElement)</script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">

@@ -1,6 +1,7 @@
 // Ponto de entrada do design VF (Home).
 // Cada arquivo cuida de uma coisa só, para ficar fácil de achar e editar.
 import { initHero } from './hero.js';
+import { initSplash } from './splash.js';
 import { initQuadrados } from './quadrados.js';
 import { initCards } from './cards.js';
 import { initMenuMobile } from './menu-mobile.js';
@@ -13,6 +14,7 @@ import { initSobre } from './sobre.js';
 import { initViuvas } from './viuvas.js';
 
 initHero();
+initSplash();
 initQuadrados();
 initCards();
 initMenuMobile();
