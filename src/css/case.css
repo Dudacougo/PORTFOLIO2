@@ -468,6 +468,8 @@
   .so-cel { display: inline; }
   /* título do case: "Bela Vila" numa linha e "Imobiliária" na outra (Figma CASE VF) */
   .case-title__l1 { display: block; }
+  /* quebras de título escolhidas no Figma CASE VF ("IA como ferramenta / de apoio" etc.) */
+  .linha-cel { display: block; }
   .ficha { padding: 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; display: grid; gap: var(--space-24); }
   .ficha__caixa { display: block; border: 1.5px solid var(--color-neutral-50); border-radius: 20px; background: var(--color-white); overflow: hidden; }
   .ficha__top { display: grid; grid-template-columns: 1fr 48px; column-gap: 12px; row-gap: 4px; align-items: center; padding: 12px 12px 12px 20px; background: none; }
