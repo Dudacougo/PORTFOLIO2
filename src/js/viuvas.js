@@ -2,7 +2,8 @@
 // as últimas palavras curtas de cada bloco ficam presas por espaços que não
 // quebram. Não muda o texto, só onde a linha pode quebrar. Funciona mesmo
 // quando o final está em negrito ("em <strong>4 telas</strong>.").
-const ALVOS = 'p, li, td, dd, figcaption, blockquote, h1, h2, h3, h4, .dado, li > div > strong:first-child';
+// (os títulos h1 ficam de fora: as quebras deles são definidas no CSS)
+const ALVOS = 'p, li, td, dd, figcaption, blockquote, h2, h3, h4, .dado, li > div > strong:first-child';
 const NBSP = ' ';
 
 function prende(el) {
