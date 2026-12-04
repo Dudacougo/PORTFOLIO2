@@ -10,6 +10,7 @@ import { initReveal } from './reveal.js';
 import { initToTop } from './to-top.js';
 import { initReadMore } from './read-more.js';
 import { initSobre } from './sobre.js';
+import { initViuvas } from './viuvas.js';
 
 initHero();
 initQuadrados();
@@ -21,3 +22,4 @@ initReveal();
 initToTop();
 initReadMore();
 initSobre();
+initViuvas();

@@ -68,6 +68,9 @@ h1, h2, h3, h4, p { overflow-wrap: break-word; }
 h1, h2, h3 { text-wrap: balance; }
 
 p { text-wrap: pretty; }
+/* No celular, o "pretty" do Safari encurta as linhas demais (quebras extremas).
+   Lá a quebra é a normal, e as viúvas são evitadas pelo js/viuvas.js. */
+@media (max-width: 767.98px) { p, li, td, dd, figcaption, blockquote { text-wrap: wrap; } }
 
 ::selection { background: var(--color-lime-500); color: var(--color-ink); }
 

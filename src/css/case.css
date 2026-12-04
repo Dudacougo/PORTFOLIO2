@@ -580,8 +580,9 @@
   [data-seg-scope] > .case-card__body > .seg { width: 100%; }
 
   /* Decisões no baralho: números menores, em azul, dentro do card */
-  /* Negociações: no Figma o card é selo → título → texto, sem a seta */
-  .nego-tabela .dado-tabela__seta { display: none; }
+  /* Tabelas de dados e Negociações: no Figma do celular não há a seta entre as colunas
+     (precisa ser mais forte que ".dado-tabela td { display: block }") */
+  :is(.dado-tabela, .nego-tabela) td.dado-tabela__seta { display: none; }
   .num-list--azul .num { width: 32px; height: 32px; font-size: 14px; background: var(--color-blue-100); }
   .dk-card .num { width: 32px; height: 32px; font-size: 14px; background: var(--color-blue-100); }
   .dk-card .num-list > li { padding-block: 16px; }
