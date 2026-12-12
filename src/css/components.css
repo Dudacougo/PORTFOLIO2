@@ -274,7 +274,7 @@
   padding: var(--space-8);
   border: 1.5px solid var(--color-ink);
   border-radius: var(--radius-24);
-  background: var(--color-off-white);
+  background: var(--color-white);
   box-shadow: var(--shadow-floating);
 }
 .lang__menu[hidden] { display: none; }
