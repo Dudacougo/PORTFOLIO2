@@ -750,9 +750,10 @@
   .ut-fichas dt, .ut-linhas dt { text-transform: none; }
   .ut-fichas dt { font-weight: 400; }
   .ut-fichas dd { font-weight: 700; color: var(--color-ink); }
-  .ut-linhas > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 16px 0; border-top: 1px solid var(--color-neutral-50); }
+  .ut-linhas > div { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--color-neutral-50); }
   .ut-linhas > div:last-child { border-bottom: 0; padding-bottom: 0; }
-  .ut-linhas dt { color: var(--color-ink); }
+  /* rótulo cinza em 18 Bold, como no Figma (Linha / Recrutamento) */
+  .ut-linhas dt { color: var(--color-muted); font-size: 18px; line-height: 28px; }
   .ut-linhas .selo { font-size: 14px; }
   .ut-linhas .selos { margin-top: 8px; }
 
