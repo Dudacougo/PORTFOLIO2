@@ -720,8 +720,9 @@
   .ut-bloco + .ut-bloco { padding-top: var(--space-32); border-top: 1px solid var(--color-neutral-50); }
   .vf .ut .t-body, .ut-deck__l p, .ut-fichas, .ut-linhas, .ut-res p { font-size: 16px; line-height: 24px; }
 
-  /* Objetivo: frase em destaque com o traço lima, como as outras do case */
-  .vf .ut .ut__intro { padding-left: 16px; border-left: 3px solid var(--color-lime-500); font-family: var(--font-display); font-weight: 500; font-size: 18px; line-height: 28px; color: var(--color-ink); }
+  /* Objetivo: bloco normal, subtítulo e texto corrido em ink (Figma 754:7967 · Bloco / Objetivo) */
+  .vf .ut .ut__intro { color: var(--color-ink); }
+  .ut-obj .so-cel { display: block; }
 
   /* Perguntas, Tarefas, Resultados e Achados: o mesmo baralho das frentes e das Decisões
      (js/cards.js). Cada card tem a sua altura: o da frente ocupa o espaço e o de trás
