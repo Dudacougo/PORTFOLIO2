@@ -403,6 +403,8 @@
   .case-card__body--40 { gap: var(--space-32); }
 
   .num-list > li { gap: var(--space-16); align-items: flex-start; }
+  /* item só com título (ex.: fluxos): título no meio da bolinha, como no Figma (Case / Fluxo) */
+  .num-list > li:not(:has(p)) { align-items: center; }
   .num { width: 40px; height: 40px; }
 
   .frentes__content { padding: var(--space-24); gap: var(--space-32); }
