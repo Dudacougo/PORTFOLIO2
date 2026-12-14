@@ -739,7 +739,7 @@
   .vf .ut .ut-tarefas > .ut-card { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 12px; }
   .ut-tarefas > li > div { display: contents; }
   .ut-tarefas p { grid-column: 1 / -1; display: grid; justify-items: start; gap: 12px; }
-  .ut-pub { padding: 0 10px; border-radius: var(--radius-full); background: var(--color-blue-100); color: var(--color-blue-800); font-size: 14px; font-weight: 400; line-height: 24px; }
+  .ut-pub { padding: 0 12px; border-radius: var(--radius-full); background: var(--color-blue-100); color: var(--color-blue-800); font-size: 14px; font-weight: 400; line-height: 24px; }
   .ut-sep { display: none; }
   .ut-cena { color: var(--color-ink); }
   .ut-ok b { font-weight: 700; color: var(--color-ink); }
