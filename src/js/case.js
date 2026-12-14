@@ -125,49 +125,7 @@ function initFicha() {
   });
 }
 
-// ---------- Trilhos do Teste de usabilidade: no celular, cartões que deslizam ----------
-// Contador, barra e setas seguem a rolagem; no desktop o trilho é uma lista comum.
-function initTrilhos() {
-  const mq = window.matchMedia('(max-width: 767.98px)');
-  document.querySelectorAll('[data-trilho]').forEach((el) => {
-    const box = el.parentElement;
-    const n = el.children.length;
-    const out = box.querySelector('[data-trilho-n]');
-    const bar = box.querySelector('.pj__bar');
-    const passo = () => el.children[1].offsetLeft - el.children[0].offsetLeft;
-    const atual = () => (el.scrollLeft >= el.scrollWidth - el.clientWidth - 2 ? n - 1 : Math.round(el.scrollLeft / passo()));
-    let alvo = 0; // destino das setas (não perde cliques durante a rolagem suave)
-    // Achados: o trilho acompanha a altura do cartão atual, sem sobra embaixo
-    const altura = (i) => {
-      if (!('trilhoAltura' in el.dataset)) return;
-      const cs = getComputedStyle(el); // a caixa conta o respiro de cima e de baixo (sombra)
-      const extra = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-      el.style.height = mq.matches ? `${el.children[i].offsetHeight + extra}px` : '';
-    };
-    const pinta = () => {
-      const i = atual();
-      out.textContent = String(i + 1).padStart(2, '0');
-      bar.style.setProperty('--k', i);
-      altura(i);
-    };
-    el.addEventListener('scroll', pinta, { passive: true });
-    el.addEventListener('scrollend', () => { alvo = atual(); });
-    box.querySelectorAll('.pj__b').forEach((b) => b.addEventListener('click', () => {
-      alvo = Math.max(0, Math.min(n - 1, alvo + Number(b.dataset.d)));
-      el.scrollTo({ left: alvo * passo(), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-    }));
-    mq.addEventListener('change', () => altura(atual()));
-    // refaz a altura quando um card muda de tamanho (fonte carregando, giro da tela)
-    if ('trilhoAltura' in el.dataset && 'ResizeObserver' in window) {
-      const ro = new ResizeObserver(() => altura(atual()));
-      [...el.children].forEach((c) => ro.observe(c));
-    }
-    altura(0);
-  });
-}
-
 initCarousels();
 initSeletores();
-initTrilhos();
 initVideos();
 initFicha();

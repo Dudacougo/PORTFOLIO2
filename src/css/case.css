@@ -515,11 +515,11 @@
   .frentes__lista, .seta-circulo, .frentes__fade, .frentes__less { display: none !important; }
   .frentes { background: none; border-radius: 0; }
   .js .frentes .frentes__content,
-  :is(.frentes__content, .decs__l) {
+  :is(.frentes__content, .decs__l, .ut-deck__l) {
     display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 26px 0 0;
     max-height: none !important; overflow: visible; touch-action: pan-y;
   }
-  :is(.frente, .dk-card) {
+  :is(.frente, .dk-card, .ut-card) {
     grid-area: 1 / 1;
     align-self: start;
     z-index: 1;
@@ -534,11 +534,11 @@
     transition: transform 460ms var(--ease-out), opacity 300ms;
     user-select: none;
   }
-  :is(.frente, .dk-card) > .stack-24, :is(.frente, .dk-card).stack-24 { gap: var(--space-16); }
-  :is(.frente, .dk-card)[data-pos="1"] { z-index: 0; transform: translateY(-26px) scale(0.92); max-height: var(--h-frente, 320px); overflow: hidden; box-shadow: 0 1px 2px rgb(32 33 31 / 0.06); }
-  :is(.frente, .dk-card)[data-pos]:not([data-pos="0"]):not([data-pos="1"]) { opacity: 0; pointer-events: none; }
-  :is(.frente, .dk-card).arr { transition: none; }
-  :is(.frente, .dk-card).sai { z-index: 2; transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1); }
+  :is(.frente, .dk-card, .ut-card) > .stack-24, :is(.frente, .dk-card, .ut-card).stack-24 { gap: var(--space-16); }
+  :is(.frente, .dk-card, .ut-card)[data-pos="1"] { z-index: 0; transform: translateY(-26px) scale(0.92); max-height: var(--h-frente, 320px); overflow: hidden; box-shadow: 0 1px 2px rgb(32 33 31 / 0.06); }
+  :is(.frente, .dk-card, .ut-card)[data-pos]:not([data-pos="0"]):not([data-pos="1"]) { opacity: 0; pointer-events: none; }
+  :is(.frente, .dk-card, .ut-card).arr { transition: none; }
+  :is(.frente, .dk-card, .ut-card).sai { z-index: 2; transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1); }
   .frente__t { display: flex; align-items: center; gap: 12px; color: var(--color-ink); }
   .frente__n { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--color-lime-500); font-family: var(--font-display); font-size: 14px; font-weight: 500; line-height: 20px; }
   .frente__p { display: none; }
@@ -546,18 +546,18 @@
   .sintese { padding-top: var(--space-24); border-top: 1px solid var(--color-neutral-50); gap: var(--space-16); }
 }
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
-  :is(.frente, .dk-card), :is(.frente, .dk-card).sai { transition-duration: 0s !important; }
+  :is(.frente, .dk-card, .ut-card), :is(.frente, .dk-card, .ut-card).sai { transition-duration: 0s !important; }
 }
 @media (max-width: 767.98px) {
   /* só o card da frente ocupa espaço; os outros ficam por cima/atrás dele */
-  :is(.frentes__content, .decs__l) { position: relative; }
-  :is(.frente, .dk-card)[data-pos]:not([data-pos="0"]) { position: absolute; top: 0; left: 0; right: 0; }
+  :is(.frentes__content, .decs__l, .ut-deck__l) { position: relative; }
+  :is(.frente, .dk-card, .ut-card)[data-pos]:not([data-pos="0"]) { position: absolute; top: 0; left: 0; right: 0; }
   /* tabela de dados dentro do card: linhas simples, sem caixas */
-  :is(.frente, .dk-card) .dado-tabela tr { padding: 16px 0; border-radius: 0; background: none; border-top: 1px solid var(--color-neutral-50); }
-  :is(.frente, .dk-card) .dado-tabela tr + tr { margin-top: 0; }
+  :is(.frente, .dk-card, .ut-card) .dado-tabela tr { padding: 16px 0; border-radius: 0; background: none; border-top: 1px solid var(--color-neutral-50); }
+  :is(.frente, .dk-card, .ut-card) .dado-tabela tr + tr { margin-top: 0; }
 }
 @media (max-width: 767.98px) {
-  :is(.frente, .dk-card) { position: relative; }
+  :is(.frente, .dk-card, .ut-card) { position: relative; }
   .js .frentes .frentes__content { overflow: visible !important; }
 }
 
@@ -661,12 +661,12 @@
 /* --------------------------------------------------------------------------
    Teste de usabilidade (Figma: desktop 745:7169 · celular 754:7967)
    Uma marcação só: no desktop listas, painel e linhas; no celular cada parte
-   vira o modelo aprovado (cartões que deslizam, fichas 2×2, cartões de ressalva).
+   vira o modelo aprovado (baralho de cards, como nas frentes e Decisões; fichas 2×2).
    -------------------------------------------------------------------------- */
 .ut__body { gap: var(--space-24); }
 .ut-bloco { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); }
-.ut-trilho strong { font-size: var(--text-18); line-height: 1.556; }
-.ut-trilho p, .ut-fichas, .ut-linhas, .ut-res p { font-size: var(--text-18); line-height: 1.556; color: var(--color-muted); }
+.ut-deck__l strong { font-size: var(--text-18); line-height: 1.556; }
+.ut-deck__l p, .ut-fichas, .ut-linhas, .ut-res p { font-size: var(--text-18); line-height: 1.556; color: var(--color-muted); }
 
 /* Tarefas: "Compradores · cenário. Sucesso: …" numa linha só */
 .ut-pub { color: var(--color-ink); }
@@ -718,30 +718,24 @@
   .ut__body { gap: var(--space-32); }
   .ut-bloco { gap: var(--space-16); }
   .ut-bloco + .ut-bloco { padding-top: var(--space-32); border-top: 1px solid var(--color-neutral-50); }
-  .vf .ut .t-body, .ut-trilho p, .ut-fichas, .ut-linhas, .ut-res p { font-size: 16px; line-height: 24px; }
+  .vf .ut .t-body, .ut-deck__l p, .ut-fichas, .ut-linhas, .ut-res p { font-size: 16px; line-height: 24px; }
 
   /* Objetivo: frase em destaque com o traço lima, como as outras do case */
   .vf .ut .ut__intro { padding-left: 16px; border-left: 3px solid var(--color-lime-500); font-family: var(--font-display); font-weight: 500; font-size: 18px; line-height: 28px; color: var(--color-ink); }
 
-  /* Cartões que deslizam para o lado (Perguntas, Tarefas, Resultados, Achados) */
-  .vf .ut .ut-trilho {
-    display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px;
-    margin-inline: -16px; padding: 4px 16px 8px; scroll-padding-inline: 16px;
-    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
-    border: 0; scrollbar-width: none;
-  }
-  .ut-trilho::-webkit-scrollbar { display: none; }
-  .vf .ut .ut-trilho > li {
-    scroll-snap-align: start; display: grid; align-content: start; justify-items: start; gap: 12px;
-    padding: 20px; border: 1px solid var(--color-neutral-50); border-radius: var(--radius-16); background: var(--color-white);
-  }
-  .ut-trilho > li > div { display: grid; gap: 12px; width: 100%; }
+  /* Perguntas, Tarefas, Resultados e Achados: o mesmo baralho das frentes e das Decisões
+     (js/cards.js). Cada card tem a sua altura: o da frente ocupa o espaço e o de trás
+     aparece só como beirada, então nada fica cortado ao arrastar. */
+  .vf .ut .ut-deck__l { grid-template-columns: minmax(0, 1fr); border: 0; }
+  .vf .ut .ut-card { display: grid; justify-items: start; align-content: start; gap: 12px; padding: 24px 20px; border: 1px solid var(--color-neutral-50); }
+  .ut-card > div { display: grid; gap: 12px; width: 100%; }
   .vf .ut .num { width: 32px; height: 32px; font-size: 14px; }
-  .ut-trilho strong { font-size: 18px; line-height: 28px; }
+  .ut-deck__l strong { font-size: 18px; line-height: 28px; }
+  .ut-deck .pj__nav { margin-top: var(--space-24); }
 
   /* Tarefas: público vira etiqueta; cenário e critério de sucesso em linhas próprias */
   /* bolinha e título na mesma linha, como no Figma (Tarefa / T1) */
-  .vf .ut .ut-tarefas > li { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 12px; }
+  .vf .ut .ut-tarefas > .ut-card { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 12px; }
   .ut-tarefas > li > div { display: contents; }
   .ut-tarefas p { grid-column: 1 / -1; display: grid; justify-items: start; gap: 12px; }
   .ut-pub { padding: 0 10px; border-radius: var(--radius-full); background: var(--color-blue-100); color: var(--color-blue-800); font-size: 14px; font-weight: 400; line-height: 24px; }
@@ -762,21 +756,16 @@
   .ut-linhas .selos { margin-top: 8px; }
 
   /* Resultados: número grande com o traço lima embaixo */
-  .vf .ut .ut-res > li { gap: 12px; }
+  .vf .ut .ut-res > .ut-card { gap: 12px; }
   .ut-res__v { padding: 0; margin: 0; background: none; font-weight: 700; font-size: 40px; line-height: 48px; }
   .ut-res__v::after { content: ""; display: block; width: 24px; height: 4px; margin-top: 12px; border-radius: 2px; background: var(--color-lime-500); }
   .ut-res strong { font-size: 16px; line-height: 24px; }
 
-  /* Achados: cada cartão tem a altura do seu conteúdo (o trilho acompanha o atual, via js) */
-  /* um card por vez, na largura toda, com sombra (Figma: Baralho / Achados); sem a bolinha */
-  .vf .ut .ut-achados { grid-auto-columns: 100%; gap: 16px; padding-bottom: 16px; align-items: start; overflow-y: hidden; transition: height 320ms var(--ease-out); }
-  .vf .ut .ut-achados > li { padding: 24px 20px; border-radius: var(--radius-24); box-shadow: var(--shadow-card); }
+  /* Achados: sem a bolinha, como no Figma (Baralho / Achados) */
   .vf .ut .ut-achados .num { display: none; }
   .ut-cita { padding-left: 16px; border-left: 3px solid var(--color-lime-500); }
   .ut-cita p { color: var(--color-ink); }
   .ut-acao { padding: 12px 16px; border-radius: 12px; background: var(--color-lime-100); color: var(--color-ink) !important; }
 
 }
-@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
-  .vf .ut .ut-achados { transition: none; }
-}
+

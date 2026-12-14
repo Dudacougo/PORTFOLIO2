@@ -648,19 +648,21 @@
 
           <div class="ut-bloco">
             <h3 class="case-sub">Perguntas de pesquisa</h3>
-            <ol class="num-list ut-trilho" role="list" id="ut-perguntas" data-trilho>
-              <li><span class="num" aria-hidden="true">01</span><div><strong class="ink">Compradores encontram um imóvel com critérios específicos usando busca e filtros?</strong></div></li>
-              <li><span class="num" aria-hidden="true">02</span><div><strong class="ink">A página do imóvel reúne as informações necessárias para decidir agendar uma visita?</strong></div></li>
-              <li><span class="num" aria-hidden="true">03</span><div><strong class="ink">Os pontos de contato com a corretora são fáceis de encontrar?</strong></div></li>
-              <li><span class="num" aria-hidden="true">04</span><div><strong class="ink">Proprietários conseguem anunciar um imóvel pelo formulário sem ajuda?</strong></div></li>
-              <li><span class="num" aria-hidden="true">05</span><div><strong class="ink">O perfil da corretora e da imobiliária transmite credibilidade?</strong></div></li>
+            <div class="ut-deck" data-deck data-deck-mobile>
+            <ol class="num-list ut-deck__l" role="list" id="ut-perguntas" data-deck-list data-sem-viuva>
+              <li class="ut-card" data-deck-item><span class="num" aria-hidden="true">01</span><div><strong class="ink">Compradores encontram um imóvel com critérios específicos usando busca e filtros?</strong></div></li>
+              <li class="ut-card" data-deck-item><span class="num" aria-hidden="true">02</span><div><strong class="ink">A página do imóvel reúne as informações necessárias para decidir agendar uma visita?</strong></div></li>
+              <li class="ut-card" data-deck-item><span class="num" aria-hidden="true">03</span><div><strong class="ink">Os pontos de contato com a corretora são fáceis de encontrar?</strong></div></li>
+              <li class="ut-card" data-deck-item><span class="num" aria-hidden="true">04</span><div><strong class="ink">Proprietários conseguem anunciar um imóvel pelo formulário sem ajuda?</strong></div></li>
+              <li class="ut-card" data-deck-item><span class="num" aria-hidden="true">05</span><div><strong class="ink">O perfil da corretora e da imobiliária transmite credibilidade?</strong></div></li>
             </ol>
           <div class="pj__nav ut-nav">
-            <p class="pj__n" aria-live="polite"><b data-trilho-n>01</b> / 05</p>
-            <span class="pj__bar" aria-hidden="true" style="--n:5"><i></i></span>
-            <button class="pj__b" type="button" data-d="-1" aria-label="Pergunta anterior" aria-controls="ut-perguntas"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
-            <button class="pj__b" type="button" data-d="1" aria-label="Próxima pergunta" aria-controls="ut-perguntas"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            <p class="pj__n" aria-live="polite"><b>01</b> / 05</p>
+            <span class="pj__bar" aria-hidden="true"><i></i></span>
+            <button class="pj__b" type="button" data-d="-1" aria-label="Pergunta anterior"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+            <button class="pj__b" type="button" data-d="1" aria-label="Próxima pergunta"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           </div>
+            </div>
           </div>
 
           <div class="ut-bloco">
@@ -680,52 +682,58 @@
 
           <div class="ut-bloco">
             <h3 class="case-sub">Tarefas</h3>
-            <ol class="num-list ut-trilho ut-tarefas" role="list" id="ut-tarefas" data-trilho data-sem-viuva>
-              <li><span class="num" aria-hidden="true">T1</span><div><strong class="ink">Busca com filtros</strong><p><b class="ut-pub">Compradores</b><span class="ut-sep" aria-hidden="true"> · </span><span class="ut-cena">“Você procura um apartamento de 4 quartos na Praia da Costa.”</span> <span class="ut-ok"><b>Sucesso:</b> chegar à lista filtrada usando busca e filtros.</span></p></div></li>
-              <li><span class="num" aria-hidden="true">T2</span><div><strong class="ink">Favoritos</strong><p><b class="ut-pub">Compradores</b><span class="ut-sep" aria-hidden="true"> · </span><span class="ut-cena">Salvar os imóveis de interesse.</span> <span class="ut-ok"><b>Sucesso:</b> adicionar imóveis aos favoritos e localizá-los depois.</span></p></div></li>
-              <li><span class="num" aria-hidden="true">T3</span><div><strong class="ink">Decisão de visita</strong><p><b class="ut-pub">Compradores</b><span class="ut-sep" aria-hidden="true"> · </span><span class="ut-cena">Decidir se visitaria um dos apartamentos.</span> <span class="ut-ok"><b>Sucesso:</b> encontrar na página do imóvel as informações para a decisão.</span></p></div></li>
-              <li><span class="num" aria-hidden="true">T4</span><div><strong class="ink">Contato com a corretora</strong><p><b class="ut-pub">Todos</b><span class="ut-sep" aria-hidden="true"> · </span><span class="ut-cena">Falar com a corretora.</span> <span class="ut-ok"><b>Sucesso:</b> encontrar o canal de contato com a Daniele.</span></p></div></li>
-              <li><span class="num" aria-hidden="true">T5</span><div><strong class="ink">Formulário de anúncio</strong><p><b class="ut-pub">Proprietários</b><span class="ut-sep" aria-hidden="true"> · </span><span class="ut-cena">Anunciar um imóvel.</span> <span class="ut-ok"><b>Sucesso:</b> preencher e enviar o formulário de anúncio.</span></p></div></li>
-              <li><span class="num" aria-hidden="true">T6</span><div><strong class="ink">Avaliação de confiança</strong><p><b class="ut-pub">Todos</b><span class="ut-sep" aria-hidden="true"> · </span><span class="ut-cena">Explorar o perfil da corretora e da imobiliária e dizer se confiaria nela.</span></p></div></li>
+            <div class="ut-deck" data-deck data-deck-mobile>
+            <ol class="num-list ut-deck__l ut-tarefas" role="list" id="ut-tarefas" data-deck-list data-sem-viuva>
+              <li class="ut-card" data-deck-item><span class="num" aria-hidden="true">T1</span><div><strong class="ink">Busca com filtros</strong><p><b class="ut-pub">Compradores</b><span class="ut-sep" aria-hidden="true"> · </span><span class="ut-cena">“Você procura um apartamento de 4 quartos na Praia da Costa.”</span> <span class="ut-ok"><b>Sucesso:</b> chegar à lista filtrada usando busca e filtros.</span></p></div></li>
+              <li class="ut-card" data-deck-item><span class="num" aria-hidden="true">T2</span><div><strong class="ink">Favoritos</strong><p><b class="ut-pub">Compradores</b><span class="ut-sep" aria-hidden="true"> · </span><span class="ut-cena">Salvar os imóveis de interesse.</span> <span class="ut-ok"><b>Sucesso:</b> adicionar imóveis aos favoritos e localizá-los depois.</span></p></div></li>
+              <li class="ut-card" data-deck-item><span class="num" aria-hidden="true">T3</span><div><strong class="ink">Decisão de visita</strong><p><b class="ut-pub">Compradores</b><span class="ut-sep" aria-hidden="true"> · </span><span class="ut-cena">Decidir se visitaria um dos apartamentos.</span> <span class="ut-ok"><b>Sucesso:</b> encontrar na página do imóvel as informações para a decisão.</span></p></div></li>
+              <li class="ut-card" data-deck-item><span class="num" aria-hidden="true">T4</span><div><strong class="ink">Contato com a corretora</strong><p><b class="ut-pub">Todos</b><span class="ut-sep" aria-hidden="true"> · </span><span class="ut-cena">Falar com a corretora.</span> <span class="ut-ok"><b>Sucesso:</b> encontrar o canal de contato com a Daniele.</span></p></div></li>
+              <li class="ut-card" data-deck-item><span class="num" aria-hidden="true">T5</span><div><strong class="ink">Formulário de anúncio</strong><p><b class="ut-pub">Proprietários</b><span class="ut-sep" aria-hidden="true"> · </span><span class="ut-cena">Anunciar um imóvel.</span> <span class="ut-ok"><b>Sucesso:</b> preencher e enviar o formulário de anúncio.</span></p></div></li>
+              <li class="ut-card" data-deck-item><span class="num" aria-hidden="true">T6</span><div><strong class="ink">Avaliação de confiança</strong><p><b class="ut-pub">Todos</b><span class="ut-sep" aria-hidden="true"> · </span><span class="ut-cena">Explorar o perfil da corretora e da imobiliária e dizer se confiaria nela.</span></p></div></li>
             </ol>
           <div class="pj__nav ut-nav">
-            <p class="pj__n" aria-live="polite"><b data-trilho-n>01</b> / 06</p>
-            <span class="pj__bar" aria-hidden="true" style="--n:6"><i></i></span>
-            <button class="pj__b" type="button" data-d="-1" aria-label="Tarefa anterior" aria-controls="ut-tarefas"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
-            <button class="pj__b" type="button" data-d="1" aria-label="Próxima tarefa" aria-controls="ut-tarefas"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            <p class="pj__n" aria-live="polite"><b>01</b> / 06</p>
+            <span class="pj__bar" aria-hidden="true"><i></i></span>
+            <button class="pj__b" type="button" data-d="-1" aria-label="Tarefa anterior"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+            <button class="pj__b" type="button" data-d="1" aria-label="Próxima tarefa"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           </div>
+            </div>
           </div>
 
           <div class="ut-bloco">
             <h3 class="case-sub">Resultados</h3>
-            <ul class="ut-res ut-trilho" role="list" id="ut-resultados" data-trilho>
-              <li><span class="ut-res__v">100%</span><strong class="ink">Conclusão nas 6 tarefas</strong><p>Todos concluíram, no mobile e no desktop, sem ajuda do moderador.</p></li>
-              <li><span class="ut-res__v">7/7</span><strong class="ink">Facilidade (SEQ)</strong><p>Nota máxima de facilidade percebida em todos os fluxos do site.</p></li>
-              <li><span class="ut-res__v">até 2 min</span><strong class="ink">Tempo por tarefa</strong><p>Todos concluíram cada tarefa em no máximo 2 minutos, sem pontos críticos de hesitação.</p></li>
-              <li><span class="ut-res__v">4/4</span><strong class="ink">Confiariam na imobiliária</strong><p>Credibilidade confirmada, com ressalva nos depoimentos de clientes.</p></li>
+            <div class="ut-deck" data-deck data-deck-mobile>
+            <ul class="ut-res ut-deck__l" role="list" id="ut-resultados" data-deck-list>
+              <li class="ut-card" data-deck-item><span class="ut-res__v">100%</span><strong class="ink">Conclusão nas 6 tarefas</strong><p>Todos concluíram, no mobile e no desktop, sem ajuda do moderador.</p></li>
+              <li class="ut-card" data-deck-item><span class="ut-res__v">7/7</span><strong class="ink">Facilidade (SEQ)</strong><p>Nota máxima de facilidade percebida em todos os fluxos do site.</p></li>
+              <li class="ut-card" data-deck-item><span class="ut-res__v">até 2 min</span><strong class="ink">Tempo por tarefa</strong><p>Todos concluíram cada tarefa em no máximo 2 minutos, sem pontos críticos de hesitação.</p></li>
+              <li class="ut-card" data-deck-item><span class="ut-res__v">4/4</span><strong class="ink">Confiariam na imobiliária</strong><p>Credibilidade confirmada, com ressalva nos depoimentos de clientes.</p></li>
             </ul>
           <div class="pj__nav ut-nav">
-            <p class="pj__n" aria-live="polite"><b data-trilho-n>01</b> / 04</p>
-            <span class="pj__bar" aria-hidden="true" style="--n:4"><i></i></span>
-            <button class="pj__b" type="button" data-d="-1" aria-label="Resultado anterior" aria-controls="ut-resultados"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
-            <button class="pj__b" type="button" data-d="1" aria-label="Próximo resultado" aria-controls="ut-resultados"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            <p class="pj__n" aria-live="polite"><b>01</b> / 04</p>
+            <span class="pj__bar" aria-hidden="true"><i></i></span>
+            <button class="pj__b" type="button" data-d="-1" aria-label="Resultado anterior"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+            <button class="pj__b" type="button" data-d="1" aria-label="Próximo resultado"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           </div>
+            </div>
           </div>
 
           <div class="ut-bloco">
             <h3 class="case-sub">Principais achados</h3>
-            <ol class="num-list ut-trilho ut-achados" role="list" id="ut-achados" data-trilho data-trilho-altura data-sem-viuva>
-              <li><span class="num" aria-hidden="true">01</span><div><strong class="ink">A simplicidade virou diferencial competitivo</strong><blockquote class="ut-cita"><p>“Mesmo sendo um protótipo, o site da Bela Vila já é muito mais simples de usar e mais profissional do que os sites das grandes imobiliárias da Grande Vitória que eu costumo usar.”</p><footer>—&nbsp;Participante 1, comprador</footer></blockquote></div></li>
-              <li><span class="num" aria-hidden="true">02</span><div><strong class="ink">O formulário curto, que leva ao WhatsApp, reduz o esforço do proprietário</strong><blockquote class="ut-cita"><p>“Adorei o formulário. É uma facilidade incrível. Em outras imobiliárias, quando existe formulário, ele é imenso e cansativo de preencher. Aqui eu preencho rápido e já caio direto no WhatsApp da imobiliária, com todos os meus dados.”</p><footer>—&nbsp;Participante 3, proprietário</footer></blockquote></div></li>
-              <li><span class="num" aria-hidden="true">03</span><div><strong class="ink">Credibilidade confirmada, com uma ressalva nos depoimentos</strong><p>Os 4 participantes disseram que confiariam na imobiliária. A seção de depoimentos foi o único ponto avaliado abaixo do máximo, porque o protótipo usava textos fictícios: a prova social só funciona com depoimentos reais.</p><p class="ut-acao"><b>Ação:</b> os depoimentos reais estão sendo coletados com clientes para o lançamento.</p></div></li>
-              <li><span class="num" aria-hidden="true">04</span><div><strong class="ink">Uma expectativa não cumprida gerou frustração, mesmo com o estado vazio resolvido</strong><p>Um comprador se animou ao ver que a imobiliária trabalha com imóveis comerciais, mas não encontrou nenhum, porque a categoria não estava no protótipo. A mensagem de estado vazio orientou o contato com a corretora, mas a frustração continuou: o estado vazio reduz o impacto, mas não substitui o conteúdo prometido.</p><p class="ut-acao"><b>Ação:</b> os imóveis comerciais entram antes do lançamento, e uma categoria só é destacada quando houver imóveis nela.</p></div></li>
+            <div class="ut-deck" data-deck data-deck-mobile>
+            <ol class="num-list ut-deck__l ut-achados" role="list" id="ut-achados" data-deck-list data-sem-viuva>
+              <li class="ut-card" data-deck-item><span class="num" aria-hidden="true">01</span><div><strong class="ink">A simplicidade virou diferencial competitivo</strong><blockquote class="ut-cita"><p>“Mesmo sendo um protótipo, o site da Bela Vila já é muito mais simples de usar e mais profissional do que os sites das grandes imobiliárias da Grande Vitória que eu costumo usar.”</p><footer>—&nbsp;Participante 1, comprador</footer></blockquote></div></li>
+              <li class="ut-card" data-deck-item><span class="num" aria-hidden="true">02</span><div><strong class="ink">O formulário curto, que leva ao WhatsApp, reduz o esforço do proprietário</strong><blockquote class="ut-cita"><p>“Adorei o formulário. É uma facilidade incrível. Em outras imobiliárias, quando existe formulário, ele é imenso e cansativo de preencher. Aqui eu preencho rápido e já caio direto no WhatsApp da imobiliária, com todos os meus dados.”</p><footer>—&nbsp;Participante 3, proprietário</footer></blockquote></div></li>
+              <li class="ut-card" data-deck-item><span class="num" aria-hidden="true">03</span><div><strong class="ink">Credibilidade confirmada, com uma ressalva nos depoimentos</strong><p>Os 4 participantes disseram que confiariam na imobiliária. A seção de depoimentos foi o único ponto avaliado abaixo do máximo, porque o protótipo usava textos fictícios: a prova social só funciona com depoimentos reais.</p><p class="ut-acao"><b>Ação:</b> os depoimentos reais estão sendo coletados com clientes para o lançamento.</p></div></li>
+              <li class="ut-card" data-deck-item><span class="num" aria-hidden="true">04</span><div><strong class="ink">Uma expectativa não cumprida gerou frustração, mesmo com o estado vazio resolvido</strong><p>Um comprador se animou ao ver que a imobiliária trabalha com imóveis comerciais, mas não encontrou nenhum, porque a categoria não estava no protótipo. A mensagem de estado vazio orientou o contato com a corretora, mas a frustração continuou: o estado vazio reduz o impacto, mas não substitui o conteúdo prometido.</p><p class="ut-acao"><b>Ação:</b> os imóveis comerciais entram antes do lançamento, e uma categoria só é destacada quando houver imóveis nela.</p></div></li>
             </ol>
           <div class="pj__nav ut-nav">
-            <p class="pj__n" aria-live="polite"><b data-trilho-n>01</b> / 04</p>
-            <span class="pj__bar" aria-hidden="true" style="--n:4"><i></i></span>
-            <button class="pj__b" type="button" data-d="-1" aria-label="Achado anterior" aria-controls="ut-achados"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
-            <button class="pj__b" type="button" data-d="1" aria-label="Próximo achado" aria-controls="ut-achados"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            <p class="pj__n" aria-live="polite"><b>01</b> / 04</p>
+            <span class="pj__bar" aria-hidden="true"><i></i></span>
+            <button class="pj__b" type="button" data-d="-1" aria-label="Achado anterior"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+            <button class="pj__b" type="button" data-d="1" aria-label="Próximo achado"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           </div>
+            </div>
           </div>
         </div>
       </section>
