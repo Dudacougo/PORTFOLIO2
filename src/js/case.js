@@ -140,7 +140,9 @@ function initTrilhos() {
     // Achados: o trilho acompanha a altura do cartão atual, sem sobra embaixo
     const altura = (i) => {
       if (!('trilhoAltura' in el.dataset)) return;
-      el.style.height = mq.matches ? `${el.children[i].offsetHeight + 12}px` : '';
+      const cs = getComputedStyle(el); // a caixa conta o respiro de cima e de baixo (sombra)
+      const extra = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      el.style.height = mq.matches ? `${el.children[i].offsetHeight + extra}px` : '';
     };
     const pinta = () => {
       const i = atual();
@@ -155,7 +157,11 @@ function initTrilhos() {
       el.scrollTo({ left: alvo * passo(), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     }));
     mq.addEventListener('change', () => altura(atual()));
-    window.addEventListener('resize', () => altura(atual()));
+    // refaz a altura quando um card muda de tamanho (fonte carregando, giro da tela)
+    if ('trilhoAltura' in el.dataset && 'ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => altura(atual()));
+      [...el.children].forEach((c) => ro.observe(c));
+    }
     altura(0);
   });
 }

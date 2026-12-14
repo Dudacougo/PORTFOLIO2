@@ -768,14 +768,14 @@
   .ut-res strong { font-size: 16px; line-height: 24px; }
 
   /* Achados: cada cartão tem a altura do seu conteúdo (o trilho acompanha o atual, via js) */
-  .vf .ut .ut-achados { align-items: start; transition: height 320ms var(--ease-out); }
+  /* um card por vez, na largura toda, com sombra (Figma: Baralho / Achados); sem a bolinha */
+  .vf .ut .ut-achados { grid-auto-columns: 100%; gap: 16px; padding-bottom: 16px; align-items: start; overflow-y: hidden; transition: height 320ms var(--ease-out); }
+  .vf .ut .ut-achados > li { padding: 24px 20px; border-radius: var(--radius-24); box-shadow: var(--shadow-card); }
+  .vf .ut .ut-achados .num { display: none; }
   .ut-cita { padding-left: 16px; border-left: 3px solid var(--color-lime-500); }
   .ut-cita p { color: var(--color-ink); }
   .ut-acao { padding: 12px 16px; border-radius: 12px; background: var(--color-lime-100); color: var(--color-ink) !important; }
 
-  /* Limitações: cartões azul-claros */
-  .ut-limites { display: grid; gap: 8px; }
-  .ut-limites > div, .ut-limites > div:last-child { padding: 16px; border: 0; border-radius: var(--radius-16); background: var(--color-blue-50); }
 }
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
   .vf .ut .ut-achados { transition: none; }
