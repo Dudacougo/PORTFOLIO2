@@ -657,3 +657,126 @@
   [data-deck-list], [data-deck-list] *, .telas, .telas * { touch-action: pan-y; }
   [data-deck-list] img, [data-deck-list] video, .telas img { -webkit-user-drag: none; user-select: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Teste de usabilidade (Figma: desktop 745:7169 · celular 754:7967)
+   Uma marcação só: no desktop listas, painel e linhas; no celular cada parte
+   vira o modelo aprovado (cartões que deslizam, fichas 2×2, cartões de ressalva).
+   -------------------------------------------------------------------------- */
+.ut__body { gap: var(--space-24); }
+.ut-bloco { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); }
+.ut-trilho strong { font-size: var(--text-18); line-height: 1.556; }
+.ut-trilho p, .ut-fichas, .ut-linhas, .ut-res p { font-size: var(--text-18); line-height: 1.556; color: var(--color-muted); }
+
+/* Tarefas: "Compradores · cenário. Sucesso: …" numa linha só */
+.ut-pub { color: var(--color-ink); }
+.ut-ok b { font-weight: inherit; }
+
+/* Método: painel de 4 colunas + linhas com rótulo (mesmo desenho da ficha do projeto) */
+.ut-fichas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1.5px solid var(--color-neutral-50); }
+.ut-fichas > div { display: grid; align-content: start; gap: var(--space-4); padding: var(--space-32); }
+.ut-fichas > div + div { border-left: 1.5px solid var(--color-neutral-50); }
+.ut-fichas dt, .ut-linhas dt { font-weight: 700; text-transform: uppercase; }
+.ut-fichas dd, .ut-linhas dd { margin: 0; }
+.ut-linhas > div {
+  display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: center; gap: var(--space-24);
+  padding: var(--space-24) var(--space-32); border-top: 1.5px solid var(--color-neutral-50);
+}
+.ut-linhas > div:last-child { border-bottom: 1.5px solid var(--color-neutral-50); }
+.ut-linhas .selo { font-size: var(--text-16); }
+
+/* Resultados: 4 colunas, número no selo lima */
+.ut-res { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1.5px solid var(--color-neutral-50); }
+.ut-res > li { display: grid; align-content: start; justify-items: start; gap: var(--space-8); padding: var(--space-32); }
+.ut-res > li + li { border-left: 1.5px solid var(--color-neutral-50); }
+.ut-res__v {
+  padding: var(--space-4) var(--space-16); border-radius: var(--radius-full); background: var(--color-lime-500);
+  font-family: var(--font-display); font-weight: 500; font-size: var(--text-24); line-height: 32px; color: var(--color-ink);
+  white-space: nowrap; margin-bottom: var(--space-8);
+}
+
+/* Achados: fala do participante e ação */
+.ut-achados > li > div { gap: var(--space-8); }
+.ut-cita { margin: 0; display: grid; gap: var(--space-8); }
+.ut-cita footer { color: var(--color-muted); }
+.ut-acao b { color: var(--color-ink); }
+
+/* Telas médias: o painel e os números vão para 2 colunas */
+@media (max-width: 1099.98px) {
+  .ut-fichas > div, .ut-res > li { padding: var(--space-24); }
+  .ut-linhas > div { padding-inline: var(--space-24); }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .ut-fichas, .ut-res { grid-template-columns: 1fr 1fr; }
+  .ut-fichas > div:nth-child(3), .ut-res > li:nth-child(3) { border-left: 0; }
+  .ut-fichas > div:nth-child(n + 3), .ut-res > li:nth-child(n + 3) { border-top: 1.5px solid var(--color-neutral-50); }
+  .ut-linhas > div { grid-template-columns: 140px minmax(0, 1fr); }
+}
+
+/* ---------- Celular: os modelos aprovados (título 24, subtítulo 18, texto 16) ---------- */
+@media (max-width: 767.98px) {
+  .ut__body { gap: var(--space-32); }
+  .ut-bloco { gap: var(--space-16); }
+  .ut-bloco + .ut-bloco { padding-top: var(--space-32); border-top: 1px solid var(--color-neutral-50); }
+  .vf .ut .t-body, .ut-trilho p, .ut-fichas, .ut-linhas, .ut-res p { font-size: 16px; line-height: 24px; }
+
+  /* Objetivo: frase em destaque com o traço lima, como as outras do case */
+  .vf .ut .ut__intro { padding-left: 16px; border-left: 3px solid var(--color-lime-500); font-family: var(--font-display); font-weight: 500; font-size: 18px; line-height: 28px; color: var(--color-ink); }
+
+  /* Cartões que deslizam para o lado (Perguntas, Tarefas, Resultados, Achados) */
+  .vf .ut .ut-trilho {
+    display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px;
+    margin-inline: -16px; padding: 4px 16px 8px; scroll-padding-inline: 16px;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    border: 0; scrollbar-width: none;
+  }
+  .ut-trilho::-webkit-scrollbar { display: none; }
+  .vf .ut .ut-trilho > li {
+    scroll-snap-align: start; display: grid; align-content: start; justify-items: start; gap: 12px;
+    padding: 20px; border: 1px solid var(--color-neutral-50); border-radius: var(--radius-16); background: var(--color-white);
+  }
+  .ut-trilho > li > div { display: grid; gap: 12px; width: 100%; }
+  .vf .ut .num { width: 32px; height: 32px; font-size: 14px; }
+  .ut-trilho strong { font-size: 18px; line-height: 28px; }
+
+  /* Tarefas: público vira etiqueta; cenário e critério de sucesso em linhas próprias */
+  /* bolinha e título na mesma linha, como no Figma (Tarefa / T1) */
+  .vf .ut .ut-tarefas > li { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 12px; }
+  .ut-tarefas > li > div { display: contents; }
+  .ut-tarefas p { grid-column: 1 / -1; display: grid; justify-items: start; gap: 12px; }
+  .ut-pub { padding: 0 10px; border-radius: var(--radius-full); background: var(--color-blue-100); color: var(--color-blue-800); font-size: 14px; font-weight: 400; line-height: 24px; }
+  .ut-sep { display: none; }
+  .ut-cena { color: var(--color-ink); }
+  .ut-ok b { font-weight: 700; color: var(--color-ink); }
+
+  /* Método: fichas 2×2 e linhas simples */
+  .ut-fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border: 0; }
+  .ut-fichas > div, .ut-fichas > div + div { padding: 16px; border: 1px solid var(--color-neutral-50); border-radius: var(--radius-16); }
+  .ut-fichas dt, .ut-linhas dt { text-transform: none; }
+  .ut-fichas dt { font-weight: 400; }
+  .ut-fichas dd { font-weight: 700; color: var(--color-ink); }
+  .ut-linhas > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 16px 0; border-top: 1px solid var(--color-neutral-50); }
+  .ut-linhas > div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .ut-linhas dt { color: var(--color-ink); }
+  .ut-linhas .selo { font-size: 14px; }
+  .ut-linhas .selos { margin-top: 8px; }
+
+  /* Resultados: número grande com o traço lima embaixo */
+  .vf .ut .ut-res > li { gap: 12px; }
+  .ut-res__v { padding: 0; margin: 0; background: none; font-weight: 700; font-size: 40px; line-height: 48px; }
+  .ut-res__v::after { content: ""; display: block; width: 24px; height: 4px; margin-top: 12px; border-radius: 2px; background: var(--color-lime-500); }
+  .ut-res strong { font-size: 16px; line-height: 24px; }
+
+  /* Achados: cada cartão tem a altura do seu conteúdo (o trilho acompanha o atual, via js) */
+  .vf .ut .ut-achados { align-items: start; transition: height 320ms var(--ease-out); }
+  .ut-cita { padding-left: 16px; border-left: 3px solid var(--color-lime-500); }
+  .ut-cita p { color: var(--color-ink); }
+  .ut-acao { padding: 12px 16px; border-radius: 12px; background: var(--color-lime-100); color: var(--color-ink) !important; }
+
+  /* Limitações: cartões azul-claros */
+  .ut-limites { display: grid; gap: 8px; }
+  .ut-limites > div, .ut-limites > div:last-child { padding: 16px; border: 0; border-radius: var(--radius-16); background: var(--color-blue-50); }
+}
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+  .vf .ut .ut-achados { transition: none; }
+}

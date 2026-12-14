@@ -30,7 +30,7 @@ function prende(el) {
 
 export function initViuvas() {
   document.querySelectorAll(ALVOS).forEach((el) => {
-    if (el.closest('nav, button, .btn, [aria-hidden="true"]') || el.querySelector('.linha-cel')) return; // quebra já definida
+    if (el.closest('nav, button, .btn, [aria-hidden="true"], [data-sem-viuva]') || el.querySelector('.linha-cel')) return; // quebra já definida
     prende(el);
   });
 }
